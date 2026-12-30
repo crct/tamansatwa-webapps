@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <title>TAMANSATWA — Kategori</title>
+    <script>
+        (function () {
+            var search = window.location.search || '';
+            if (!search || search.indexOf('cat=') === -1) {
+                search = search ? search + '&cat=kucing' : '?cat=kucing';
+            }
+            window.location.replace('kategori.html' + search + (window.location.hash || ''));
+        })();
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body></body>
+</html>

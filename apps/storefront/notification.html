@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Notifikasi | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description" content="Lihat notifikasi sistem, admin, dan promosi dari TAMANSATWA.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/notification.css">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=25">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="header-always-visible notif-page">
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky">
+                <div class="un-block-left">
+                    <div class="un-user-profile">
+                        <a href="user.html" aria-label="profile">
+                            <picture>
+                                <source data-srcset="images/avatar/11.webp" type="image/webp">
+                                <img class="lazy img-avatar" data-src="images/avatar/11.jpg" alt="">
+                            </picture>
+                        </a>
+                    </div>
+                </div>
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <div class="notif-page-toolbar">
+                <section class="main-search-header">
+                    <div class="content-search">
+                        <div class="form-group with_icon">
+                            <div class="input_group">
+                                <input type="search" class="form-control rounded-pill" id="notifSearch" placeholder="Cari notifikasi di sini...">
+                                <div class="icon">
+                                    <i class="ri-search-2-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tabs-order padding-15 notif-tabs-order">
+                    <ul class="nav nav-tabs nav-tabs-order">
+                        <li class="nav-item">
+                            <button class="nav-link active" type="button" data-notif-tab="all">Semua Pesan</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-notif-tab="unread">Belum Dibaca</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-notif-tab="read">Sudah Dibaca</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notif-list-scroll">
+                <section class="un-section-seller">
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item" data-notif-type="system" data-notif-status="unread" data-notif-title="Pembaruan Keamanan Akun" data-notif-desc="TAMANSATWA memperbarui kebijakan login untuk melindungi akun kamu. Pastikan password kuat dan unik, aktifkan verifikasi tambahan jika tersedia, dan hindari membagikan kode OTP kepada siapa pun. Pembaruan ini berlaku mulai hari ini untuk seluruh pengguna.">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--system" aria-hidden="true"><i class="ri-shield-check-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Pembaruan Keamanan Akun</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">TAMANSATWA memperbarui kebijakan login. Pastikan password kamu kuat dan unik.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">09:15</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item" data-notif-type="admin" data-notif-status="unread" data-notif-title="Verifikasi Akun Disetujui" data-notif-desc="Selamat! Akun penjual kamu telah diverifikasi oleh tim TAMANSATWA. Kamu sekarang dapat memasang iklan, menerima chat pembeli, dan mengakses fitur transaksi lengkap. Terima kasih telah melengkapi data verifikasi dengan benar." data-notif-url="pasang-iklan.html" data-notif-cta="Mulai Pasang Iklan">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--admin" aria-hidden="true"><i class="ri-user-star-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Verifikasi Akun Disetujui</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Selamat! Akun penjual kamu telah diverifikasi. Kamu bisa mulai pasang iklan sekarang.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">Kemarin</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item" data-notif-type="promotion" data-notif-status="unread" data-notif-title="Diskon 20% Pasang Iklan" data-notif-desc="Promo weekend spesial untuk penjual TAMANSATWA! Gunakan kode PASANG20 saat checkout paket iklan dan dapatkan diskon 20%. Promo berlaku hingga Minggu pukul 23:59 WIB. Segera pasang iklanmu agar produk lebih cepat dilihat pembeli." data-notif-image="images/big-banner-2.jpg" data-notif-url="pasang-iklan.html" data-notif-cta="Gunakan Promo">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <div class="notif-thumb">
+                                            <picture>
+                                                <source data-srcset="images/big-banner-2.jpg" type="image/jpeg">
+                                                <img class="lazy" data-src="images/big-banner-2.jpg" alt="Diskon 20% Pasang Iklan">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Diskon 20% Pasang Iklan</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Promo weekend! Gunakan kode PASANG20 sebelum Minggu pukul 23:59 WIB.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">Kemarin</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item is-read" data-notif-type="system" data-notif-status="read" data-notif-title="Maintenance Terjadwal" data-notif-desc="TAMANSATWA akan menjalankan maintenance terjadwal pada 12 Juli 2026, pukul 02:00–03:00 WIB. Selama periode ini, aplikasi dan website mungkin tidak dapat diakses sementara. Kami menyarankan untuk menyelesaikan transaksi atau chat penting sebelum waktu maintenance dimulai.">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--system" aria-hidden="true"><i class="ri-tools-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Maintenance Terjadwal</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Aplikasi tidak dapat diakses pada 12 Jul 2026, pukul 02:00–03:00 WIB.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">2 hari</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item is-read" data-notif-type="admin" data-notif-status="read" data-notif-title="Iklan Perlu Revisi" data-notif-desc="Iklan &quot;Kucing Persia Putih&quot; belum dapat dipublikasikan karena foto kurang jelas dan tidak memenuhi ketentuan konten. Mohon unggah ulang foto dengan pencahayaan yang baik, hewan terlihat utuh, dan tanpa watermark. Setelah diperbarui, iklan akan ditinjau ulang oleh tim admin." data-notif-url="edit-iklan.html" data-notif-cta="Perbaiki Iklan">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--admin" aria-hidden="true"><i class="ri-file-warning-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Iklan Perlu Revisi</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Iklan "Kucing Persia Putih" ditolak. Mohon perbarui foto agar lebih jelas dan sesuai ketentuan.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">3 hari</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item" data-notif-type="promotion" data-notif-status="unread" data-notif-title="Flash Sale Perlengkapan Kucing" data-notif-desc="Buruan cek flash sale perlengkapan kucing! Diskon hingga 35% berlaku untuk kandang, litter box, mainan, dan aksesoris pilihan dari seller terverifikasi. Stok terbatas dan promo hanya berlangsung selama periode campaign ini." data-notif-image="images/big-banner-3.jpg" data-notif-url="kategori.html?cat=kucing" data-notif-cta="Lihat Flash Sale">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <div class="notif-thumb">
+                                            <picture>
+                                                <source data-srcset="images/big-banner-3.jpg" type="image/jpeg">
+                                                <img class="lazy" data-src="images/big-banner-3.jpg" alt="Flash Sale Perlengkapan Kucing">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Flash Sale Perlengkapan Kucing</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Buruan cek! Diskon hingga 35% untuk kandang, litter box, dan mainan kucing pilihan.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">4 hari</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item is-read" data-notif-type="system" data-notif-status="read" data-notif-title="Versi Aplikasi Terbaru" data-notif-desc="Tersedia pembaruan aplikasi TAMANSATWA dengan perbaikan performa chat, notifikasi transaksi yang lebih responsif, dan optimasi loading halaman iklan. Disarankan memperbarui aplikasi ke versi terbaru agar pengalaman berjualan dan berbelanja tetap lancar.">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--system" aria-hidden="true"><i class="ri-download-cloud-2-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Versi Aplikasi Terbaru</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Tersedia pembaruan dengan perbaikan performa chat dan notifikasi transaksi.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">1 minggu</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="notif-empty" id="notifEmpty">
+                        <i class="ri-notification-off-line" aria-hidden="true"></i>
+                        <h3>Belum ada notifikasi</h3>
+                        <p>Notifikasi pada kategori ini akan muncul di sini.</p>
+                    </div>
+
+                </section>
+            </div>
+
+        </div>
+
+        <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+            <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current"><i class="ri-home-5-line"></i></div>
+                        <div class="icon_active"><i class="ri-home-5-fill"></i></div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink" aria-label="Toko">
+                        <div class="icon_current"><i class="ri-store-line"></i></div>
+                        <div class="icon_active"><i class="ri-store-fill"></i></div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan" aria-expanded="false" aria-controls="footer-post-submenu" class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json" aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current"><i class="ri-calendar-schedule-line"></i></div>
+                        <div class="icon_active"><i class="ri-calendar-schedule-fill"></i></div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current"><i class="ri-user-4-line"></i></div>
+                        <div class="icon_active"><i class="ri-user-4-fill"></i></div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="notif-action-sheet" id="notifActionSheet" aria-hidden="true">
+        <div class="notif-action-sheet-backdrop" data-notif-sheet-close></div>
+        <div class="notif-action-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="notifActionSheetTitle">
+            <div class="notif-action-sheet-header">
+                <p class="notif-action-sheet-category" id="notifActionSheetCategory">Sistem</p>
+                <p class="notif-action-sheet-title" id="notifActionSheetTitle">Judul Notifikasi</p>
+            </div>
+            <button type="button" class="notif-action-sheet-item" data-notif-action="read">
+                <i class="ri-check-double-line" aria-hidden="true"></i>
+                <span>Tandai Sudah Dibaca</span>
+            </button>
+            <button type="button" class="notif-action-sheet-item notif-action-sheet-item--danger" data-notif-action="delete">
+                <i class="ri-delete-bin-line" aria-hidden="true"></i>
+                <span>Hapus</span>
+            </button>
+            <button type="button" class="notif-action-sheet-cancel" data-notif-sheet-close>Batal</button>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/notification.js?v=4"></script>
+    <script src="assets/js/pwa-services.js"></script>
+</body>
+
+</html>

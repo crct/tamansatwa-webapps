@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34">
+    <title>TAMANSATWA OFC | Pet Supplies</title>
+    <meta name="description" content="TAMANSATWA OFC — Belanja kebutuhan pet supplies lengkap: makanan kucing, makanan anjing, shampoo, pasir kucing, obat &amp; vitamin, aksesoris, dan mainan hewan.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=25">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@5.1.0/fonts/remixicon.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/kategori-kucing.css">
+    <style>
+        .kk-listing-grid .item-card-gradual .footer-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .kk-listing-grid .item-card-gradual .footer-card .starting-bad {
+            min-width: 0;
+        }
+
+        .kk-listing-grid .item-card-gradual .footer-card .starting-bad h4 {
+            white-space: nowrap;
+        }
+
+        .toko-btn-add {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 5px 12px;
+            border: 0;
+            border-radius: 999px;
+            background-color: var(--ts-primary, #2eb872);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            line-height: 1.2;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .toko-btn-add:active {
+            transform: scale(0.96);
+        }
+
+        .kk-listing-grid .card-location {
+            color: var(--ts-primary, #2eb872);
+            font-weight: 500;
+        }
+    </style>
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="TamanSatwa AI Discovery">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky">
+                <div class="un-block-left">
+                    <div class="un-user-profile">
+                        <a href="user.html" aria-label="profile">
+                            <picture>
+                                <source data-srcset="images/avatar/11.webp" type="image/webp">
+                                <img class="lazy img-avatar" data-src="images/avatar/11.jpg" alt="">
+                            </picture>
+                        </a>
+                    </div>
+                </div>
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <section class="main-search-header">
+                <div class="content-search">
+                    <div class="form-group with_icon">
+                        <div class="input_group kk-search-input-group">
+                            <input type="search" class="form-control rounded-pill" id="kkSearch" placeholder="Cari kebutuhan hewan ...">
+                            <div class="icon">
+                                <i class="ri-search-2-line"></i>
+                            </div>
+                            <button type="button" class="kk-search-location" id="kkUserLocation" aria-label="Lokasi toko">
+                                <i class="ri-map-pin-line" aria-hidden="true"></i>
+                                <span id="kkUserLocationLabel">Jakarta</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-box-filter" data-bs-toggle="modal" data-bs-target="#mdllFilter">
+                        <span class="btn-box-filter-lottie" data-lottie="images/icon-setting.json" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SUB KATEGORI PILL -->
+            <section class="un-section-seller kk-subcategory-section category-menu-sticky">
+                <div class="un-block-horizontal">
+                    <div class="swiper kk-subcategory-swiper" id="kk-subcategory-menu">
+                        <div class="swiper-wrapper" id="kkSubcategoryWrapper">
+                            <div class="swiper-slide">
+                                <button type="button" class="kk-sub-pill is-active" data-kk-sub="all" aria-pressed="true">Semua</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BIG BANNER SLIDER -->
+            <section class="unSwiper-cards kk-banner-section">
+                <div class="kk-banner-swiper-wrap">
+                    <div class="swiper kk-banner-swiper" id="kkBannerSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-toko-1.jpg"
+                                    data-promo-title="TAMANSATWA OFC — Pet Supplies Lengkap &amp; Original"
+                                    data-promo-desc="Kunjungi toko offline TAMANSATWA atau pesan langsung kebutuhan anabul mulai dari pakan premium, pasir gumpal, shampoo, hingga vitamin."
+                                    data-promo-url="https://tamansatwa.id/toko"
+                                    data-promo-cta="Belanja Sekarang">
+                                    <picture>
+                                        <source data-srcset="images/banner-toko-1.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-toko-1.jpg" alt="TAMANSATWA OFC">
+                                    </picture>
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-toko-2.jpg"
+                                    data-promo-title="Promo Bundling Pakan &amp; Pasir Kucing Hemat hingga 25%"
+                                    data-promo-desc="Nikmati paket hemat makanan kucing dan pasir wangi di seluruh cabang TAMANSATWA OFC selama persediaan masih ada."
+                                    data-promo-url="https://tamansatwa.id/toko/promo-bundling"
+                                    data-promo-cta="Lihat Paket Promo">
+                                    <picture>
+                                        <source data-srcset="images/banner-toko-2.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-toko-2.jpg" alt="Promo Bundling Pet Supplies">
+                                    </picture>
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-toko-3.jpg"
+                                    data-promo-title="Ambil di Toko atau Kirim Instan di Hari yang Sama"
+                                    data-promo-desc="Belanja praktis dari aplikasi, ambil langsung di outlet TAMANSATWA terdekat atau kirim instan ke rumahmu."
+                                    data-promo-url="https://tamansatwa.id/toko/lokasi"
+                                    data-promo-cta="Cek Lokasi Toko">
+                                    <picture>
+                                        <source data-srcset="images/banner-toko-3.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-toko-3.jpg" alt="Layanan TAMANSATWA OFC">
+                                    </picture>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination kk-banner-pagination"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEMUA PRODUK -->
+            <section class="discover-iklan-section kk-listing-section" aria-label="Daftar produk toko offline TAMANSATWA">
+                <div class="un-title-default margin-y-15">
+                    <div class="text">
+                        <h2>Toko TAMANSATWA</h2>
+                    </div>
+                    <div class="un-block-right">
+                        <select class="form-select kk-sort-select" id="kkSort" aria-label="Urutkan produk">
+                            <option value="newest" selected>Produk Terbaru</option>
+                            <option value="price-asc">Harga Terendah</option>
+                            <option value="price-desc">Harga Tertinggi</option>
+                            <option value="popular">Paling Populer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="kk-listing-grid" id="kkListingGrid"></div>
+            </section>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current"><i class="ri-home-5-line"></i></div>
+                        <div class="icon_active"><i class="ri-home-5-fill"></i></div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink active" aria-label="Toko">
+                        <div class="icon_current"><i class="ri-store-line"></i></div>
+                        <div class="icon_active"><i class="ri-store-fill"></i></div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan" aria-expanded="false" aria-controls="footer-post-submenu" class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json" aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+                    <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current"><i class="ri-calendar-schedule-line"></i></div>
+                        <div class="icon_active"><i class="ri-calendar-schedule-fill"></i></div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current"><i class="ri-user-4-line"></i></div>
+                        <div class="icon_active"><i class="ri-user-4-fill"></i></div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js?v=2"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        window.KK_SUBCATEGORIES = [
+            { key: 'makanan-kucing', label: 'Makanan Kucing' },
+            { key: 'makanan-anjing', label: 'Makanan Anjing' },
+            { key: 'shampoo', label: 'Shampoo' },
+            { key: 'pasir-kucing', label: 'Pasir Kucing' },
+            { key: 'obat-vitamin', label: 'Obat & Vitamin' },
+            { key: 'aksesoris', label: 'Aksesoris' },
+            { key: 'mainan', label: 'Mainan' }
+        ];
+
+        window.TS_FILTER_CONFIG = {
+            mode: 'subcategory-only',
+            jenisLabel: 'Pilih Kategori',
+            subs: window.KK_SUBCATEGORIES,
+            locations: ['Jakarta', 'Yogyakarta'],
+            locationGroupLabel: 'Lokasi Toko Offline',
+            locationPlaceholder: 'Semua Lokasi'
+        };
+    </script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/filter-modal.js?v=14"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/ts-seo.js?v=25"></script>
+    <script src="assets/js/promo-banner.js?v=25"></script>
+    <script src="assets/js/toko-products.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script>
+        (function () {
+            var KK_SUBCATEGORIES = window.KK_SUBCATEGORIES || [];
+            var subLabels = {};
+            KK_SUBCATEGORIES.forEach(function (item) {
+                subLabels[item.key] = item.label;
+            });
+
+            var KK_MID_BANNER_PROMOS = [
+                {
+                    image: 'images/petkingdom-3.jpg',
+                    title: 'Belanja Hemat di TAMANSATWA OFC — Diskon Member 15%!',
+                    desc: 'Tunjukkan akun TAMANSATWA kamu di kasir toko offline untuk menikmati potongan harga langsung untuk semua kategori pet supplies.',
+                    url: 'https://tamansatwa.id/toko/member-promo',
+                    cta: 'Lihat Promo Toko'
+                }
+            ];
+            var KK_ITEMS_PER_BANNER = 12;
+
+            var listings = window.TOKO_PRODUCTS || [];
+            document.addEventListener('tamansatwa:productsSynced', function () {
+                listings = window.TOKO_PRODUCTS || [];
+                if (typeof renderListings === 'function') {
+                    renderListings();
+                }
+            });
+
+            var activeSubs = ['all'];
+            try {
+                var urlSub = new URLSearchParams(window.location.search).get('sub');
+                if (urlSub && subLabels[urlSub]) {
+                    activeSubs = [urlSub];
+                }
+            } catch (e) { }
+            var activeSort = 'newest';
+            var searchQuery = '';
+            var PRICE_FILTER_DEFAULT = [500000, 10000000];
+            var activeFilter = {
+                locationLabel: '',
+                locationType: '',
+                priceMin: null,
+                priceMax: null
+            };
+            var gridEl = document.getElementById('kkListingGrid');
+            var sortEl = document.getElementById('kkSort');
+            var searchEl = document.getElementById('kkSearch');
+            var userLocationEl = document.getElementById('kkUserLocationLabel');
+            var ALLOWED_TOKO_LOCATIONS = ['Jakarta', 'Yogyakarta'];
+            var savedTokoLocation = localStorage.getItem('tamansatwa:tokoLocation') || '';
+            var userLocation = ALLOWED_TOKO_LOCATIONS.indexOf(savedTokoLocation) !== -1
+                ? savedTokoLocation
+                : 'Jakarta';
+
+            if (userLocationEl) {
+                userLocationEl.textContent = userLocation;
+            }
+
+            function initKkUserLocation() {
+                var locationBtn = document.getElementById('kkUserLocation');
+                if (!locationBtn) {
+                    return;
+                }
+
+                locationBtn.addEventListener('click', function () {
+                    var modal = document.getElementById('mdllFilter');
+                    var locationSelect = modal && modal.querySelector('#ts-filter-location');
+                    if (!modal || !locationSelect) {
+                        return;
+                    }
+
+                    bootstrap.Modal.getOrCreateInstance(modal).show();
+
+                    window.setTimeout(function () {
+                        locationSelect.focus();
+                    }, 280);
+                });
+            }
+
+            function isAllSubSelected() {
+                return activeSubs.indexOf('all') !== -1;
+            }
+
+            function syncSubPillStates() {
+                document.querySelectorAll('.kk-sub-pill').forEach(function (pill) {
+                    var sub = pill.getAttribute('data-kk-sub');
+                    var isActive = isAllSubSelected()
+                        ? sub === 'all'
+                        : activeSubs.indexOf(sub) !== -1;
+
+                    pill.classList.toggle('is-active', isActive);
+                    pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+            }
+
+            function toggleSubcategory(sub) {
+                if (sub === 'all') {
+                    activeSubs = ['all'];
+                    return;
+                }
+
+                activeSubs = activeSubs.filter(function (value) {
+                    return value !== 'all';
+                });
+
+                if (activeSubs.indexOf(sub) !== -1) {
+                    activeSubs = activeSubs.filter(function (value) {
+                        return value !== sub;
+                    });
+                } else {
+                    activeSubs.push(sub);
+                }
+
+                if (!activeSubs.length) {
+                    activeSubs = ['all'];
+                }
+            }
+
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatPrice(value) {
+                if (!value) {
+                    return 'Rp. 0';
+                }
+                return 'Rp. ' + value.toLocaleString('id-ID');
+            }
+
+            var monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            function formatPostedDate(daysAgo) {
+                var days = Number(daysAgo);
+                if (!days) {
+                    return 'hari ini';
+                }
+
+                var date = new Date();
+                date.setHours(0, 0, 0, 0);
+                date.setDate(date.getDate() - days);
+
+                return date.getDate() + ' ' + monthLabels[date.getMonth()] + ' ' + String(date.getFullYear()).slice(-2);
+            }
+
+            function isPriceFilterActive() {
+                return activeFilter.priceMin !== null && activeFilter.priceMax !== null;
+            }
+
+            function matchesLocation(item) {
+                if (!activeFilter.locationLabel) {
+                    return true;
+                }
+                if (activeFilter.locationType === 'nearby') {
+                    return true;
+                }
+
+                var city = item.location.toLowerCase();
+                var label = activeFilter.locationLabel.toLowerCase();
+                return label.indexOf(city) !== -1 || city.indexOf(label) !== -1;
+            }
+
+            function getFilteredListings() {
+                var result = listings.filter(function (item) {
+                    if (!isAllSubSelected() && activeSubs.indexOf(item.sub) === -1) {
+                        return false;
+                    }
+                    if (!matchesLocation(item)) {
+                        return false;
+                    }
+                    if (isPriceFilterActive()) {
+                        var price = item.price || 0;
+                        if (price < activeFilter.priceMin || price > activeFilter.priceMax) {
+                            return false;
+                        }
+                    }
+                    if (!searchQuery) {
+                        return true;
+                    }
+                    var haystack = (item.title + ' ' + (item.desc || '') + ' ' + item.location + ' ' + item.sub + ' ' + (subLabels[item.sub] || '')).toLowerCase();
+                    return haystack.indexOf(searchQuery) !== -1;
+                });
+
+                result.sort(function (a, b) {
+                    if (activeSort === 'price-asc') {
+                        return a.price - b.price;
+                    }
+                    if (activeSort === 'price-desc') {
+                        return b.price - a.price;
+                    }
+                    if (activeSort === 'popular') {
+                        return b.likes - a.likes;
+                    }
+                    return a.posted - b.posted;
+                });
+
+                return result;
+            }
+
+            function initKkSubcategoryPills() {
+                var wrapper = document.getElementById('kkSubcategoryWrapper');
+                if (!wrapper) {
+                    return;
+                }
+
+                KK_SUBCATEGORIES.forEach(function (sub) {
+                    wrapper.insertAdjacentHTML('beforeend',
+                        '<div class="swiper-slide">' +
+                            '<button type="button" class="kk-sub-pill" data-kk-sub="' + sub.key + '" aria-pressed="false">' + sub.label + '</button>' +
+                        '</div>'
+                    );
+                });
+            }
+
+            function handleKkSubPillActivate(pill) {
+                var sub = pill.getAttribute('data-kk-sub') || 'all';
+                toggleSubcategory(sub);
+                syncSubPillStates();
+                renderListings();
+            }
+
+            function initSubcategorySwiper() {
+                var menuEl = document.getElementById('kk-subcategory-menu');
+                if (!menuEl || !window.TamansatwaSwiper) {
+                    return;
+                }
+
+                window.TamansatwaSwiper.initPillSwiper(menuEl, {
+                    pillSelector: '.kk-sub-pill',
+                    onPillActivate: function (pill) {
+                        handleKkSubPillActivate(pill);
+                    }
+                });
+            }
+
+            function buildCard(item) {
+                var href = 'produk-detail.html?id=' + encodeURIComponent(item.id);
+                return '<div class="item-card-gradual bg-transparent" data-kk-sub="' + escapeHtml(item.sub) + '">' +
+                    '<a href="' + href + '" class="body-card">' +
+                        '<div class="cover-iklan">' +
+                            '<picture>' +
+                                '<source data-srcset="' + escapeHtml(item.image) + '" type="image/webp">' +
+                                '<img class="lazy img-cover" data-src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '">' +
+                            '</picture>' +
+                        '</div>' +
+                        '<div class="title-card-iklan">' +
+                            '<div class="side-one">' +
+                                '<h2>' + escapeHtml(item.title) + '</h2>' +
+                                '<div class="card-price">' +
+                                    '<p class="card-location">' + escapeHtml(item.unit || '') + '</p>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</a>' +
+                    '<div class="footer-card">' +
+                        '<div class="starting-bad">' +
+                            '<h4>' + formatPrice(item.price) + '</h4>' +
+                        '</div>' +
+                        '<button type="button" class="toko-btn-add" data-toko-add="' + escapeHtml(item.id) + '" data-toko-title="' + escapeHtml(item.title) + '" data-toko-image="' + escapeHtml(item.image) + '" aria-label="Tambah ' + escapeHtml(item.title) + '">Add</button>' +
+                        '<div class="btn-like-click">' +
+                            '<div class="btnLike">' +
+                                '<input type="checkbox">' +
+                                '<span class="count-likes">' + item.likes + '</span>' +
+                                '<i class="ri-heart-3-line"></i>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            function buildMidBanner(bannerIndex) {
+                var promo = KK_MID_BANNER_PROMOS[bannerIndex % KK_MID_BANNER_PROMOS.length];
+                return '<a href="#" class="kk-mid-banner ts-promo-banner-trigger"' +
+                    ' data-promo-image="' + escapeHtml(promo.image) + '"' +
+                    ' data-promo-title="' + escapeHtml(promo.title) + '"' +
+                    ' data-promo-desc="' + escapeHtml(promo.desc) + '"' +
+                    ' data-promo-url="' + escapeHtml(promo.url) + '"' +
+                    ' data-promo-cta="' + escapeHtml(promo.cta) + '">' +
+                    '<img class="lazy" data-src="' + escapeHtml(promo.image) + '" alt="' + escapeHtml(promo.title) + '">' +
+                '</a>';
+            }
+
+            function renderListings() {
+                var items = getFilteredListings();
+                if (!items.length) {
+                    gridEl.innerHTML = '<p class="kk-listing-empty">Tidak ada produk untuk filter ini.</p>';
+                    return;
+                }
+
+                var html = [];
+                var bannerCount = 0;
+
+                items.forEach(function (item, index) {
+                    html.push(buildCard(item));
+
+                    if ((index + 1) % KK_ITEMS_PER_BANNER === 0 && index + 1 < items.length) {
+                        html.push(buildMidBanner(bannerCount));
+                        bannerCount += 1;
+                    }
+                });
+
+                gridEl.innerHTML = html.join('');
+                if (window.TSLazyLoad) {
+                    window.TSLazyLoad.update();
+                }
+            }
+
+            function initSubcategorySticky() {
+                var section = document.querySelector('.kk-subcategory-section');
+                if (!section || section.dataset.stickyInit === '1') {
+                    return;
+                }
+                section.dataset.stickyInit = '1';
+
+                var sentinel = document.createElement('div');
+                sentinel.className = 'category-menu-sticky-sentinel';
+                sentinel.setAttribute('aria-hidden', 'true');
+                section.parentNode.insertBefore(sentinel, section);
+
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        section.classList.toggle('is-stuck', !entry.isIntersecting);
+                    });
+                }, { threshold: 0 });
+
+                observer.observe(sentinel);
+            }
+
+            function initKkBannerSwiper() {
+                var bannerEl = document.getElementById('kkBannerSwiper');
+                if (!bannerEl || typeof Swiper === 'undefined') {
+                    return;
+                }
+
+                var kkBannerSwiper = new Swiper('#kkBannerSwiper', Object.assign({
+                    slidesPerView: 1,
+                    spaceBetween: 0,
+                    loop: true,
+                    speed: 500,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true
+                    },
+                    pagination: {
+                        el: '#kkBannerSwiper .kk-banner-pagination',
+                        clickable: true
+                    }
+                }, window.TamansatwaSwiper ? window.TamansatwaSwiper.getTapFixDefaults() : {}));
+
+                if (window.TamansatwaSwiper) {
+                    window.TamansatwaSwiper.bindDirectLinkNavigation(bannerEl, kkBannerSwiper, {
+                        linkSelector: 'a.ts-promo-banner-trigger',
+                        promoBanner: true
+                    });
+                }
+            }
+
+            function bindKkFilterSync() {
+                var modal = document.getElementById('mdllFilter');
+                if (!modal) {
+                    return;
+                }
+
+                modal.addEventListener('show.bs.modal', function () {
+                    if (typeof modal._tsFilterSyncJenis !== 'function') {
+                        return;
+                    }
+
+                    var keys = isAllSubSelected() ? [] : activeSubs.slice();
+                    modal._tsFilterSyncJenis(keys);
+                });
+            }
+
+            document.addEventListener('tamansatwa:filterapply', function (event) {
+                var detail = event.detail || {};
+                var keys = detail.subcategoryKeys;
+
+                if (!keys || !keys.length) {
+                    activeSubs = ['all'];
+                } else {
+                    activeSubs = keys.slice();
+                }
+
+                activeFilter.locationLabel = detail.locationLabel || '';
+                activeFilter.locationType = detail.locationType || '';
+
+                if (detail.locationLabel && ALLOWED_TOKO_LOCATIONS.indexOf(detail.locationLabel) !== -1) {
+                    userLocation = detail.locationLabel;
+                    localStorage.setItem('tamansatwa:tokoLocation', userLocation);
+                    if (userLocationEl) {
+                        userLocationEl.textContent = userLocation;
+                    }
+                } else if (!detail.locationLabel) {
+                    localStorage.removeItem('tamansatwa:tokoLocation');
+                    if (userLocationEl) {
+                        userLocationEl.textContent = 'Semua';
+                    }
+                }
+
+                if (detail.priceMin !== PRICE_FILTER_DEFAULT[0] || detail.priceMax !== PRICE_FILTER_DEFAULT[1]) {
+                    activeFilter.priceMin = detail.priceMin;
+                    activeFilter.priceMax = detail.priceMax;
+                } else {
+                    activeFilter.priceMin = null;
+                    activeFilter.priceMax = null;
+                }
+
+                syncSubPillStates();
+                renderListings();
+            });
+
+            if (sortEl) {
+                sortEl.addEventListener('change', function () {
+                    activeSort = sortEl.value;
+                    renderListings();
+                });
+            }
+
+            if (searchEl) {
+                searchEl.addEventListener('input', function () {
+                    searchQuery = searchEl.value.trim().toLowerCase();
+                    renderListings();
+                });
+            }
+
+            function addToTokoCart(itemId) {
+                var product = listings.find(function (entry) {
+                    return entry.id === itemId;
+                });
+                if (!product) {
+                    return;
+                }
+                var cart = [];
+                try {
+                    var saved = JSON.parse(localStorage.getItem('tamansatwa:tokoCart') || '[]');
+                    if (Array.isArray(saved)) {
+                        cart = saved;
+                    }
+                } catch (e) {
+                    cart = [];
+                }
+                var existing = cart.find(function (entry) {
+                    return entry.id === product.id;
+                });
+                if (existing) {
+                    existing.qty = (Number(existing.qty) || 1) + 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        title: product.title,
+                        price: product.price,
+                        image: product.image,
+                        location: product.location,
+                        qty: 1
+                    });
+                }
+                localStorage.setItem('tamansatwa:tokoCart', JSON.stringify(cart));
+                if (window.TamansatwaCart && typeof window.TamansatwaCart.syncBadge === 'function') {
+                    window.TamansatwaCart.syncBadge();
+                }
+            }
+
+            if (gridEl) {
+                gridEl.addEventListener('click', function (event) {
+                    var addBtn = event.target.closest('.toko-btn-add');
+                    if (!addBtn) {
+                        return;
+                    }
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var itemId = addBtn.getAttribute('data-toko-add') || '';
+                    var title = addBtn.getAttribute('data-toko-title') || 'Produk';
+                    var image = addBtn.getAttribute('data-toko-image') || '';
+                    addToTokoCart(itemId);
+                    if (window.TSToast && typeof window.TSToast.show === 'function') {
+                        window.TSToast.show({
+                            type: 'success',
+                            position: 'bottom',
+                            image: image,
+                            title: title,
+                            message: 'Berhasil ditambahkan ke keranjang',
+                            href: 'keranjang.html',
+                            actionLabel: 'Lihat',
+                            duration: 3500
+                        });
+                    }
+                });
+            }
+
+            initKkUserLocation();
+            initSubcategorySticky();
+            initKkSubcategoryPills();
+            initSubcategorySwiper();
+            initKkBannerSwiper();
+            bindKkFilterSync();
+            renderListings();
+        })();
+    </script>
+</body>
+
+</html>

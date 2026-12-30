@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#000000">
+    <title>Profil Akun | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description" content="Kelola profil, toko, saldo, metode pembayaran, dan pengaturan akun Anda di TAMANSATWA — marketplace hewan dan tanaman terpercaya di Indonesia.">
+    <meta name="keywords" content="profil TAMANSATWA, akun penjual, akun pembeli, toko hewan online, toko tanaman online, pengaturan akun marketplace" />
+    <meta name="author" content="TAMANSATWA">
+    <meta name="publisher" content="TAMANSATWA">
+    <meta name="copyright" content="TAMANSATWA">
+    <meta name="language" content="Indonesian">
+    <meta name="geo.region" content="ID">
+    <meta name="robots" content="noindex, follow">
+    <meta name="abstract" content="Halaman profil dan pengaturan akun pengguna TAMANSATWA.">
+    <meta name="topic" content="Manajemen akun marketplace hewan dan tanaman">
+    <meta name="summary" content="Kelola identitas, toko, dan preferensi akun di platform TAMANSATWA.">
+    <meta name="classification" content="E-commerce, Akun Pengguna, Marketplace">
+    <meta name="apple-mobile-web-app-title" content="TAMANSATWA">
+    <meta name="application-name" content="TAMANSATWA">
+    <link rel="canonical" href="https://tamansatwa.com/user.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TAMANSATWA">
+    <meta property="og:title" content="Profil Akun | TAMANSATWA">
+    <meta property="og:description" content="Kelola profil dan toko Anda di marketplace hewan dan tanaman TAMANSATWA.">
+    <meta property="og:image" content="https://tamansatwa.com/images/favicon.png">
+    <meta property="og:url" content="https://tamansatwa.com/user.html">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Profil Akun | TAMANSATWA">
+    <meta name="twitter:description" content="Kelola akun marketplace hewan dan tanaman Anda.">
+    <meta name="twitter:image" content="https://tamansatwa.com/images/favicon.png">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/user.css?v=3">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/js/theme-init.js"></script>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="user-profile-page">
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky">
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <section class="up-profile" aria-label="Profil pengguna">
+                <div class="up-avatar-wrap">
+                    <img class="up-avatar lazy" data-src="images/avatar/11.jpg" alt="satwa_hello">
+                    <span class="up-verified-lottie" data-lottie="images/icon-verified.json" aria-label="Terverifikasi" role="img"></span>
+                </div>
+                <p class="up-handle">Hallashon Nico</p>
+                <p class="up-join-date">Bergabung sejak Maret 2021</p>
+                <a href="tel:+6281312345678" class="up-bio-row up-bio-phone">
+                    <i class="ri-phone-line" aria-hidden="true"></i>
+                    <span>+62 813 123 456 78</span>
+                </a>
+                <div class="up-actions">
+                    <button type="button" class="up-btn-primary" onclick="window.location.href='edit-profil.html'">Edit Profil</button>
+                    <div class="up-menu">
+                        <button type="button" class="up-btn-icon" id="upMenuToggle" aria-label="Menu lainnya" aria-expanded="false" aria-controls="upMenuPanel">
+                            <i class="ri-settings-line" aria-hidden="true"></i>
+                        </button>
+                        <div class="up-menu-panel" id="upMenuPanel" hidden>
+                            <a href="edit-profil.html"><i class="ri-user-settings-line"></i> Pengaturan Profil</a>
+                            <button type="button" id="upNotifOpen"><i class="ri-notification-3-line"></i> Atur Notifikasi</button>
+                            <a href="tentang-aplikasi.html"><i class="ri-information-line"></i> Tentang Aplikasi</a>
+                            <button type="button" class="is-danger" id="upLogoutBtn"><i class="ri-shut-down-line"></i> Keluar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="up-bio">
+                    <div class="up-bio-contact">
+                        <a href="edit-profil.html?tab=kontak" class="up-bio-row up-bio-location">
+                            <i class="ri-map-pin-line" aria-hidden="true"></i>
+                            <span>Tambahkan lokasi</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="up-tabs up-tabs-stats" aria-label="Tab konten profil">
+                <button type="button" class="up-tab up-stat-tab is-active" data-tab="all" aria-selected="true">
+                    <strong>12</strong>
+                    <span>Total Iklan</span>
+                </button>
+                <button type="button" class="up-tab up-stat-tab" data-tab="active" aria-selected="false">
+                    <strong>8</strong>
+                    <span>Iklan Aktif</span>
+                </button>
+                <button type="button" class="up-tab up-stat-tab" data-tab="favorites" aria-selected="false">
+                    <strong>7</strong>
+                    <span>Favoritku</span>
+                </button>
+            </nav>
+
+            <div class="up-panels">
+                <div class="up-panel" id="upPanelAll"></div>
+                <div class="up-panel" id="upPanelActive" hidden></div>
+                <div class="up-panel" id="upPanelFavorites" hidden></div>
+            </div>
+
+        </div>
+
+        <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+            <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current">
+                            <i class="ri-home-5-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-home-5-fill"></i>
+                        </div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink" aria-label="Toko">
+                        <div class="icon_current">
+                            <i class="ri-store-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-store-fill"></i>
+                        </div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan" aria-expanded="false" aria-controls="footer-post-submenu"
+                        class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json" aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current">
+                            <i class="ri-calendar-schedule-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-calendar-schedule-fill"></i>
+                        </div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current">
+                            <i class="ri-user-4-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-user-4-fill"></i>
+                        </div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="modal fade ts-filter-modal transition-bottom screenFull" id="upNotifModal" tabindex="-1" aria-labelledby="upNotifTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable ts-filter-sheet-dialog">
+            <div class="modal-content ts-filter-sheet">
+                <div class="ts-filter-sheet-handle" aria-hidden="true"></div>
+                <div class="modal-header ts-filter-sheet-header up-notif-header">
+                    <h2 class="ts-filter-sheet-title" id="upNotifTitle">Atur Notifikasi</h2>
+                    <span class="up-notif-header-spacer" aria-hidden="true"></span>
+                    <button type="button" class="ts-filter-close" data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body ts-filter-sheet-body up-notif-body">
+                    <div class="up-notif-master">
+                        <div class="up-notif-row up-notif-row--master">
+                            <span class="up-notif-icon up-notif-icon--master"><i class="ri-notification-3-line" aria-hidden="true"></i></span>
+                            <div class="up-notif-copy">
+                                <strong>Semua Notifikasi</strong>
+                                <span>Aktifkan atau matikan seluruh notifikasi push</span>
+                            </div>
+                            <div class="form-check form-switch up-notif-switch">
+                                <input class="form-check-input" type="checkbox" id="upNotifAll" data-notif-key="all" checked>
+                            </div>
+                        </div>
+                        <div class="up-notif-row" style="margin-top: 10px;">
+                            <span class="up-notif-icon"><i class="ri-volume-up-line" aria-hidden="true"></i></span>
+                            <div class="up-notif-copy">
+                                <strong>Suara Notifikasi</strong>
+                                <span>Putar suara saat ada pesan atau notifikasi baru</span>
+                            </div>
+                            <div class="form-check form-switch up-notif-switch">
+                                <input class="form-check-input" type="checkbox" id="upNotifSound" data-notif-key="sound" checked>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="up-notif-group">
+                        <h3 class="up-notif-group-title">Transaksi</h3>
+                        <div class="up-notif-list">
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-shopping-bag-3-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Status Pesanan</strong>
+                                    <span>Update pesanan, pengiriman, dan selesai</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifOrder" data-notif-key="order" checked>
+                                </div>
+                            </div>
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Pembayaran</strong>
+                                    <span>Konfirmasi bayar dan status pembayaran</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifPayment" data-notif-key="payment" checked>
+                                </div>
+                            </div>
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-hand-coin-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Penawaran Harga</strong>
+                                    <span>Notifikasi saat ada nego atau deal baru</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifOffer" data-notif-key="offer" checked>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="up-notif-group">
+                        <h3 class="up-notif-group-title">Chat &amp; Pesan</h3>
+                        <div class="up-notif-list">
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-message-3-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Pesan Masuk</strong>
+                                    <span>Pesan baru dari pembeli atau penjual</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifChat" data-notif-key="chat" checked>
+                                </div>
+                            </div>
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-reply-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Balasan Penting</strong>
+                                    <span>Balasan negosiasi dan konfirmasi deal</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifReply" data-notif-key="reply" checked>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="up-notif-group">
+                        <h3 class="up-notif-group-title">Iklan</h3>
+                        <div class="up-notif-list">
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-price-tag-3-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Status Iklan</strong>
+                                    <span>Iklan tayang, ditolak, atau kedaluwarsa</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifListing" data-notif-key="listing" checked>
+                                </div>
+                            </div>
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-heart-3-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Minat &amp; Favorit</strong>
+                                    <span>Saat iklan kamu difavoritkan atau diminati</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifInterest" data-notif-key="interest" checked>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="up-notif-group">
+                        <h3 class="up-notif-group-title">Promo &amp; Info</h3>
+                        <div class="up-notif-list">
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-coupon-3-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Promo &amp; Diskon</strong>
+                                    <span>Penawaran spesial dan campaign TAMANSATWA</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifPromo" data-notif-key="promo">
+                                </div>
+                            </div>
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-lightbulb-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Tips &amp; Edukasi</strong>
+                                    <span>Panduan perawatan hewan dan tanaman</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifTips" data-notif-key="tips" checked>
+                                </div>
+                            </div>
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-smartphone-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Update Aplikasi</strong>
+                                    <span>Fitur baru dan pembaruan keamanan</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifApp" data-notif-key="app" checked>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="up-notif-group up-notif-group--last">
+                        <h3 class="up-notif-group-title">Email</h3>
+                        <div class="up-notif-list">
+                            <div class="up-notif-row">
+                                <span class="up-notif-icon"><i class="ri-mail-line" aria-hidden="true"></i></span>
+                                <div class="up-notif-copy">
+                                    <strong>Ringkasan Mingguan</strong>
+                                    <span>Rekap aktivitas iklan dan transaksi via email</span>
+                                </div>
+                                <div class="form-check form-switch up-notif-switch">
+                                    <input class="form-check-input" type="checkbox" id="upNotifEmail" data-notif-key="email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer ts-filter-sheet-footer">
+                    <button type="button" class="ts-filter-apply is-active" id="upNotifSave">Simpan Pengaturan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="assets/vendors/nouislider/wNumb.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/filter-modal.js?v=13"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/listings-feed.js"></script>
+    <script src="assets/js/edit-profil-data.js"></script>
+    <script src="assets/js/user.js?v=16"></script>
+
+</body>
+
+</html>

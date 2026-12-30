@@ -1,0 +1,26 @@
+{
+  "name": "TamanSatwa — Bursa Tanaman & Satwa",
+  "short_name": "TamanSatwa",
+  "description": "Pusat tanaman hias, kucing, anjing, ikan hias, burung, hewan peliharaan, serta berbagai kebutuhan flora dan fauna dalam satu platform.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14181b",
+  "theme_color": "#14181b",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

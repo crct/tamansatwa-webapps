@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" translate="no" class="notranslate">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="google" content="notranslate">
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#000000">
+    <title>Masuk &amp; Daftar | TAMANSATWA</title>
+    <meta name="description" content="Masuk atau daftar akun TAMANSATWA untuk mulai jual beli hewan, tanaman, dan perlengkapan pet.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/login-register.css">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="lr-page">
+    <video class="lr-video" autoplay muted loop playsinline preload="auto">
+        <source src="images/video-login-tamansatwa.mp4" type="video/mp4">
+    </video>
+    <div class="lr-overlay" aria-hidden="true"></div>
+
+    <main class="lr-app">
+        <a href="index.html" class="lr-logo" aria-label="TAMANSATWA">
+            <img src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+        </a>
+
+        <section class="lr-panel" id="lrPanelLogin" aria-label="Masuk">
+            <h1 class="lr-title">Hello Gaess... <br>Login ke Akunmu</h1>
+
+            <form class="lr-form" id="lrLoginForm" novalidate>
+                <div class="lr-field">
+                    <label class="lr-label" for="lrLoginIdentifier">Nomor HP atau Email</label>
+                    <div class="lr-password-wrap">
+                        <input class="lr-input" type="text" id="lrLoginIdentifier" name="identifier" autocomplete="username" placeholder="08123456789 atau nama@email.com" required>
+                        <span class="lr-pass-toggle" aria-hidden="true" style="pointer-events:none;"><i class="ri-user-line"></i></span>
+                    </div>
+                </div>
+
+                <div class="lr-field">
+                    <div class="lr-field-head">
+                        <label class="lr-label" for="lrLoginPassword">Password</label>
+                        <button type="button" class="lr-forgot" id="lrForgotPassword">Lupa Password ?</button>
+                    </div>
+                    <div class="lr-password-wrap">
+                        <input class="lr-input" type="password" id="lrLoginPassword" name="password" autocomplete="current-password" placeholder="Ketik Password Kamu" required>
+                        <button type="button" class="lr-pass-toggle" aria-label="Tampilkan password" aria-pressed="false"><i class="ri-eye-line" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+
+                <button type="submit" class="lr-submit">Login Sekarang</button>
+            </form>
+
+            <p class="lr-divider">atau masuk dengan</p>
+
+            <div class="lr-social">
+                <button type="button" class="lr-social-btn" aria-label="Masuk dengan Google">
+                    <i class="ri-google-fill" aria-hidden="true"></i>
+                    Google
+                </button>
+            </div>
+
+            <p class="lr-footer">
+                Belum punya akun?
+                <button type="button" id="lrShowRegister">Daftar Sekarang</button>
+            </p>
+        </section>
+
+        <section class="lr-panel" id="lrPanelRegister" aria-label="Daftar" hidden>
+            <h1 class="lr-title">Buat akun baru</h1>
+
+            <form class="lr-form" id="lrRegisterForm" novalidate>
+                <div class="lr-field">
+                    <label class="lr-label" for="lrRegisterName">Nama Lengkap</label>
+                    <input class="lr-input" type="text" id="lrRegisterName" name="fullName" autocomplete="name" placeholder="Nama Lengkap" required maxlength="80">
+                </div>
+
+                <div class="lr-field">
+                    <label class="lr-label" for="lrRegisterPhone">Nomor Telepon</label>
+                    <div class="lr-password-wrap">
+                        <input class="lr-input" type="tel" id="lrRegisterPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Contoh: 08123456789" required>
+                        <span class="lr-pass-toggle" aria-hidden="true" style="pointer-events:none;"><i class="ri-phone-line"></i></span>
+                    </div>
+                </div>
+
+                <div class="lr-field">
+                    <label class="lr-label" for="lrRegisterEmail">Email (Opsional)</label>
+                    <input class="lr-input" type="email" id="lrRegisterEmail" name="email" autocomplete="email" placeholder="nama@email.com (untuk login &amp; reset)">
+                </div>
+
+                <div class="lr-field">
+                    <label class="lr-label" for="lrRegisterPassword">Password</label>
+                    <div class="lr-password-wrap">
+                        <input class="lr-input" type="password" id="lrRegisterPassword" name="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required minlength="6">
+                        <button type="button" class="lr-pass-toggle" aria-label="Tampilkan password" aria-pressed="false"><i class="ri-eye-line" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+
+                <div class="lr-field">
+                    <label class="lr-label" for="lrRegisterPasswordConfirm">Ulangi Password</label>
+                    <div class="lr-password-wrap">
+                        <input class="lr-input" type="password" id="lrRegisterPasswordConfirm" name="passwordConfirm" autocomplete="new-password" placeholder="Ulangi Password" required minlength="6">
+                        <button type="button" class="lr-pass-toggle" aria-label="Tampilkan password" aria-pressed="false"><i class="ri-eye-line" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+
+                <button type="submit" class="lr-submit">Daftar</button>
+            </form>
+
+            <p class="lr-divider">atau daftar dengan</p>
+
+            <div class="lr-social">
+                <button type="button" class="lr-social-btn" aria-label="Daftar dengan Google">
+                    <i class="ri-google-fill" aria-hidden="true"></i>
+                    Google
+                </button>
+            </div>
+
+            <p class="lr-footer">
+                Sudah punya akun?
+                <button type="button" id="lrShowLogin">Masuk</button>
+            </p>
+        </section>
+    </main>
+
+    <a href="index.html" class="lr-skip">Lewati <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+
+    <div class="modal fade ts-filter-modal transition-bottom screenFull" id="lrForgotModal" tabindex="-1" aria-labelledby="lrForgotTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable ts-filter-sheet-dialog">
+            <div class="modal-content ts-filter-sheet">
+                <div class="ts-filter-sheet-handle" aria-hidden="true"></div>
+                <div class="modal-header ts-filter-sheet-header lr-forgot-header">
+                    <h2 class="ts-filter-sheet-title" id="lrForgotTitle">Lupa Password</h2>
+                    <button type="button" class="ts-filter-close" data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body ts-filter-sheet-body lr-forgot-body">
+                    <p class="lr-forgot-desc" id="lrForgotDesc">Masukkan nomor HP atau email terdaftar, minta kode OTP 6 digit, lalu buat password baru (minimal 8 karakter).</p>
+                    <form class="lr-form lr-forgot-form" id="lrForgotForm" novalidate>
+                        <div class="lr-field">
+                            <label class="lr-label" for="lrForgotIdentifier">Nomor HP atau Email</label>
+                            <div class="lr-password-wrap">
+                                <input class="lr-input" type="text" id="lrForgotIdentifier" name="identifier" autocomplete="username" placeholder="08123456789 atau nama@email.com" required>
+                                <span class="lr-pass-toggle" aria-hidden="true" style="pointer-events:none;"><i class="ri-user-line"></i></span>
+                            </div>
+                        </div>
+                        <div class="lr-field">
+                            <div class="lr-field-head">
+                                <label class="lr-label" for="lrForgotOtp">Kode OTP (6 Digit)</label>
+                                <button type="button" class="lr-forgot" id="lrSendOtpBtn">Kirim Kode OTP</button>
+                            </div>
+                            <div class="lr-password-wrap">
+                                <input class="lr-input" type="text" id="lrForgotOtp" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Masukkan 6 digit kode OTP" autocomplete="one-time-code" required>
+                                <span class="lr-pass-toggle" aria-hidden="true" style="pointer-events:none;"><i class="ri-shield-keyhole-line"></i></span>
+                            </div>
+                        </div>
+                        <div class="lr-field">
+                            <label class="lr-label" for="lrForgotNewPass">Password Baru</label>
+                            <div class="lr-password-wrap">
+                                <input class="lr-input" type="password" id="lrForgotNewPass" minlength="8" placeholder="Minimal 8 karakter" autocomplete="new-password" required>
+                                <button type="button" class="lr-pass-toggle" aria-label="Tampilkan password" aria-pressed="false"><i class="ri-eye-line" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                        <div class="lr-field">
+                            <label class="lr-label" for="lrForgotConfirmPass">Konfirmasi Password Baru</label>
+                            <div class="lr-password-wrap">
+                                <input class="lr-input" type="password" id="lrForgotConfirmPass" minlength="8" placeholder="Ulangi password baru" autocomplete="new-password" required>
+                                <button type="button" class="lr-pass-toggle" aria-label="Tampilkan password" aria-pressed="false"><i class="ri-eye-line" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer ts-filter-sheet-footer">
+                    <button type="submit" form="lrForgotForm" class="ts-filter-apply is-active" id="lrForgotSubmit">Simpan Password Baru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="assets/js/login-register.js?v=3"></script>
+</body>
+
+</html>

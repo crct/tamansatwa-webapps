@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Detail Transaksi Toko | TAMANSATWA</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap"
+        rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <link rel="stylesheet" href="assets/css/mytransaction.css">
+    <style>
+        [data-theme=dark] header.default.heade-sticky {
+            background: rgb(14 14 14 / 60%);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme=light] header.default.heade-sticky {
+            background: rgba(255, 255, 255, 0.8);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(46, 184, 114, 0.12);
+            box-shadow: 0 4px 12px rgba(12, 12, 12, 0.08);
+        }
+
+        .tt-container {
+            padding: 16px 16px calc(30px + env(safe-area-inset-bottom, 0px));
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .tt-card {
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        [data-theme=light] .tt-card {
+            border-color: rgba(12, 12, 12, 0.08);
+            background: #ffffff;
+        }
+
+        .tt-card--primary,
+        [data-theme=light] .tt-card--primary {
+            border-color: var(--primary, #2eb872);
+        }
+
+        .tt-status-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 14px;
+        }
+
+        [data-theme=light] .tt-status-head {
+            border-bottom-color: rgba(12, 12, 12, 0.06);
+        }
+
+        .tt-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(46, 184, 114, 0.16);
+            color: #2eb872;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .tt-order-id-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tt-order-id {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+        }
+
+        .tt-order-date {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .tt-copy-btn {
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            background: rgba(46, 184, 114, 0.12);
+            color: #2eb872;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .tt-section-title {
+            margin: 0 0 12px 5px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tt-section-title i {
+            color: #2eb872;
+            font-size: 18px;
+        }
+
+        .tt-timeline {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tt-timeline-item {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding-left: 2px;
+        }
+
+        .tt-timeline-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(46, 184, 114, 0.16);
+            color: #2eb872;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .tt-timeline-item.is-done .tt-timeline-dot {
+            background: #2eb872;
+            color: #ffffff;
+        }
+
+        .tt-timeline-content h4 {
+            margin: 0 0 2px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark, #ffffff);
+        }
+
+        .tt-timeline-content p {
+            margin: 0;
+            font-size: 11.5px;
+            color: var(--secondary, #9a9a9a);
+            line-height: 1.45;
+        }
+
+        .tt-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+        }
+
+        [data-theme=light] .tt-row {
+            border-bottom-color: rgba(12, 12, 12, 0.06);
+        }
+
+        .tt-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .tt-row span {
+            color: var(--secondary, #9a9a9a);
+            flex-shrink: 0;
+        }
+
+        .tt-row strong {
+            color: var(--dark, #ffffff);
+            font-weight: 600;
+            text-align: right;
+            line-height: 1.45;
+        }
+
+        .tt-row.tt-row--total {
+            font-size: 16px;
+            padding-top: 12px;
+        }
+
+        .tt-row.tt-row--total strong {
+            color: #2eb872;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .tt-seller-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .tt-seller-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tt-seller-left h4 {
+            margin: 0 0 2px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+        }
+
+        .tt-seller-left p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .tt-seller-link {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            color: #2eb872;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .tt-bottom-bar {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+
+        .tt-btn-outline {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            background: transparent;
+            color: #2eb872;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .tt-btn-primary {
+            width: 100%;
+            padding: 11px 12px;
+            border: 0;
+            border-radius: 999px;
+            background: #2eb872;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+    </style>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="header-always-visible">
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky header-detail">
+                <div class="un-title-page go-back">
+                    <a href="mytransaction.html" class="icon visited" aria-label="Kembali">
+                        <i class="ri-arrow-drop-left-line"></i>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="un-title-page">
+                        <h1>Detail Transaksi</h1>
+                    </div>
+                </div>
+                <div class="un-block-right header-relative">
+                    <div class="btn-like-click shape-box">
+                        <div class="btnLike">
+                            <a href="toko.html" class="visited" aria-label="Toko">
+                                <div class="icon-inside">
+                                    <i class="ri-store-2-line"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <main class="tt-container">
+                <section class="tt-card">
+                    <div class="tt-status-head">
+                        <div>
+                            <span class="tt-status-badge">
+                                <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+                                <span id="ttStatusBadge">Selesai</span>
+                            </span>
+                            <div class="tt-order-id-row">
+                                <h2 class="tt-order-id" id="ttOrderId">TRX-TOKO-260705</h2>
+                            </div>
+                            <p class="tt-order-date" id="ttOrderDate">5 Jul 2026 · 11:20 WIB</p>
+                        </div>
+                        <button type="button" class="tt-copy-btn" id="ttCopyIdBtn">
+                            <i class="ri-file-copy-line" aria-hidden="true"></i>
+                            <span>Salin ID</span>
+                        </button>
+                    </div>
+
+                    <h3 class="tt-section-title"><i class="ri-route-line" aria-hidden="true"></i> Riwayat Status Pesanan
+                    </h3>
+                    <ul class="tt-timeline" id="ttTimeline"></ul>
+                </section>
+
+                <section class="tt-card">
+                    <h3 class="tt-section-title"><i class="ri-shopping-bag-3-line" aria-hidden="true"></i> Daftar Produk
+                        (<span id="ttProductCount">5</span> Produk)</h3>
+                    <div class="mt-toko-cart-list mt-0" id="ttProductList"></div>
+                </section>
+
+                <section class="tt-card">
+                    <h3 class="tt-section-title"><i class="ri-truck-line" aria-hidden="true"></i> Informasi Pengiriman
+                    </h3>
+                    <div class="tt-row">
+                        <span>Kurir</span>
+                        <strong id="ttCourier">Kurir Toko (-3km)</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>No. Resi</span>
+                        <strong id="ttResi">TS-KRR-260705</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>Penerima</span>
+                        <strong id="ttRecipient">Andi Pratama · 0812-8890-1122</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>Alamat</span>
+                        <strong id="ttAddress">Jl. Kemang Raya No. 24, Jakarta Selatan, DKI Jakarta 12730</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>Catatan</span>
+                        <strong id="ttNote">Tolong bungkus rapi dan cek tanggal kedaluwarsa.</strong>
+                    </div>
+                </section>
+
+                <section class="tt-card tt-card--primary">
+                    <h3 class="tt-section-title"><i class="ri-file-list-3-line" aria-hidden="true"></i> Rincian
+                        Pembayaran</h3>
+                    <div class="tt-row">
+                        <span>Metode Pembayaran</span>
+                        <strong id="ttMethod">QRIS TAMANSATWA</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>Waktu Pembayaran</span>
+                        <strong id="ttPaidAt">5 Jul 2026, 11:20 WIB</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>Subtotal Produk (<span id="ttTotalQty">6</span> pcs)</span>
+                        <strong id="ttSubtotal">Rp. 311.000</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>Ongkos Kirim</span>
+                        <strong id="ttShippingFee">Rp. 10.000</strong>
+                    </div>
+                    <div class="tt-row" id="ttUniqueCodeRow" hidden>
+                        <span>Kode Unik</span>
+                        <strong id="ttUniqueCode">+Rp. 0</strong>
+                    </div>
+                    <div class="tt-row">
+                        <span>Biaya Layanan</span>
+                        <strong id="ttServiceFee">Rp. 0</strong>
+                    </div>
+                    <div class="tt-row tt-row--total">
+                        <span>Total Bayar</span>
+                        <strong id="ttGrandTotal">Rp. 321.000</strong>
+                    </div>
+                </section>
+
+                <section class="tt-card" id="ttProofCard" hidden>
+                    <h3 class="tt-section-title"><i class="ri-image-line" aria-hidden="true"></i> Bukti Pembayaran</h3>
+                    <div id="ttProofPreviewWrap" hidden style="margin-bottom:10px;">
+                        <img id="ttProofImg" alt="Bukti pembayaran" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f1419;" />
+                    </div>
+                    <p id="ttProofEmptyNote" style="margin:0 0 10px;font-size:12.5px;color:#94a3b8;">Belum ada bukti transfer yang diunggah.</p>
+                    <input type="file" id="ttProofUploadInput" accept="image/jpeg,image/png,image/webp" hidden>
+                    <button type="button" id="ttProofUploadBtn" hidden style="width:100%;padding:10px 14px;border-radius:10px;border:1px dashed rgba(46,184,114,.45);background:rgba(46,184,114,.12);color:#34d382;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+                        <i class="ri-upload-2-line" aria-hidden="true"></i>
+                        <span>Upload Bukti Transfer</span>
+                    </button>
+                </section>
+
+                <section class="tt-card" id="ttBuyerActionsCard" hidden>
+                    <h3 class="tt-section-title"><i class="ri-shield-check-line" aria-hidden="true"></i> Tindakan Pembeli</h3>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <button type="button" id="ttConfirmReceivedBtn" hidden style="width:100%;padding:11px 14px;border-radius:10px;border:0;background:#2eb872;color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+                            <i class="ri-check-double-line" aria-hidden="true"></i>
+                            <span>Konfirmasi Pesanan Diterima</span>
+                        </button>
+                        <button type="button" id="ttCancelOrderBtn" hidden style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(248,113,113,.38);background:rgba(239,68,68,.12);color:#fca5a5;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+                            <i class="ri-close-circle-line" aria-hidden="true"></i>
+                            <span>Batalkan Pesanan</span>
+                        </button>
+                        <a href="chat.html" id="ttChatStoreBtn" style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(46,184,114,.35);background:rgba(46,184,114,.12);color:#34d382;font-size:12.5px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;">
+                            <i class="ri-chat-3-line" aria-hidden="true"></i>
+                            <span>Chat Admin Toko</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="tt-card">
+                    <div class="tt-seller-box">
+                        <div class="tt-seller-left">
+                            <span class="mt-toko-avatar-wrap">
+                                <img class="mt-toko-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2"
+                                    alt="TAMANSATWA OFC">
+                            </span>
+                            <div>
+                                <h4>TAMANSATWA OFC</h4>
+                                <p>Jl. Nusantara No. 12A, Pasir Gunung Selatan, Depok</p>
+                            </div>
+                        </div>
+                        <a href="toko.html" class="tt-seller-link">Kunjungi Toko</a>
+                    </div>
+                </section>
+            </main>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur bottom-paynow">
+            <div class="em_body_navigation border-0 -active-links paynow tt-bottom-bar">
+                <a href="mytransaction.html" class="tt-btn-outline">
+                    <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                    <span>Daftar Transaksi</span>
+                </a>
+                <a href="toko.html" class="tt-btn-primary">
+                    <i class="ri-repeat-line" aria-hidden="true"></i>
+                    <span>Beli Lagi</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/ts-toast.js?v=2"></script>
+    <script src="assets/js/toko-orders.js"></script>
+    <script>
+        (function () {
+            var TRANSACTIONS = {
+                'TRX-TOKO-260705': {
+                    id: 'TRX-TOKO-260705',
+                    status: 'Selesai',
+                    orderDate: '5 Jul 2026 · 11:20 WIB',
+                    courier: 'Kurir Toko (-3km)',
+                    resi: 'TS-KRR-260705',
+                    recipient: 'Andi Pratama · 0812-8890-1122',
+                    address: 'Jl. Kemang Raya No. 24, Jakarta Selatan, DKI Jakarta 12730',
+                    note: 'Tolong bungkus rapi dan cek tanggal kedaluwarsa.',
+                    method: 'QRIS TAMANSATWA',
+                    paidAt: '5 Jul 2026, 11:20 WIB',
+                    subtotal: 'Rp. 311.000',
+                    shippingFee: 'Rp. 10.000',
+                    serviceFee: 'Rp. 0',
+                    grandTotal: 'Rp. 321.000',
+                    totalQty: 6,
+                    timeline: [
+                        { title: 'Pesanan Selesai & Diterima', time: '5 Jul 2026, 14:45 WIB · Paket diterima langsung oleh penerima.', done: true },
+                        { title: 'Sedang Dikirim via Kurir Toko', time: '5 Jul 2026, 13:30 WIB · Kurir menuju alamat pengiriman.', done: false },
+                        { title: 'Dikemas oleh TAMANSATWA OFC', time: '5 Jul 2026, 12:05 WIB · Seluruh produk telah dicek dan dikemas.', done: false },
+                        { title: 'Pembayaran Terverifikasi', time: '5 Jul 2026, 11:20 WIB · Pembayaran via QRIS TAMANSATWA berhasil.', done: false },
+                        { title: 'Pesanan Dibuat', time: '5 Jul 2026, 11:15 WIB · Pesanan dibuat dari keranjang toko.', done: false }
+                    ],
+                    items: [
+                        {
+                            id: 'toko-mk-6',
+                            title: 'Equilibrio Adult Cat Food 1.5kg',
+                            image: 'images/toko/makanan-kucing-6.webp?v=2',
+                            unitPrice: 'Rp. 143.000 × 1',
+                            subtotal: 'Rp. 143.000'
+                        },
+                        {
+                            id: 'toko-mk-1',
+                            title: 'WHISKAS Creamy Chicken & Liver 48G',
+                            image: 'images/toko/makanan-kucing-1.webp?v=2',
+                            unitPrice: 'Rp. 26.000 × 2',
+                            subtotal: 'Rp. 52.000'
+                        },
+                        {
+                            id: 'toko-pk-4',
+                            title: 'Aatas Cat Kofu Clump Tofu Peach 6L',
+                            image: 'images/toko/pasir-kucing-4.webp?v=2',
+                            unitPrice: 'Rp. 40.000 × 1',
+                            subtotal: 'Rp. 40.000'
+                        },
+                        {
+                            id: 'toko-sh-1',
+                            title: 'Sebacare Gentle Shield Pure Aromatic 250ml',
+                            image: 'images/toko/shampoo-1.webp?v=2',
+                            unitPrice: 'Rp. 21.000 × 1',
+                            subtotal: 'Rp. 21.000'
+                        },
+                        {
+                            id: 'toko-ma-1',
+                            title: 'Pedigree Dentastix Large 261g',
+                            image: 'images/toko/makanan-anjing-1.webp?v=2',
+                            unitPrice: 'Rp. 55.000 × 1',
+                            subtotal: 'Rp. 55.000'
+                        }
+                    ]
+                }
+            };
+
+            function escapeHtml(val) {
+                return String(val)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            var params = new URLSearchParams(window.location.search);
+            var txId = params.get('id') || 'TRX-TOKO-260705';
+            var dynamicTx = (window.TokoOrders && typeof window.TokoOrders.getOrderById === 'function')
+                ? window.TokoOrders.getOrderById(txId)
+                : null;
+            var tx = dynamicTx || TRANSACTIONS[txId] || TRANSACTIONS['TRX-TOKO-260705'];
+
+            function renderTransaction(currentTx) {
+                document.getElementById('ttStatusBadge').textContent = currentTx.status;
+                document.getElementById('ttOrderId').textContent = currentTx.id;
+                document.getElementById('ttOrderDate').textContent = currentTx.orderDate;
+                document.getElementById('ttProductCount').textContent = currentTx.items.length;
+                document.getElementById('ttCourier').textContent = currentTx.courier;
+                document.getElementById('ttResi').textContent = currentTx.resi;
+                document.getElementById('ttRecipient').textContent = currentTx.recipient;
+                document.getElementById('ttAddress').textContent = currentTx.address;
+                document.getElementById('ttNote').textContent = currentTx.note;
+                document.getElementById('ttMethod').textContent = currentTx.method;
+                document.getElementById('ttPaidAt').textContent = currentTx.paidAt;
+                document.getElementById('ttTotalQty').textContent = currentTx.totalQty;
+                document.getElementById('ttSubtotal').textContent = currentTx.subtotal;
+                document.getElementById('ttShippingFee').textContent = currentTx.shippingFee;
+                var uniqueCodeRow = document.getElementById('ttUniqueCodeRow');
+                var uniqueCodeEl = document.getElementById('ttUniqueCode');
+                if (uniqueCodeRow && uniqueCodeEl) {
+                    if (currentTx.uniqueCode) {
+                        uniqueCodeEl.textContent = currentTx.uniqueCode;
+                        uniqueCodeRow.hidden = false;
+                    } else {
+                        uniqueCodeRow.hidden = true;
+                    }
+                }
+                document.getElementById('ttServiceFee').textContent = currentTx.serviceFee;
+                document.getElementById('ttGrandTotal').textContent = currentTx.grandTotal;
+
+                document.getElementById('ttTimeline').innerHTML = currentTx.timeline.map(function (step) {
+                    return '<li class="tt-timeline-item' + (step.done ? ' is-done' : '') + '">' +
+                        '<span class="tt-timeline-dot"><i class="' + (step.done ? 'ri-check-line' : 'ri-time-line') + '" aria-hidden="true"></i></span>' +
+                        '<div class="tt-timeline-content">' +
+                        '<h4>' + escapeHtml(step.title) + '</h4>' +
+                        '<p>' + escapeHtml(step.time) + '</p>' +
+                        '</div>' +
+                        '</li>';
+                }).join('');
+
+                document.getElementById('ttProductList').innerHTML = currentTx.items.map(function (item) {
+                    var href = 'produk-detail.html?id=' + encodeURIComponent(item.id);
+                    return '<div class="mt-toko-cart-item">' +
+                        '<a href="' + href + '">' +
+                        '<img class="mt-toko-cart-thumb" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '">' +
+                        '</a>' +
+                        '<div class="mt-toko-cart-info">' +
+                        '<a href="' + href + '" class="mt-toko-cart-title">' + escapeHtml(item.title) + '</a>' +
+                        '<div class="mt-toko-cart-bottom">' +
+                        '<div class="mt-toko-cart-prices">' +
+                        '<p class="mt-toko-cart-unit-price">' + escapeHtml(item.unitPrice) + '</p>' +
+                        '<p class="mt-toko-cart-subtotal">' + escapeHtml(item.subtotal) + '</p>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+                }).join('');
+
+                // Proof & buyer actions
+                var proofCard = document.getElementById('ttProofCard');
+                var proofWrap = document.getElementById('ttProofPreviewWrap');
+                var proofImg = document.getElementById('ttProofImg');
+                var proofEmpty = document.getElementById('ttProofEmptyNote');
+                var proofBtn = document.getElementById('ttProofUploadBtn');
+                var actionsCard = document.getElementById('ttBuyerActionsCard');
+                var confirmBtn = document.getElementById('ttConfirmReceivedBtn');
+                var cancelBtn = document.getElementById('ttCancelOrderBtn');
+                var rawSt = currentTx.rawStatus || '';
+
+                if (proofCard) {
+                    var hasProof = Boolean(currentTx.proofImage);
+                    var canUploadProof = rawSt === 'pending_payment' || rawSt === 'waiting_verification';
+                    proofCard.hidden = !hasProof && !canUploadProof;
+                    if (proofWrap && proofImg) {
+                        if (hasProof) {
+                            var src = String(currentTx.proofImage);
+                            if (src.indexOf('/v1/') === 0 && (window.location.port === '5500' || window.location.port === '5501')) {
+                                src = src;
+                            }
+                            proofImg.src = src;
+                            proofWrap.hidden = false;
+                        } else {
+                            proofWrap.hidden = true;
+                        }
+                    }
+                    if (proofEmpty) proofEmpty.hidden = hasProof;
+                    if (proofBtn) {
+                        proofBtn.hidden = !canUploadProof;
+                        proofBtn.style.display = canUploadProof ? 'flex' : 'none';
+                        if (hasProof) proofBtn.querySelector('span').textContent = 'Ganti Bukti Transfer';
+                    }
+                }
+
+                if (actionsCard && confirmBtn && cancelBtn) {
+                    var canConfirm = rawSt === 'shipped';
+                    var canCancel = rawSt === 'pending_payment' || rawSt === 'waiting_verification';
+                    var canResumePay = rawSt === 'pending_payment';
+                    actionsCard.hidden = false;
+                    confirmBtn.hidden = !canConfirm;
+                    confirmBtn.style.display = canConfirm ? 'flex' : 'none';
+                    cancelBtn.hidden = !canCancel;
+                    cancelBtn.style.display = canCancel ? 'flex' : 'none';
+
+                    var resumePayBtn = document.getElementById('ttResumePayBtn');
+                    if (canResumePay && currentTx.id) {
+                        if (!resumePayBtn) {
+                            resumePayBtn = document.createElement('a');
+                            resumePayBtn.id = 'ttResumePayBtn';
+                            resumePayBtn.className = confirmBtn.className || 'tt-btn-primary';
+                            resumePayBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-bottom:8px;';
+                            resumePayBtn.innerHTML = '<i class="ri-wallet-3-line" aria-hidden="true"></i><span>Lanjutkan Pembayaran</span>';
+                            confirmBtn.parentNode.insertBefore(resumePayBtn, confirmBtn);
+                        }
+                        var mLower = String(currentTx.method || '').toLowerCase();
+                        var payUrl = 'payment-qris.html?order=' + encodeURIComponent(currentTx.id);
+                        if (mLower.indexOf('transfer') !== -1 || mLower.indexOf('bca') !== -1) {
+                            payUrl = 'payment-transfer.html?order=' + encodeURIComponent(currentTx.id);
+                        } else if (mLower.indexOf('gopay') !== -1) {
+                            payUrl = 'payment-ewallet.html?method=gopay&order=' + encodeURIComponent(currentTx.id);
+                        } else if (mLower.indexOf('dana') !== -1) {
+                            payUrl = 'payment-ewallet.html?method=dana&order=' + encodeURIComponent(currentTx.id);
+                        } else if (mLower.indexOf('shopee') !== -1) {
+                            payUrl = 'payment-ewallet.html?method=shopeepay&order=' + encodeURIComponent(currentTx.id);
+                        }
+                        resumePayBtn.href = payUrl;
+                        resumePayBtn.hidden = false;
+                        resumePayBtn.style.display = 'flex';
+                    } else if (resumePayBtn) {
+                        resumePayBtn.hidden = true;
+                        resumePayBtn.style.display = 'none';
+                    }
+                    var chatStoreEl = document.getElementById('ttChatStoreBtn');
+                    if (chatStoreEl && currentTx.id) {
+                        var cp = new URLSearchParams();
+                        cp.set('id', 'toko-order-' + currentTx.id);
+                        cp.set('title', '[TOKO] Pesanan ' + currentTx.id);
+                        cp.set('seller', 'TAMANSATWA OFC');
+                        cp.set('phone', '081211223344');
+                        cp.set('price', currentTx.grandTotal || '');
+                        cp.set('category', 'Toko');
+                        cp.set('returnTo', 'transaksi-toko.html?id=' + encodeURIComponent(currentTx.id));
+                        cp.set('location', 'Cabang Depok');
+                        cp.set('from', 'transaksi-toko');
+                        chatStoreEl.href = 'chat-detail.html?' + cp.toString();
+                    }
+                }
+            }
+
+            function refreshOrderFromApi() {
+                if (!txId || !window.TokoOrders || typeof window.TokoOrders.fetchOrderFromApi !== 'function') return;
+                window.TokoOrders.fetchOrderFromApi(txId).then(function (remoteTx) {
+                    if (remoteTx) {
+                        tx = remoteTx;
+                        renderTransaction(remoteTx);
+                    }
+                }).catch(function () { });
+            }
+
+            var ttProofInput = document.getElementById('ttProofUploadInput');
+            var ttProofBtn = document.getElementById('ttProofUploadBtn');
+            if (ttProofBtn && ttProofInput) {
+                ttProofBtn.addEventListener('click', function () { ttProofInput.click(); });
+                ttProofInput.addEventListener('change', function () {
+                    var file = ttProofInput.files && ttProofInput.files[0];
+                    if (!file || !tx.id || !window.TS_API) return;
+                    ttProofBtn.disabled = true;
+                    window.TS_API.uploadImage(file).then(function (up) {
+                        if (!up || !up.url) throw new Error('Upload gagal');
+                        return window.TS_API.buyerOrderAction(tx.id, {
+                            action: 'submit_payment_proof',
+                            proof_image_url: up.url
+                        });
+                    }).then(function () {
+                        if (window.TSToast) window.TSToast.success('Bukti terkirim', 'Bukti transfer berhasil diunggah untuk diverifikasi.');
+                        refreshOrderFromApi();
+                    }).catch(function (err) {
+                        if (window.TSToast) window.TSToast.warning('Gagal unggah', (err && err.message) || 'Coba beberapa saat lagi.');
+                    }).finally(function () {
+                        ttProofBtn.disabled = false;
+                        ttProofInput.value = '';
+                    });
+                });
+            }
+
+            var ttConfirmBtn = document.getElementById('ttConfirmReceivedBtn');
+            if (ttConfirmBtn) {
+                ttConfirmBtn.addEventListener('click', function () {
+                    if (!tx.id || !window.TS_API) return;
+                    ttConfirmBtn.disabled = true;
+                    window.TS_API.buyerOrderAction(tx.id, { action: 'confirm_received' }).then(function () {
+                        if (window.TSToast) window.TSToast.success('Pesanan selesai', 'Terima kasih telah mengonfirmasi penerimaan pesanan.');
+                        refreshOrderFromApi();
+                    }).catch(function (err) {
+                        if (window.TSToast) window.TSToast.warning('Gagal konfirmasi', (err && err.message) || 'Coba beberapa saat lagi.');
+                    }).finally(function () {
+                        ttConfirmBtn.disabled = false;
+                    });
+                });
+            }
+
+            var ttCancelBtn = document.getElementById('ttCancelOrderBtn');
+            if (ttCancelBtn) {
+                ttCancelBtn.addEventListener('click', function () {
+                    if (!tx.id || !window.TS_API) return;
+                    var ask = window.TSConfirm
+                        ? window.TSConfirm({
+                            title: 'Batalkan Pesanan?',
+                            message: 'Yakin ingin membatalkan pesanan ' + tx.id + '?',
+                            confirmLabel: 'Ya, Batalkan',
+                            cancelLabel: 'Kembali',
+                            danger: true
+                        })
+                        : Promise.resolve(true);
+                    ask.then(function (confirmed) {
+                        if (!confirmed) return;
+                        ttCancelBtn.disabled = true;
+                        window.TS_API.buyerOrderAction(tx.id, { action: 'cancel_order' }).then(function () {
+                            if (window.TSToast) window.TSToast.warning('Pesanan dibatalkan', 'Pesanan telah dibatalkan.');
+                            refreshOrderFromApi();
+                        }).catch(function (err) {
+                            if (window.TSToast) window.TSToast.warning('Gagal batal', (err && err.message) || 'Coba beberapa saat lagi.');
+                        }).finally(function () {
+                            ttCancelBtn.disabled = false;
+                        });
+                    });
+                });
+            }
+
+            renderTransaction(tx);
+
+            if (txId && txId !== 'TRX-TOKO-260705' && window.TokoOrders && typeof window.TokoOrders.fetchOrderFromApi === 'function') {
+                window.TokoOrders.fetchOrderFromApi(txId).then(function (remoteTx) {
+                    if (remoteTx) {
+                        tx = remoteTx;
+                        renderTransaction(remoteTx);
+                    }
+                }).catch(function () { });
+            }
+
+            var copyBtn = document.getElementById('ttCopyIdBtn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(tx.id).then(function () {
+                            if (window.TSToast) {
+                                window.TSToast.success('Berhasil disalin', 'ID Transaksi ' + tx.id + ' disalin.');
+                            }
+                        });
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

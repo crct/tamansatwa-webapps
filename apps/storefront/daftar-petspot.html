@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34">
+    <title>Daftar Pet Spot | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description" content="Daftarkan toko atau layanan hewan kamu sebagai Pet Spot di TAMANSATWA. Pet Shop, Pet Care, Klinik, dan layanan pet lainnya.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="assets/css/edit-profil.css">
+    <link rel="stylesheet" href="assets/css/daftar-petspot.css">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="pi-page">
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div class="pi-app">
+        <header class="pi-header">
+            <a href="index.html" class="pi-back" aria-label="Kembali">
+                <i class="ri-arrow-left-line" aria-hidden="true"></i>
+            </a>
+            <h1 class="pi-header-title">Daftar Pet Spot</h1>
+        </header>
+
+        <main class="pi-body">
+            <div class="pi-intro">
+                <div class="pi-intro-icon" aria-hidden="true">
+                    <i class="ri-store-2-line"></i>
+                </div>
+                <div>
+                    <h2 class="pi-intro-title">Daftarkan Pet Spot kamu</h2>
+                    <p class="pi-intro-text">Tampilkan toko atau layanan hewan kamu di peta Pet Spot TAMANSATWA agar mudah ditemukan pemilik hewan terdekat.</p>
+                </div>
+            </div>
+
+            <form id="psForm" novalidate>
+                <section class="pi-section" aria-labelledby="psSectionType">
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">1</span>
+                        <h2 class="pi-section-title" id="psSectionType">Jenis Pet Spot</h2>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="psSpotType">Pilih Jenis Pet Spot <span class="pi-required">*</span></label>
+                        <div class="pi-select-wrap">
+                            <select class="pi-select" id="psSpotType" name="spotType" required>
+                                <option value="">Pilih jenis pet spot</option>
+                            </select>
+                            <i class="ri-arrow-down-s-line pi-select-chevron" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div id="psTypeSummary" class="pi-category-summary" hidden></div>
+                </section>
+
+                <section class="pi-section" id="psDetailSection" aria-labelledby="psSectionDetail" hidden>
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">2</span>
+                        <h2 class="pi-section-title" id="psSectionDetail">Spesifikasi Layanan</h2>
+                    </div>
+
+                    <div id="psDynamicFields"></div>
+                </section>
+
+                <section class="pi-section" id="psInfoSection" aria-labelledby="psSectionInfo" hidden>
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">3</span>
+                        <h2 class="pi-section-title" id="psSectionInfo">Informasi Bisnis</h2>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="psSpotName">Nama Pet Spot <span class="pi-required">*</span></label>
+                        <input type="text" class="pi-input" id="psSpotName" name="spotName" required maxlength="120" placeholder="Contoh: SatwaMart Pet Shop">
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="psOwnerName">Nama Pemilik / PIC <span class="pi-required">*</span></label>
+                        <input type="text" class="pi-input" id="psOwnerName" name="ownerName" required placeholder="Nama lengkap penanggung jawab">
+                    </div>
+
+                    <div class="pi-grid-2">
+                        <div class="pi-field">
+                            <label class="pi-label" for="psWhatsapp">WhatsApp <span class="pi-required">*</span></label>
+                            <input type="tel" class="pi-input" id="psWhatsapp" name="whatsapp" required inputmode="tel" placeholder="08xxxxxxxxxx">
+                        </div>
+                        <div class="pi-field">
+                            <label class="pi-label" for="psEmail">Email</label>
+                            <input type="email" class="pi-input" id="psEmail" name="email" placeholder="email@bisnis.com">
+                        </div>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" id="psLocationLabel">Lokasi Pet Spot</label>
+                        <button type="button" class="pi-location-readonly ps-location-picker" id="psMapOpen" aria-labelledby="psLocationLabel">
+                            <i class="ri-map-pin-line" aria-hidden="true"></i>
+                            <span id="psLocationText">Jakarta Selatan</span>
+                            <span class="ps-location-action">Pilih di Peta <i class="ri-arrow-right-s-line" aria-hidden="true"></i></span>
+                        </button>
+                        <div class="ps-map-thumb-card" id="psMapThumbWrap" hidden>
+                            <div class="ps-map-thumb-canvas" id="psMapThumbCanvas"></div>
+                            <div class="ps-map-thumb-overlay">
+                                <span class="ps-map-thumb-city">
+                                    <i class="ri-map-pin-2-fill" aria-hidden="true"></i>
+                                    <span id="psMapThumbCity">Jakarta Selatan</span>
+                                </span>
+                                <button type="button" class="ps-map-thumb-change" id="psMapChangeBtn">
+                                    Ubah Lokasi
+                                </button>
+                            </div>
+                        </div>
+                        <input type="hidden" id="psLocation" name="location" value="Jakarta Selatan">
+                        <input type="hidden" id="psLat" name="lat">
+                        <input type="hidden" id="psLng" name="lng">
+                        <p class="pi-hint" id="psMapCoordsHint" hidden></p>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="psAddress">Alamat Lengkap <span class="pi-required">*</span></label>
+                        <textarea class="pi-textarea" id="psAddress" name="address" required placeholder="Jl., nomor, RT/RW, kelurahan, kecamatan..."></textarea>
+                    </div>
+                </section>
+
+                <section class="pi-section" id="psServiceSection" aria-labelledby="psSectionService" hidden>
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">4</span>
+                        <h2 class="pi-section-title" id="psSectionService">Layanan & Deskripsi</h2>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label">Jenis Hewan Dilayani <span class="pi-required">*</span></label>
+                        <div class="pi-delivery-options" id="psAnimalTypes">
+                            <div class="pi-chip">
+                                <input type="checkbox" id="psAnimalKucing" name="animals" value="kucing">
+                                <label for="psAnimalKucing">Kucing</label>
+                            </div>
+                            <div class="pi-chip">
+                                <input type="checkbox" id="psAnimalAnjing" name="animals" value="anjing">
+                                <label for="psAnimalAnjing">Anjing</label>
+                            </div>
+                            <div class="pi-chip">
+                                <input type="checkbox" id="psAnimalIkan" name="animals" value="ikan">
+                                <label for="psAnimalIkan">Ikan</label>
+                            </div>
+                            <div class="pi-chip">
+                                <input type="checkbox" id="psAnimalBurung" name="animals" value="burung">
+                                <label for="psAnimalBurung">Burung</label>
+                            </div>
+                            <div class="pi-chip">
+                                <input type="checkbox" id="psAnimalReptil" name="animals" value="reptil">
+                                <label for="psAnimalReptil">Reptil</label>
+                            </div>
+                            <div class="pi-chip">
+                                <input type="checkbox" id="psAnimalLainnya" name="animals" value="lainnya">
+                                <label for="psAnimalLainnya">Lainnya</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label">Jadwal Operasional</label>
+                        <div class="ps-schedule-box">
+                            <div class="ps-schedule-sub">
+                                <span class="ps-schedule-caption">Hari Buka</span>
+                                <div class="ps-days-grid" id="psOpenDays">
+                                    <div class="pi-chip ps-day-chip">
+                                        <input type="checkbox" id="psDaySen" name="openDays" value="senin" checked>
+                                        <label for="psDaySen">Sen</label>
+                                    </div>
+                                    <div class="pi-chip ps-day-chip">
+                                        <input type="checkbox" id="psDaySel" name="openDays" value="selasa" checked>
+                                        <label for="psDaySel">Sel</label>
+                                    </div>
+                                    <div class="pi-chip ps-day-chip">
+                                        <input type="checkbox" id="psDayRab" name="openDays" value="rabu" checked>
+                                        <label for="psDayRab">Rab</label>
+                                    </div>
+                                    <div class="pi-chip ps-day-chip">
+                                        <input type="checkbox" id="psDayKam" name="openDays" value="kamis" checked>
+                                        <label for="psDayKam">Kam</label>
+                                    </div>
+                                    <div class="pi-chip ps-day-chip">
+                                        <input type="checkbox" id="psDayJum" name="openDays" value="jumat" checked>
+                                        <label for="psDayJum">Jum</label>
+                                    </div>
+                                    <div class="pi-chip ps-day-chip">
+                                        <input type="checkbox" id="psDaySab" name="openDays" value="sabtu" checked>
+                                        <label for="psDaySab">Sab</label>
+                                    </div>
+                                    <div class="pi-chip ps-day-chip">
+                                        <input type="checkbox" id="psDayMin" name="openDays" value="minggu">
+                                        <label for="psDayMin">Min</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pi-grid-2 ps-hours-grid">
+                                <div class="pi-field">
+                                    <label class="pi-label" for="psOpenTime">Jam Buka <span class="pi-required">*</span></label>
+                                    <input type="time" class="pi-input ps-time-input" id="psOpenTime" name="openTime" required>
+                                </div>
+                                <div class="pi-field">
+                                    <label class="pi-label" for="psCloseTime">Jam Tutup <span class="pi-required">*</span></label>
+                                    <input type="time" class="pi-input ps-time-input" id="psCloseTime" name="closeTime" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="psDescription">Deskripsi Pet Spot <span class="pi-required">*</span></label>
+                        <textarea class="pi-textarea" id="psDescription" name="description" required placeholder="Jelaskan layanan, fasilitas, pengalaman tim, dan keunggulan Pet Spot kamu..."></textarea>
+                        <p class="pi-hint">Semakin detail, semakin mudah ditemukan pelanggan.</p>
+                    </div>
+                </section>
+
+                <section class="pi-section" id="psVideoSection" aria-labelledby="psSectionVideo">
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">5</span>
+                        <h2 class="pi-section-title" id="psSectionVideo">Video Pet Spot</h2>
+                    </div>
+
+                    <div class="pi-video-upload" id="psVideoUpload"></div>
+                    <input type="file" id="psVideoInput" accept="video/mp4,video/quicktime,video/webm,video/*" hidden>
+
+                    <div class="pi-photo-meta">
+                        <span class="pi-photo-count" id="psVideoStatus">Belum ada video</span>
+                        <span class="pi-hint">Format · MP4-MOV · maks. 50 MB</span>
+                    </div>
+                </section>
+
+                <section class="pi-section" id="psPhotoSection" aria-labelledby="psSectionPhoto">
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">6</span>
+                        <h2 class="pi-section-title" id="psSectionPhoto">Foto Pet Spot</h2>
+                    </div>
+
+                    <div class="pi-photo-grid" id="psPhotoGrid"></div>
+                    <input type="file" id="psPhotoInput" accept="image/*" multiple hidden>
+
+                    <div class="pi-photo-meta">
+                        <span class="pi-photo-count" id="psPhotoCount">0 / 6 foto</span>
+                        <span class="pi-hint">Foto pertama menjadi logo / cover Pet Spot</span>
+                    </div>
+                </section>
+            </form>
+        </main>
+
+        <footer class="pi-footer">
+            <button type="submit" class="pi-submit" form="psForm">
+                <i class="ri-store-2-line" aria-hidden="true"></i>
+                Daftar Pet Spot Sekarang!
+            </button>
+        </footer>
+    </div>
+
+    <div class="modal fade ts-filter-modal transition-bottom screenFull ep-map-modal" id="epMapModal" tabindex="-1" aria-labelledby="epMapTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable ts-filter-sheet-dialog">
+            <div class="modal-content ts-filter-sheet">
+                <div class="ts-filter-sheet-handle" aria-hidden="true"></div>
+                <div class="modal-header ts-filter-sheet-header ep-map-header">
+                    <h2 class="ts-filter-sheet-title" id="epMapTitle">Pilih Lokasi Pet Spot</h2>
+                    <button type="button" class="ep-map-locate" id="epMapLocate" aria-label="Gunakan lokasi saya">
+                        <i class="ri-focus-3-line" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="ts-filter-close" data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body ts-filter-sheet-body ep-map-body">
+                    <div class="ep-map-search">
+                        <label class="ep-map-search-label" for="epMapSearchInput">Cari Lokasi</label>
+                        <div class="ep-map-search-row">
+                            <div class="ep-map-search-field">
+                                <i class="ri-search-line" aria-hidden="true"></i>
+                                <input type="search" class="ep-map-search-input" id="epMapSearchInput" placeholder="Contoh: Kemang Raya, Jakarta Selatan" autocomplete="off" enterkeyhint="search">
+                            </div>
+                            <button type="button" class="ep-map-search-btn" id="epMapSearchBtn" aria-label="Cari lokasi">
+                                <i class="ri-search-2-line" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <ul class="ep-map-results" id="epMapResults" hidden></ul>
+                    </div>
+                    <div class="ep-map-stage" id="epMapStage">
+                        <div class="ep-map-canvas" id="epMapCanvas" role="application" aria-label="Peta pemilih lokasi"></div>
+                        <div class="ep-map-pin" aria-hidden="true">
+                            <i class="ri-map-pin-2-fill"></i>
+                            <span class="ep-map-pin-shadow"></span>
+                        </div>
+                    </div>
+                    <p class="ep-map-drag-hint"><i class="ri-drag-move-2-line" aria-hidden="true"></i> Geser peta untuk menyesuaikan titik lokasi</p>
+                    <div class="ep-map-preview" id="epMapPreview">
+                        <span class="ep-map-preview-label">Alamat terpilih</span>
+                        <p class="ep-map-preview-text" id="epMapPreviewText">Geser peta untuk memuat alamat...</p>
+                    </div>
+                </div>
+                <div class="modal-footer ts-filter-sheet-footer">
+                    <button type="button" class="ts-filter-apply is-active" id="epMapConfirm">Gunakan Lokasi Ini</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/edit-profil-map.js"></script>
+    <script src="assets/js/daftar-petspot.js"></script>
+</body>
+
+</html>

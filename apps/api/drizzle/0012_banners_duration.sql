@@ -1,0 +1,1 @@
+ALTER TABLE banners ADD COLUMN duration_days INTEGER NOT NULL DEFAULT 7;

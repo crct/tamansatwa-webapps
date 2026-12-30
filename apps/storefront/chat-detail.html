@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Detail Chat | TAMANSATWA</title>
+    <meta name="description" content="Percakapan chat TAMANSATWA seputar iklan hewan dan tanaman.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap"
+        rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/chat-detail.css">
+    <style>
+        .cd-store-context {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 8px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(46, 184, 114, 0.08);
+            border: 1px solid rgba(46, 184, 114, 0.35);
+        }
+
+        .cd-store-context[hidden] {
+            display: none !important;
+        }
+
+        .cd-store-context__img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #1a2127;
+        }
+
+        .cd-store-context__info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cd-store-context__kicker {
+            display: block;
+            font-size: 10px;
+            color: #9aa3b2;
+            margin-bottom: 1px;
+        }
+
+        .cd-store-context__title {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #f3f6f8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cd-store-context__price {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #2eb872;
+        }
+
+        .cd-store-context__close {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(255, 255, 255, 0.08);
+            color: #9aa3b2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .cd-product-bubble {
+            width: min(290px, 78vw);
+            border: 1px solid #203029;
+            border-radius: 14px;
+            background: #11161a;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cd-product-bubble__top {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .cd-product-bubble__img {
+            width: 68px;
+            height: 68px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #1c242b;
+            flex-shrink: 0;
+        }
+
+        .cd-product-bubble__meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cd-product-bubble__title {
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: #f3f6f8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin: 0 0 6px;
+        }
+
+        .cd-product-bubble__price {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #f87171;
+            margin: 0;
+        }
+
+        .cd-product-bubble__actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .cd-product-bubble__btn {
+            height: 34px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid #2eb872;
+        }
+
+        .cd-product-bubble__btn--outline {
+            background: transparent;
+            color: #2eb872;
+        }
+
+        .cd-product-bubble__btn--solid {
+            background: #2eb872;
+            color: #ffffff;
+            border-color: #2eb872;
+        }
+
+        .cd-header-status.is-typing {
+            color: #2eb872 !important;
+            font-style: italic;
+        }
+
+        .cd-reply-quote {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 6px 8px;
+            margin-bottom: 6px;
+            border-left: 3px solid #2eb872;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.24);
+            font-size: 11px;
+        }
+
+        .cd-reply-quote__thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #1a2127;
+        }
+
+        .cd-reply-quote__body {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .cd-reply-quote__sender {
+            font-weight: 600;
+            color: #4ade80;
+            font-size: 10.5px;
+        }
+
+        .cd-reply-quote__prod {
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .cd-reply-quote__text {
+            color: #cbd5e1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cd-msg-foot {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .cd-msg-reply-btn {
+            border: 0;
+            background: transparent;
+            color: inherit;
+            opacity: 0.7;
+            font-size: 11px;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .cd-msg-reply-btn:hover {
+            opacity: 1;
+        }
+
+        .mt-toko-avatar-wrap {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #323232;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .mt-toko-avatar-wrap[hidden] {
+            display: none !important;
+        }
+
+        .mt-toko-avatar {
+            width: 24px !important;
+            height: 24px !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            object-fit: contain !important;
+            display: block;
+        }
+
+        .cd-toko-msg-avatar-wrap {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #323232;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            align-self: flex-end;
+        }
+
+        .cd-toko-msg-avatar {
+            width: 16px !important;
+            height: 16px !important;
+            object-fit: contain !important;
+            display: block;
+        }
+        .cd-msg-media-wrap {
+            margin: 2px 0 6px;
+            border-radius: 10px;
+            overflow: hidden;
+            max-width: 240px;
+            background: rgba(0, 0, 0, 0.25);
+        }
+        .cd-msg-media-img {
+            display: block;
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        .cd-msg-media-video {
+            display: block;
+            width: 100%;
+            max-height: 260px;
+            border-radius: 10px;
+            background: #000;
+        }
+        .cd-attach.is-uploading {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="chat-detail-page">
+    <div class="cd-app">
+        <header class="cd-header">
+            <a href="chat.html" class="cd-back" id="cdBackBtn" aria-label="Kembali">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <div class="cd-header-user">
+                <div class="image-user" id="cdHeaderTokoWrap" hidden>
+                    <span class="mt-toko-avatar-wrap">
+                        <img class="mt-toko-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="TAMANSATWA OFC">
+                    </span>
+                </div>
+                <img class="cd-header-avatar" id="cdHeaderAvatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="">
+                <div class="cd-header-info">
+                    <h1 class="cd-header-name" id="cdHeaderName">Pengguna</h1>
+                    <p class="cd-header-status" id="cdHeaderStatus">Online</p>
+                </div>
+            </div>
+            <div class="cd-header-actions">
+                <button type="button" class="cd-icon-btn" id="cdReportBtn" aria-label="Laporkan pengguna"
+                    aria-pressed="false">
+                    <i class="ri-triangular-flag-line" id="cdReportIcon" aria-hidden="true"></i>
+                </button>
+                <div class="cd-header-menu-wrap">
+                    <button type="button" class="cd-icon-btn" id="cdMoreBtn" aria-label="Opsi lainnya"
+                        aria-expanded="false" aria-haspopup="true">
+                        <i class="ri-more-2-line" aria-hidden="true"></i>
+                    </button>
+                    <div class="cd-header-menu" id="cdHeaderMenu" role="menu" aria-hidden="true">
+                        <button type="button" class="cd-header-menu-item" role="menuitem" data-menu-action="profile">
+                            <i class="ri-user-line" aria-hidden="true"></i>
+                            <span>Lihat Profile</span>
+                        </button>
+                        <button type="button" class="cd-header-menu-item cd-header-menu-item--danger" role="menuitem"
+                            data-menu-action="delete">
+                            <i class="ri-delete-bin-line" aria-hidden="true"></i>
+                            <span>Delete Chat</span>
+                        </button>
+                        <button type="button" class="cd-header-menu-item" role="menuitem" data-menu-action="report">
+                            <i class="ri-triangular-flag-line" aria-hidden="true"></i>
+                            <span>Laporkan Pengguna</span>
+                        </button>
+                        <button type="button" class="cd-header-menu-item" id="cdMuteNotifBtn" role="menuitem"
+                            data-menu-action="mute">
+                            <i class="ri-notification-off-line" id="cdMuteNotifIcon" aria-hidden="true"></i>
+                            <span id="cdMuteNotifLabel">Matikan Notifikasi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="cd-body" id="cdBody">
+            <div class="cd-transaction-warning" id="cdTransactionWarning" role="alert">
+                <i class="cd-transaction-warning-bg ri-secure-payment-line" aria-hidden="true"></i>
+                <div class="cd-transaction-warning-content">
+                    <p class="cd-transaction-warning-title">Cara Aman Untuk Bertransaksi</p>
+                    <ul class="cd-transaction-warning-list">
+                        <li>Utamakan <strong>COD</strong> atau <strong>Pantau Langsung</strong> ke Lokasi yach! Untuk
+                            kamu memastikan adopsi sesuai dengan yang sudah disepakati!</li>
+                        <li><strong>Cek Track Record</strong> Penjual atau <strong>Video Call</strong> biar lebih
+                            <strong>PASTI</strong>! Penjual jujur pasti ga ragu buat lakuin hal ini!
+                        </li>
+                    </ul>
+                </div>
+                <button type="button" class="cd-transaction-warning-close" id="cdTransactionWarningClose"
+                    aria-label="Tutup peringatan">
+                    <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <article class="cd-ad-card" id="cdAdCard">
+                <div class="cd-ad-cover">
+                    <img class="lazy cd-ad-image" id="cdAdImage" data-src="images/iklan/iklan-bsh-1.jpg" alt="">
+                </div>
+                <h2 class="cd-ad-title" id="cdAdTitle">Judul Iklan</h2>
+                <div class="cd-ad-meta">
+                    <span class="cd-ad-location"><i class="ri-map-pin-line" aria-hidden="true"></i><span
+                            id="cdAdLocation">Jakarta</span></span>
+                    <span class="cd-ad-meta-sep">·</span>
+                    <span class="cd-ad-price" id="cdAdPrice">Rp. 0</span>
+                </div>
+                <a href="iklan-detail.html" class="cd-ad-link" id="cdAdLink">
+                    Lihat Iklan <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </a>
+            </article>
+
+            <div class="cd-messages" id="cdMessages"></div>
+        </main>
+
+        <footer class="cd-composer">
+            <div class="cd-store-context" id="cdReplyPreview" hidden>
+                <div class="cd-store-context__info">
+                    <span class="cd-store-context__kicker" id="cdReplyPreviewLabel">Membalas pesan</span>
+                    <span class="cd-store-context__title" id="cdReplyPreviewText"></span>
+                </div>
+                <button type="button" class="cd-store-context__close" id="cdReplyPreviewClose" aria-label="Batal balas">
+                    <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="cd-store-context" id="cdStoreContext" hidden>
+                <img class="cd-store-context__img" id="cdStoreContextImg" src="images/avatar/avatar-tamansatwa.svg?v=2"
+                    alt="">
+                <div class="cd-store-context__info">
+                    <span class="cd-store-context__kicker">Produk akan dilampirkan saat kirim</span>
+                    <span class="cd-store-context__title" id="cdStoreContextTitle">Produk Toko</span>
+                    <span class="cd-store-context__price" id="cdStoreContextPrice"></span>
+                </div>
+                <button type="button" class="cd-store-context__close" id="cdStoreContextClose"
+                    aria-label="Hapus lampiran produk">
+                    <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="cd-rekber-slide" id="cdRekberSlide">
+                <div class="cd-rekber-slide-track" id="cdRekberTrack">
+                    <div class="cd-rekber-slide-fill" id="cdRekberFill"></div>
+                    <span class="cd-rekber-slide-label" id="cdRekberLabel">
+                        <i class="ri-secure-payment-line" aria-hidden="true"></i>
+                        <span>Slide Untuk Transaksi REKBER</span>
+                    </span>
+                    <div class="cd-rekber-slide-thumb" id="cdRekberThumb" role="slider"
+                        aria-label="Geser untuk mengajukan Rekber" aria-valuemin="0" aria-valuemax="100"
+                        aria-valuenow="0" tabindex="0">
+                        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="cd-composer-inner">
+                <input type="file" id="cdAttachInput" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden>
+                <button type="button" class="cd-attach" id="cdAttachBtn" aria-label="Lampirkan gambar atau video">
+                    <i class="ri-attachment-2"></i>
+                </button>
+                <textarea class="cd-input" id="cdInput" rows="1" maxlength="1200" placeholder="Ketik pesan..."
+                    aria-label="Ketik pesan"></textarea>
+                <button type="button" class="cd-send" id="cdSend" aria-label="Kirim pesan" disabled>
+                    <i class="ri-send-ins-line"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <div class="cd-report-modal" id="cdReportModal" aria-hidden="true">
+        <div class="cd-report-modal-backdrop" data-report-close></div>
+        <div class="cd-report-modal-panel" role="dialog" aria-modal="true" aria-labelledby="cdReportModalTitle">
+            <h2 class="cd-report-modal-title" id="cdReportModalTitle">Laporkan Pengguna</h2>
+            <p class="cd-report-modal-subtitle">Pilih alasan pelaporan dan jelaskan detailnya agar tim kami dapat
+                menindaklanjuti.</p>
+            <form id="cdReportForm">
+                <fieldset class="cd-report-reasons">
+                    <legend class="visually-hidden">Alasan pelaporan</legend>
+                    <label class="cd-report-reason">
+                        <input type="radio" name="report-reason" value="scam" required>
+                        <span class="cd-report-reason-text">User terindikasi melakukan penipuan/scam</span>
+                    </label>
+                    <label class="cd-report-reason">
+                        <input type="radio" name="report-reason" value="inappropriate">
+                        <span class="cd-report-reason-text">Iklan Konten Tidak Layak (kekerasan, pornografi, barang
+                            terlarang)</span>
+                    </label>
+                    <label class="cd-report-reason">
+                        <input type="radio" name="report-reason" value="harassment">
+                        <span class="cd-report-reason-text">User terindikasi melakukan perilaku Tidak Menyenangkan &amp;
+                            Pelecehan</span>
+                    </label>
+                    <label class="cd-report-reason">
+                        <input type="radio" name="report-reason" value="other">
+                        <span class="cd-report-reason-text">Alasan lainnya</span>
+                    </label>
+                </fieldset>
+                <label class="cd-report-detail-label" for="cdReportDetail">Tuliskan Alasan Detail</label>
+                <textarea class="cd-report-detail" id="cdReportDetail" name="report-detail"
+                    placeholder="Jelaskan detail kejadian atau bukti yang kamu miliki..."></textarea>
+                <div class="cd-report-modal-actions">
+                    <button type="button" class="cd-report-btn cd-report-btn--cancel" data-report-close>Batal</button>
+                    <button type="submit" class="cd-report-btn cd-report-btn--submit"
+                        id="cdReportSubmit">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function initChatDetailViewport() {
+            if (!document.body.classList.contains('chat-detail-page')) {
+                return;
+            }
+
+            var root = document.documentElement;
+            var bodyEl = document.getElementById('cdBody');
+            var backBtn = document.getElementById('cdBackBtn');
+            var vpParams = new URLSearchParams(window.location.search);
+            var vpRawChatId = vpParams.get('id') || '';
+            if (backBtn) {
+                var isStoreEntry = vpParams.get('seller') === 'TAMANSATWA OFC' || vpParams.get('category') === 'Toko';
+                var prodBackId = vpParams.get('listingId');
+                var rawReturnTo = vpParams.get('returnTo') || '';
+                var safeReturnTo = (rawReturnTo && !/^[a-z]+:/i.test(rawReturnTo) && rawReturnTo.indexOf('//') !== 0) ? rawReturnTo : '';
+                if (safeReturnTo && vpRawChatId) {
+                    try { sessionStorage.setItem('ts_chat_return_' + vpRawChatId, safeReturnTo); } catch (e) { }
+                } else if (vpRawChatId) {
+                    try { safeReturnTo = sessionStorage.getItem('ts_chat_return_' + vpRawChatId) || ''; } catch (e) { }
+                }
+                var fallbackBackUrl = safeReturnTo || (isStoreEntry
+                    ? (prodBackId ? ('produk-detail.html?id=' + encodeURIComponent(prodBackId)) : 'toko.html')
+                    : 'chat.html');
+                backBtn.setAttribute('href', fallbackBackUrl);
+                backBtn.addEventListener('click', function (event) {
+                    var storedReturn = safeReturnTo;
+                    if (!storedReturn && vpRawChatId) {
+                        try { storedReturn = sessionStorage.getItem('ts_chat_return_' + vpRawChatId) || ''; } catch (e) { }
+                    }
+                    if (storedReturn) {
+                        event.preventDefault();
+                        window.location.href = storedReturn;
+                        return;
+                    }
+                    var ref = document.referrer || '';
+                    var sameOrigin = ref && ref.indexOf(window.location.origin) === 0 && ref.indexOf('chat-detail.html') === -1;
+                    if (sameOrigin && window.history.length > 1) {
+                        event.preventDefault();
+                        window.history.back();
+                    }
+                });
+            }
+            var inputEl = document.getElementById('cdInput');
+            var rafId = 0;
+            var lastTop = -1;
+            var lastH = -1;
+
+            function applyViewport(top, height) {
+                if (top === lastTop && height === lastH) {
+                    return;
+                }
+                lastTop = top;
+                lastH = height;
+                root.style.setProperty('--cd-vv-h', height + 'px');
+                root.style.setProperty('--cd-vv-top', top + 'px');
+            }
+
+            function readViewport() {
+                var vv = window.visualViewport;
+                if (!vv) {
+                    return;
+                }
+                applyViewport(Math.round(vv.offsetTop), Math.round(vv.height));
+            }
+
+            function scheduleSync() {
+                if (rafId) {
+                    return;
+                }
+                rafId = window.requestAnimationFrame(function () {
+                    rafId = 0;
+                    readViewport();
+                });
+            }
+
+            function scrollMessagesToBottom() {
+                if (bodyEl) {
+                    bodyEl.scrollTop = bodyEl.scrollHeight;
+                }
+            }
+
+            readViewport();
+
+            window.addEventListener('resize', scheduleSync, { passive: true });
+            window.addEventListener('orientationchange', function () {
+                lastTop = -1;
+                lastH = -1;
+                scheduleSync();
+            }, { passive: true });
+            window.addEventListener('pageshow', scheduleSync, { passive: true });
+
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', scheduleSync, { passive: true });
+                window.visualViewport.addEventListener('scroll', scheduleSync, { passive: true });
+            }
+
+            if (inputEl) {
+                inputEl.addEventListener('focus', function () {
+                    window.scrollTo(0, 0);
+                    scheduleSync();
+                    scrollMessagesToBottom();
+                    window.setTimeout(scrollMessagesToBottom, 120);
+                }, { passive: true });
+                inputEl.addEventListener('blur', function () {
+                    lastTop = -1;
+                    lastH = -1;
+                    scheduleSync();
+                }, { passive: true });
+            }
+        })();
+    </script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/toko-products.js"></script>
+    <script>
+        (function () {
+            function getMyAvatarInfo() {
+                var session = null;
+                var profile = null;
+                try { session = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null'); } catch (e) { }
+                try { profile = JSON.parse(localStorage.getItem('ts-profile-data') || 'null'); } catch (e) { }
+                var email = String((session && session.user && session.user.email) || (profile && profile.email) || '').trim().toLowerCase();
+                var savedForEmail = '';
+                if (email) {
+                    try { savedForEmail = localStorage.getItem('ts-avatar:' + email) || ''; } catch (e) { }
+                }
+                var rawAvatar = (session && session.user && session.user.avatar_url) || savedForEmail || (profile && profile.avatar) || '';
+                if (rawAvatar === 'images/avatar/11.jpg' || rawAvatar === 'images/avatar/avatar-default.png' || rawAvatar.indexOf('data:image/svg+xml') === 0) {
+                    rawAvatar = '';
+                }
+                if (rawAvatar) {
+                    if (window.location.pathname.indexOf('/apps/storefront/') !== -1) {
+                        if (rawAvatar.indexOf('/v1/') === 0) rawAvatar = rawAvatar;
+                    } else {
+                        rawAvatar = rawAvatar.replace(/^https?:\/\/(?:127\.0\.0\.1|localhost):3001(?=\/v1\/)/i, '');
+                    }
+                }
+                var displayName = String((session && session.user && session.user.full_name) || (profile && profile.fullName) || 'Member').trim();
+                var parts = displayName.split(/\s+/).filter(Boolean);
+                var initials = parts.length >= 2
+                    ? (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase()
+                    : displayName.slice(0, 2).toUpperCase();
+                return { url: rawAvatar, initials: initials || 'TS', name: displayName };
+            }
+
+            var MY_AVATAR_INFO = getMyAvatarInfo();
+            var MY_AVATAR = MY_AVATAR_INFO.url || 'images/avatar/11.jpg';
+            var conversations = {
+                robert: {
+                    user: 'Robert',
+                    avatar: 'images/avatar/1.webp',
+                    lastOnline: 'Online sekarang',
+                    online: true,
+                    ad: {
+                        title: 'BSH Silver Tabby Calon Queen Impian',
+                        image: 'images/iklan/iklan-bsh-1.jpg',
+                        price: 'Rp. 2.800.000',
+                        category: 'Kucing',
+                        location: 'Jakarta'
+                    },
+                    messages: [
+                        { date: 'Hari ini' },
+                        { type: 'out', text: 'Halo kak, saya tertarik dengan iklan BSH Silver Tabby ini.', time: '10:38' },
+                        { type: 'in', text: 'Halo kak! Terima kasih sudah menghubungi. Ada yang bisa dibantu?', time: '10:40' },
+                        { type: 'out', text: 'Apakah kucing silver tabby di iklan ini sudah divaksin lengkap?', time: '10:42' },
+                        { type: 'in', text: 'Iya kak, sudah divaksin lengkap. Ada buku vaksinnya juga dan sehat aktif.', time: '10:45' }
+                    ]
+                },
+                siti: {
+                    user: 'Siti',
+                    avatar: 'images/avatar/3.webp',
+                    lastOnline: 'Online 5 menit lalu',
+                    online: true,
+                    ad: {
+                        title: 'BSH British Blue Bulu Tebal & Empuk',
+                        image: 'images/iklan/iklan-bsh-2.jpg',
+                        price: 'Rp. 3.200.000',
+                        category: 'Kucing',
+                        location: 'Bandung'
+                    },
+                    messages: [
+                        { date: 'Hari ini' },
+                        { type: 'out', text: 'Selamat pagi kak Siti, BSH Blue-nya masih ada?', time: '10:20' },
+                        { type: 'in', text: 'Pagi kak! Masih ada ya, tinggal 1 ekor betina.', time: '10:25' },
+                        { type: 'out', text: 'Apakah kucing BSH Blue di iklan ini masih tersedia kak?', time: '10:30' },
+                        { type: 'in', text: 'Masih tersedia kak. Bisa COD atau kirim via pet cargo aman.', time: '10:32' }
+                    ]
+                },
+                budi: {
+                    user: 'Budi',
+                    avatar: 'images/avatar/13.webp',
+                    lastOnline: 'Online 1 jam lalu',
+                    online: true,
+                    ad: {
+                        title: 'BSH Golden Shaded Pedigree Lengkap',
+                        image: 'images/iklan/iklan-bsh-3.jpg',
+                        price: 'Rp. 3.500.000',
+                        category: 'Kucing',
+                        location: 'Surabaya'
+                    },
+                    messages: [
+                        { date: 'Hari ini' },
+                        { type: 'out', text: 'Untuk iklan BSH Golden Shaded ini, sertifikat pedigree bisa dikirim?', time: '09:50' },
+                        { type: 'in', text: 'Bisa kak, sertifikat WCF lengkap. Nanti saya foto dan kirim lewat chat ya.', time: '09:55' },
+                        { type: 'in', text: 'Kucingnya juga sudah microchip dan sehat, siap kirim ke luar kota.', time: '09:58' }
+                    ]
+                },
+                andi: {
+                    user: 'Andi',
+                    avatar: 'images/avatar/7.webp',
+                    lastOnline: 'Terakhir online kemarin',
+                    online: false,
+                    ad: {
+                        title: 'Golden Retriever Puppy Sahabat Setia Keluarga',
+                        image: 'images/iklan/iklan-anjing-golden.jpg',
+                        price: 'Rp. 4.200.000',
+                        category: 'Anjing',
+                        location: 'Yogyakarta'
+                    },
+                    messages: [
+                        { date: 'Kemarin' },
+                        { type: 'out', text: 'Anjing golden retriever di iklan ini usianya berapa bulan ya?', time: '09:15' },
+                        { type: 'in', text: 'Sekitar 3 bulan kak, sudah vaksin pertama dan aktif banget.', time: '09:18' },
+                        { type: 'out', text: 'Bisa nego sedikit kak kalau ambil minggu ini?', time: '09:20' }
+                    ]
+                },
+                rina: {
+                    user: 'Rina',
+                    avatar: 'images/avatar/11.jpg',
+                    lastOnline: 'Online 2 jam lalu',
+                    online: true,
+                    ad: {
+                        title: 'Pomeranian Mini Lucu Seukuran Telapak Tangan',
+                        image: 'images/iklan/iklan-anjing-pom.jpg',
+                        price: 'Rp. 2.950.000',
+                        category: 'Anjing',
+                        location: 'Medan'
+                    },
+                    messages: [
+                        { date: 'Kemarin' },
+                        { type: 'out', text: 'Pom mini di iklan ini bisa dikirim aman ke luar kota?', time: '16:40' },
+                        { type: 'in', text: 'Bisa kak, biasanya pakai pet cargo dengan handling khusus. Sudah sering kirim ke Jabodetabek.', time: '16:55' }
+                    ]
+                },
+                dewi: {
+                    user: 'Dewi',
+                    avatar: 'images/avatar/8.webp',
+                    lastOnline: 'Online 30 menit lalu',
+                    online: true,
+                    ad: {
+                        title: 'Shih Tzu Imperial Bulu Panjang Mewah',
+                        image: 'images/iklan/iklan-anjing-shihtzu.jpg',
+                        price: 'Rp. 2.400.000',
+                        category: 'Anjing',
+                        location: 'Bali'
+                    },
+                    messages: [
+                        { date: 'Kemarin' },
+                        { type: 'out', text: 'Perawatan bulu shih tzu di iklan ini perlu grooming rutin?', time: '14:10' },
+                        { type: 'in', text: 'Iya kak, idealnya grooming 2–3 minggu sekali biar bulunya tidak kusut.', time: '14:22' },
+                        { type: 'in', text: 'Saya bisa kasih tips perawatan hariannya juga kalau kakak ambil.', time: '14:25' }
+                    ]
+                },
+                joko: {
+                    user: 'Joko',
+                    avatar: 'images/avatar/9.webp',
+                    lastOnline: 'Terakhir online 3 jam lalu',
+                    online: false,
+                    ad: {
+                        title: 'Koi Kohaku Warna Merah Putih Cerah',
+                        image: 'images/iklan/iklan-ikan-koi.jpg',
+                        price: 'Rp. 450.000',
+                        category: 'Ikan',
+                        location: 'Bandung'
+                    },
+                    messages: [
+                        { date: '13 Jun' },
+                        { type: 'out', text: 'Ikan koi kohaku di iklan ini ukurannya sekitar berapa cm?', time: '11:05' },
+                        { type: 'in', text: 'Sekitar 18–20 cm kak, warnanya sudah stabil dan sehat.', time: '11:12' }
+                    ]
+                },
+                maya: {
+                    user: 'Maya',
+                    avatar: 'images/avatar/10.webp',
+                    lastOnline: 'Online sekarang',
+                    online: true,
+                    ad: {
+                        title: 'Koi Sanke Show Grade Ekor Sempurna',
+                        image: 'images/iklan/iklan-koi-sanke.jpg',
+                        price: 'Rp. 850.000',
+                        category: 'Ikan',
+                        location: 'Malang'
+                    },
+                    messages: [
+                        { date: '12 Jun' },
+                        { type: 'out', text: 'Stok koi sanke show grade di iklan ini masih ada?', time: '09:30' },
+                        { type: 'in', text: 'Masih ada kak, ready 3 ekor. Bisa video call sebelum transaksi.', time: '09:38' },
+                        { type: 'out', text: 'Oke kak, nanti saya hubungi lagi sore ini ya.', time: '09:40' },
+                        { type: 'in', text: 'Siap kak, ditunggu kabarnya!', time: '09:42' }
+                    ]
+                },
+                fajar: {
+                    user: 'Fajar',
+                    avatar: 'images/avatar/14.webp',
+                    lastOnline: 'Online 15 menit lalu',
+                    online: true,
+                    ad: {
+                        title: 'Lovebird Green Orange Aktif & Sehat',
+                        image: 'images/iklan/iklan-burung-lovebird.jpg',
+                        price: 'Rp. 320.000',
+                        category: 'Burung',
+                        location: 'Bekasi'
+                    },
+                    messages: [
+                        { date: '11 Jun' },
+                        { type: 'out', text: 'Lovebird green orange di iklan ini jantan atau betina kak?', time: '15:20' },
+                        { type: 'in', text: 'Yang ready betina kak, umur sekitar 8 bulan dan sudah mandiri.', time: '15:28' }
+                    ]
+                },
+                nina: {
+                    user: 'Nina',
+                    avatar: 'images/avatar/11.webp',
+                    lastOnline: 'Terakhir online 1 hari lalu',
+                    online: false,
+                    ad: {
+                        title: 'Lovebird Pastel DF Gacor Sehari-hari',
+                        image: 'images/iklan/iklan-burung-lovebird-2.jpg',
+                        price: 'Rp. 380.000',
+                        category: 'Burung',
+                        location: 'Depok'
+                    },
+                    messages: [
+                        { date: '10 Jun' },
+                        { type: 'out', text: 'Burung lovebird pastel di iklan ini sudah gacor setiap hari?', time: '10:05' },
+                        { type: 'in', text: 'Sudah kak, gacor pagi dan sore. Saya kirim video suaranya ya.', time: '10:18' }
+                    ]
+                }
+            };
+
+            var params = new URLSearchParams(window.location.search);
+            var rawChatId = params.get('id') || 'robert';
+            var chatId = rawChatId.toLowerCase();
+            var data = conversations[chatId];
+            var activeThreadId = null;
+            var pendingThreadMeta = null;
+            var pendingStoreContextTitle = '';
+            var pendingStoreProduct = null;
+            var pendingReply = null;
+
+            function getBuyerIdentity() {
+                var session = null;
+                var profile = null;
+                try { session = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null'); } catch (e) { }
+                try { profile = JSON.parse(localStorage.getItem('ts-profile-data') || 'null'); } catch (e) { }
+                var rawName = (session && session.user && session.user.full_name) || (profile && profile.fullName) || '';
+                var rawPhone = (session && session.user && session.user.phone) || (profile && profile.phone) || '';
+                var cleanPhone = String(rawPhone || '').replace(/\D/g, '');
+                var hasRealPhone = cleanPhone.length >= 8 && rawPhone !== '081200000000';
+                var hasRealName = !!(rawName && String(rawName).trim().toLowerCase() !== 'member tamansatwa');
+                return {
+                    name: rawName || 'Member TAMANSATWA',
+                    phone: hasRealPhone ? rawPhone : '081200000000',
+                    hasRealPhone: hasRealPhone,
+                    hasRealName: hasRealName
+                };
+            }
+
+            var headerAvatar = document.getElementById('cdHeaderAvatar');
+            var headerName = document.getElementById('cdHeaderName');
+            var headerStatus = document.getElementById('cdHeaderStatus');
+            var adImage = document.getElementById('cdAdImage');
+            var adTitle = document.getElementById('cdAdTitle');
+            var adLocation = document.getElementById('cdAdLocation');
+            var adPrice = document.getElementById('cdAdPrice');
+            var adLink = document.getElementById('cdAdLink');
+            var messagesEl = document.getElementById('cdMessages');
+            var inputEl = document.getElementById('cdInput');
+            var sendBtn = document.getElementById('cdSend');
+            var bodyEl = document.getElementById('cdBody');
+            var backBtn = document.getElementById('cdBackBtn');
+            if (backBtn) {
+                var isStoreEntry = params.get('seller') === 'TAMANSATWA OFC' || params.get('category') === 'Toko';
+                var prodBackId = params.get('listingId');
+                var rawReturnTo = params.get('returnTo') || '';
+                var safeReturnTo = (rawReturnTo && !/^[a-z]+:/i.test(rawReturnTo) && rawReturnTo.indexOf('//') !== 0) ? rawReturnTo : '';
+                if (safeReturnTo) {
+                    try { sessionStorage.setItem('ts_chat_return_' + rawChatId, safeReturnTo); } catch (e) { }
+                } else {
+                    try { safeReturnTo = sessionStorage.getItem('ts_chat_return_' + rawChatId) || ''; } catch (e) { }
+                }
+                var fallbackBackUrl = safeReturnTo || (isStoreEntry
+                    ? (prodBackId ? ('produk-detail.html?id=' + encodeURIComponent(prodBackId)) : 'toko.html')
+                    : 'chat.html');
+                backBtn.setAttribute('href', fallbackBackUrl);
+                backBtn.addEventListener('click', function (event) {
+                    var storedReturn = safeReturnTo;
+                    if (!storedReturn && activeThreadId) {
+                        try { storedReturn = sessionStorage.getItem('ts_chat_return_' + activeThreadId) || ''; } catch (e) { }
+                    }
+                    if (storedReturn) {
+                        event.preventDefault();
+                        window.location.href = storedReturn;
+                        return;
+                    }
+                    var ref = document.referrer || '';
+                    var sameOrigin = ref && ref.indexOf(window.location.origin) === 0 && ref.indexOf('chat-detail.html') === -1;
+                    if (sameOrigin && window.history.length > 1) {
+                        event.preventDefault();
+                        window.history.back();
+                    }
+                });
+            }
+
+            function scrollToBottom() {
+                bodyEl.scrollTop = bodyEl.scrollHeight;
+            }
+
+            function parseProductMessage(rawText) {
+                var str = String(rawText || '');
+                var reply = null;
+                var media = null;
+                var replyMatch = str.match(/^\[\[REPLY:(\{[\s\S]*?\})\]\]\s*([\s\S]*)$/);
+                if (replyMatch) {
+                    try {
+                        reply = JSON.parse(replyMatch[1]);
+                        str = (replyMatch[2] || '').trim();
+                    } catch (e) { }
+                }
+                var mediaMatch = str.match(/^\[\[MEDIA:(\{[\s\S]*?\})\]\]\s*([\s\S]*)$/);
+                if (mediaMatch) {
+                    try {
+                        var mObj = JSON.parse(mediaMatch[1]);
+                        if (mObj && typeof mObj.url === 'string' && /^\/v1\/uploads\/\d{4}-\d{2}\/[a-zA-Z0-9._-]+$/.test(mObj.url)) {
+                            media = { url: mObj.url, kind: mObj.kind === 'video' ? 'video' : 'image' };
+                        }
+                        str = (mediaMatch[2] || '').trim();
+                    } catch (e) { }
+                }
+                var match = str.match(/^\[\[PRODUCT_CARD:(\{[\s\S]*?\})\]\]\s*([\s\S]*)$/);
+                if (match) {
+                    try {
+                        var prod = JSON.parse(match[1]);
+                        return { reply: reply, media: media, product: prod, text: (match[2] || '').trim() };
+                    } catch (e) { }
+                }
+                var legacy = str.match(/^\[([^\]]+)\]\s+([\s\S]+)$/);
+                if (legacy && data && (data.user === 'TAMANSATWA OFC' || (data.ad && data.ad.category === 'Toko'))) {
+                    var legacyTitle = legacy[1].trim();
+                    var foundProd = null;
+                    if (Array.isArray(window.TOKO_PRODUCTS)) {
+                        foundProd = window.TOKO_PRODUCTS.find(function (p) {
+                            return String(p.title || '').trim().toLowerCase() === legacyTitle.toLowerCase();
+                        });
+                    }
+                    if (!foundProd && pendingStoreProduct && String(pendingStoreProduct.title || '').trim().toLowerCase() === legacyTitle.toLowerCase()) {
+                        foundProd = pendingStoreProduct;
+                    }
+                    var formattedPrice = '';
+                    if (foundProd && foundProd.price) {
+                        formattedPrice = typeof foundProd.price === 'number'
+                            ? ('Rp. ' + foundProd.price.toLocaleString('id-ID'))
+                            : String(foundProd.price);
+                    }
+                    return {
+                        reply: reply,
+                        media: media,
+                        product: {
+                            id: (foundProd && foundProd.id) || '',
+                            title: legacyTitle,
+                            price: formattedPrice,
+                            image: (foundProd && foundProd.image) || 'images/avatar/avatar-tamansatwa.svg?v=2'
+                        },
+                        text: legacy[2].trim()
+                    };
+                }
+                return { reply: reply, media: media, product: null, text: str };
+            }
+
+            function resolveReplyProductThumb(replyObj) {
+                if (!replyObj) return '';
+                if (replyObj.image) return replyObj.image;
+                if (replyObj.product && Array.isArray(window.TOKO_PRODUCTS)) {
+                    var target = String(replyObj.product).trim().toLowerCase();
+                    var found = window.TOKO_PRODUCTS.find(function (p) {
+                        return String(p.title || '').trim().toLowerCase() === target;
+                    });
+                    if (found && found.image) return found.image;
+                }
+                return '';
+            }
+
+            function buildReplyQuoteHtml(replyObj) {
+                if (!replyObj) return '';
+                var thumbSrc = resolveReplyProductThumb(replyObj);
+                return '<div class="cd-reply-quote">' +
+                    (thumbSrc ? '<img class="cd-reply-quote__thumb" src="' + escapeHtml(thumbSrc) + '" alt="">' : '') +
+                    '<div class="cd-reply-quote__body">' +
+                    '<span class="cd-reply-quote__sender">' + escapeHtml(replyObj.sender || 'Pesan') + '</span>' +
+                    (replyObj.product ? '<span class="cd-reply-quote__prod">' + escapeHtml(replyObj.product) + '</span>' : '') +
+                    (replyObj.text ? '<span class="cd-reply-quote__text">' + escapeHtml(replyObj.text) + '</span>' : '') +
+                    '</div>' +
+                    '</div>';
+            }
+
+            function setPendingReply(senderName, productObj, bodyText) {
+                pendingReply = {
+                    sender: senderName || (data && data.user) || 'Pengguna',
+                    product: (productObj && productObj.title) || undefined,
+                    image: (productObj && productObj.image) || undefined,
+                    text: bodyText || (productObj && productObj.title) || ''
+                };
+                var prevEl = document.getElementById('cdReplyPreview');
+                if (prevEl) {
+                    prevEl.hidden = false;
+                    document.getElementById('cdReplyPreviewLabel').textContent = 'Membalas ' + pendingReply.sender + (pendingReply.product ? (' · ' + pendingReply.product) : '');
+                    document.getElementById('cdReplyPreviewText').textContent = pendingReply.text;
+                    var closeBtn = document.getElementById('cdReplyPreviewClose');
+                    if (closeBtn && !closeBtn.dataset.bound) {
+                        closeBtn.dataset.bound = '1';
+                        closeBtn.addEventListener('click', function () {
+                            pendingReply = null;
+                            prevEl.hidden = true;
+                        });
+                    }
+                }
+                if (inputEl) inputEl.focus();
+            }
+
+            function addProductCardToCart(prod, btnEl) {
+                if (!prod || !prod.title) return;
+                var cart = [];
+                try {
+                    var saved = JSON.parse(localStorage.getItem('tamansatwa:tokoCart') || '[]');
+                    if (Array.isArray(saved)) cart = saved;
+                } catch (e) { cart = []; }
+                var prodId = prod.id || ('toko-' + prod.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24));
+                var numPrice = parseInt(String(prod.price || '0').replace(/\D+/g, ''), 10) || 0;
+                var existing = cart.find(function (entry) { return entry.id === prodId || entry.name === prod.title; });
+                if (existing) {
+                    existing.qty = (Number(existing.qty) || 1) + 1;
+                } else {
+                    cart.push({
+                        id: prodId,
+                        name: prod.title,
+                        price: numPrice,
+                        image: prod.image || 'images/avatar/avatar-tamansatwa.svg?v=2',
+                        location: 'Indonesia',
+                        qty: 1
+                    });
+                }
+                localStorage.setItem('tamansatwa:tokoCart', JSON.stringify(cart));
+                if (window.TamansatwaCart && typeof window.TamansatwaCart.syncBadge === 'function') {
+                    window.TamansatwaCart.syncBadge();
+                }
+                if (btnEl) {
+                    var prev = btnEl.textContent;
+                    btnEl.textContent = 'Ditambahkan ✓';
+                    setTimeout(function () { btnEl.textContent = prev; }, 1400);
+                    if (window.TSToast && typeof window.TSToast.show === 'function') {
+                        window.TSToast.show({
+                            type: 'success',
+                            position: 'bottom',
+                            image: prod.image || '',
+                            title: prod.title,
+                            message: 'Berhasil ditambahkan ke keranjang',
+                            href: 'keranjang.html',
+                            actionLabel: 'Lihat',
+                            duration: 3500
+                        });
+                    }
+                }
+            }
+
+            function buildProductCardNode(prod, isOut) {
+                var cardWrap = document.createElement('div');
+                cardWrap.className = 'cd-msg cd-msg--' + (isOut ? 'out' : 'in');
+                var card = document.createElement('div');
+                card.className = 'cd-product-bubble';
+                var prodHref = prod.id ? ('produk-detail.html?id=' + encodeURIComponent(prod.id)) : 'toko.html';
+                card.innerHTML =
+                    '<div class="cd-product-bubble__top">' +
+                    '<img class="cd-product-bubble__img" src="' + escapeHtml(prod.image || 'images/avatar/avatar-tamansatwa.svg?v=2') + '" alt="">' +
+                    '<div class="cd-product-bubble__meta">' +
+                    '<p class="cd-product-bubble__title">' + escapeHtml(prod.title || 'Produk Toko') + '</p>' +
+                    (prod.price ? '<p class="cd-product-bubble__price">' + escapeHtml(prod.price) + '</p>' : '') +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="cd-product-bubble__actions">' +
+                    '<button type="button" class="cd-product-bubble__btn cd-product-bubble__btn--outline">+ Keranjang</button>' +
+                    '<a href="' + prodHref + '" class="cd-product-bubble__btn cd-product-bubble__btn--solid">Beli langsung</a>' +
+                    '</div>';
+                var addBtn = card.querySelector('.cd-product-bubble__btn--outline');
+                if (addBtn) {
+                    addBtn.addEventListener('click', function () {
+                        addProductCardToCart(prod, addBtn);
+                    });
+                }
+                var buyBtn = card.querySelector('.cd-product-bubble__btn--solid');
+                if (buyBtn) {
+                    buyBtn.addEventListener('click', function (event) {
+                        event.preventDefault();
+                        addProductCardToCart(prod, null);
+                        window.location.href = 'keranjang.html';
+                    });
+                }
+                cardWrap.appendChild(card);
+                return cardWrap;
+            }
+
+            var renderedMsgIds = Object.create(null);
+            var pendingOutgoingBodies = [];
+            var activeEventSource = null;
+            var connectedStreamThreadId = '';
+            var baseStatusText = '';
+            var peerTypingTimer = null;
+            var lastTypingSentAt = 0;
+
+            function buildMediaHtml(media) {
+                if (!media || !media.url) return '';
+                var safeSrc = escapeHtml(media.url);
+                if (media.kind === 'video') {
+                    return '<div class="cd-msg-media-wrap"><video class="cd-msg-media-video" src="' + safeSrc + '" controls playsinline preload="metadata"></video></div>';
+                }
+                return '<div class="cd-msg-media-wrap"><a href="' + safeSrc + '" target="_blank" rel="noopener noreferrer"><img class="cd-msg-media-img" src="' + safeSrc + '" alt="Lampiran gambar" loading="lazy"></a></div>';
+            }
+
+            function appendSingleMessage(msg, peerAvatar) {
+                if (msg.id && renderedMsgIds[msg.id]) {
+                    return;
+                }
+                if (msg.id) {
+                    renderedMsgIds[msg.id] = true;
+                }
+                if (msg.date) {
+                    var dateEl = document.createElement('div');
+                    dateEl.className = 'cd-date';
+                    dateEl.innerHTML = '<span>' + msg.date + '</span>';
+                    messagesEl.appendChild(dateEl);
+                    return;
+                }
+
+                var parsed = parseProductMessage(msg.text);
+                if (parsed.product) {
+                    messagesEl.appendChild(buildProductCardNode(parsed.product, msg.type === 'out'));
+                }
+
+                if (!parsed.text && !parsed.media) return;
+
+                var wrap = document.createElement('div');
+                wrap.className = 'cd-msg cd-msg--' + (msg.type === 'out' ? 'out' : 'in');
+
+                var avatar;
+                if (msg.type !== 'out' && data && (data.user === 'TAMANSATWA OFC' || (data.ad && data.ad.category === 'Toko'))) {
+                    avatar = document.createElement('span');
+                    avatar.className = 'cd-toko-msg-avatar-wrap';
+                    avatar.innerHTML = '<img class="cd-toko-msg-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="TAMANSATWA OFC">';
+                } else if (msg.type === 'out' && !MY_AVATAR_INFO.url) {
+                    avatar = document.createElement('span');
+                    avatar.className = 'cd-msg-avatar';
+                    avatar.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;background:#2eb872;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:0.03em;';
+                    avatar.textContent = MY_AVATAR_INFO.initials;
+                } else {
+                    avatar = document.createElement('img');
+                    avatar.className = 'cd-msg-avatar';
+                    avatar.src = msg.type === 'out' ? MY_AVATAR_INFO.url : peerAvatar;
+                    avatar.alt = '';
+                }
+
+                var bubble = document.createElement('div');
+                bubble.className = 'cd-msg-bubble';
+                bubble.innerHTML =
+                    buildReplyQuoteHtml(parsed.reply) +
+                    buildMediaHtml(parsed.media) +
+                    (parsed.text ? '<p class="cd-msg-text">' + escapeHtml(parsed.text) + '</p>' : '') +
+                    '<div class="cd-msg-foot">' +
+                    '<button type="button" class="cd-msg-reply-btn" title="Balas pesan"><i class="ri-reply-line" aria-hidden="true"></i><span>Balas</span></button>' +
+                    '<span class="cd-msg-time">' + msg.time + '</span>' +
+                    '</div>';
+                var replyTrigger = bubble.querySelector('.cd-msg-reply-btn');
+                if (replyTrigger) {
+                    replyTrigger.addEventListener('click', function () {
+                        var senderLabel = msg.type === 'out' ? getBuyerIdentity().name : ((data && data.user) || 'Penjual');
+                        var replyFallback = parsed.text || (parsed.media ? (parsed.media.kind === 'video' ? '[Video]' : '[Gambar]') : '');
+                        setPendingReply(senderLabel, parsed.product, replyFallback);
+                    });
+                }
+
+                wrap.appendChild(avatar);
+                wrap.appendChild(bubble);
+                messagesEl.appendChild(wrap);
+            }
+
+            function renderMessages(messages, peerAvatar) {
+                messagesEl.innerHTML = '';
+                renderedMsgIds = Object.create(null);
+                messages.forEach(function (msg) {
+                    appendSingleMessage(msg, peerAvatar);
+                });
+            }
+
+            function clearPeerTyping() {
+                if (peerTypingTimer) {
+                    window.clearTimeout(peerTypingTimer);
+                    peerTypingTimer = null;
+                }
+                headerStatus.textContent = baseStatusText;
+                headerStatus.classList.remove('is-typing');
+            }
+
+            function setPeerTyping(senderName, senderRole, isTyping) {
+                if (!isTyping) {
+                    clearPeerTyping();
+                    return;
+                }
+                var isToko = data && (data.user === 'TAMANSATWA OFC' || (data.ad && data.ad.category === 'Toko'));
+                var label = isToko && senderRole === 'admin'
+                    ? 'Sedang mengetik...'
+                    : ((senderRole === 'admin' ? 'Admin' : (senderName || 'Penjual')) + ' sedang mengetik...');
+                headerStatus.textContent = label;
+                headerStatus.classList.add('is-typing');
+                if (peerTypingTimer) window.clearTimeout(peerTypingTimer);
+                peerTypingTimer = window.setTimeout(clearPeerTyping, 3200);
+            }
+
+            function connectChatStream(threadId) {
+                if (!threadId || typeof window.EventSource !== 'function' || !window.TS_API || typeof window.TS_API.getChatStreamUrl !== 'function') {
+                    return;
+                }
+                if (connectedStreamThreadId === threadId && activeEventSource) {
+                    return;
+                }
+                if (activeEventSource) {
+                    try { activeEventSource.close(); } catch (e) { }
+                    activeEventSource = null;
+                }
+                connectedStreamThreadId = threadId;
+                var es = new window.EventSource(window.TS_API.getChatStreamUrl(threadId));
+                activeEventSource = es;
+
+                es.addEventListener('message', function (event) {
+                    try {
+                        var msg = JSON.parse(event.data || '{}');
+                        if (!msg || !msg.id) return;
+                        if (renderedMsgIds[msg.id]) return;
+
+                        if (msg.sender_role === 'buyer') {
+                            var pendingIdx = pendingOutgoingBodies.indexOf(msg.body);
+                            if (pendingIdx !== -1) {
+                                pendingOutgoingBodies.splice(pendingIdx, 1);
+                                renderedMsgIds[msg.id] = true;
+                                if (window.TS_API && typeof window.TS_API.markChatThreadRead === 'function') {
+                                    window.TS_API.markChatThreadRead(activeThreadId, String(msg.created_at || '') + '|' + String(msg.body || ''));
+                                }
+                                return;
+                            }
+                        }
+
+                        clearPeerTyping();
+                        appendSingleMessage({
+                            id: msg.id,
+                            type: msg.sender_role === 'buyer' ? 'out' : 'in',
+                            text: msg.body,
+                            time: formatMsgTime(msg.created_at)
+                        }, (data && data.avatar) || 'images/avatar/1.webp');
+                        scrollToBottom();
+                        if (msg.sender_role !== 'buyer' && window.TS_API && typeof window.TS_API.playNotificationSound === 'function') {
+                            window.TS_API.playNotificationSound();
+                        }
+                        if (window.TS_API && typeof window.TS_API.markChatThreadRead === 'function') {
+                            window.TS_API.markChatThreadRead(activeThreadId, String(msg.created_at || '') + '|' + String(msg.body || ''));
+                        }
+                    } catch (e) { }
+                });
+
+                es.addEventListener('typing', function (event) {
+                    try {
+                        var payload = JSON.parse(event.data || '{}');
+                        if (!payload) return;
+                        var buyer = getBuyerIdentity();
+                        if (payload.sender_role === 'buyer' && payload.sender_name === buyer.name) {
+                            return;
+                        }
+                        setPeerTyping(payload.sender_name, payload.sender_role, Boolean(payload.is_typing));
+                    } catch (e) { }
+                });
+            }
+
+            window.addEventListener('beforeunload', function () {
+                if (activeEventSource) {
+                    try { activeEventSource.close(); } catch (e) { }
+                    activeEventSource = null;
+                }
+            });
+
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function appendOutgoing(text) {
+                var now = new Date();
+                var time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+                var parsed = parseProductMessage(text);
+                if (parsed.product) {
+                    messagesEl.appendChild(buildProductCardNode(parsed.product, true));
+                }
+                if (parsed.text || parsed.media) {
+                    var wrap = document.createElement('div');
+                    wrap.className = 'cd-msg cd-msg--out';
+                    var outAvatarHtml = MY_AVATAR_INFO.url
+                        ? '<img class="cd-msg-avatar" src="' + escapeHtml(MY_AVATAR_INFO.url) + '" alt="">'
+                        : '<span class="cd-msg-avatar" style="display:inline-flex;align-items:center;justify-content:center;background:#2eb872;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:0.03em;">' + escapeHtml(MY_AVATAR_INFO.initials) + '</span>';
+                    wrap.innerHTML =
+                        outAvatarHtml +
+                        '<div class="cd-msg-bubble">' +
+                        buildReplyQuoteHtml(parsed.reply) +
+                        buildMediaHtml(parsed.media) +
+                        (parsed.text ? '<p class="cd-msg-text">' + escapeHtml(parsed.text) + '</p>' : '') +
+                        '<span class="cd-msg-time">' + time + '</span>' +
+                        '</div>';
+                    messagesEl.appendChild(wrap);
+                    scrollToBottom();
+                    return wrap;
+                }
+                scrollToBottom();
+                return null;
+            }
+
+            function sendMessage(mediaAttachment) {
+                var text = inputEl.value.trim();
+                if (!text && !mediaAttachment) {
+                    return;
+                }
+                if (text.length > 1200) {
+                    if (window.TSToast) {
+                        window.TSToast.warning('Pesan terlalu panjang', 'Pesan maksimal 1.200 karakter.');
+                    }
+                    return;
+                }
+                var payloadText = text;
+                var savedStoreProduct = pendingStoreProduct;
+                var savedStoreContextTitle = pendingStoreContextTitle;
+                var savedReply = pendingReply;
+                if (pendingStoreProduct) {
+                    payloadText = '[[PRODUCT_CARD:' + JSON.stringify(pendingStoreProduct) + ']]' + (payloadText ? ('\n' + payloadText) : '');
+                    pendingStoreProduct = null;
+                    pendingStoreContextTitle = '';
+                    var draftCtxEl = document.getElementById('cdStoreContext');
+                    if (draftCtxEl) draftCtxEl.hidden = true;
+                } else if (pendingStoreContextTitle) {
+                    payloadText = '[' + pendingStoreContextTitle + '] ' + payloadText;
+                    pendingStoreContextTitle = '';
+                }
+                if (mediaAttachment && mediaAttachment.url) {
+                    payloadText = '[[MEDIA:' + JSON.stringify({ url: mediaAttachment.url, kind: mediaAttachment.kind }) + ']]' + (payloadText ? ('\n' + payloadText) : '');
+                }
+                if (pendingReply) {
+                    payloadText = '[[REPLY:' + JSON.stringify(pendingReply) + ']]\n' + payloadText;
+                    pendingReply = null;
+                    var rpEl = document.getElementById('cdReplyPreview');
+                    if (rpEl) rpEl.hidden = true;
+                }
+                if (payloadText.length > 1200) {
+                    pendingStoreProduct = savedStoreProduct;
+                    pendingStoreContextTitle = savedStoreContextTitle;
+                    pendingReply = savedReply;
+                    if (window.TSToast) {
+                        window.TSToast.warning('Pesan terlalu panjang', 'Kurangi panjang pesan agar tidak melebihi 1.200 karakter.');
+                    }
+                    return;
+                }
+                var bubbleEl = appendOutgoing(payloadText);
+                pendingOutgoingBodies.push(payloadText);
+                lastTypingSentAt = 0;
+                inputEl.value = '';
+                inputEl.style.height = 'auto';
+                sendBtn.disabled = true;
+
+                function rollbackFailedSend(err) {
+                    if (bubbleEl && bubbleEl.parentNode) {
+                        bubbleEl.parentNode.removeChild(bubbleEl);
+                    }
+                    var idx = pendingOutgoingBodies.indexOf(payloadText);
+                    if (idx !== -1) pendingOutgoingBodies.splice(idx, 1);
+                    if (!inputEl.value) {
+                        inputEl.value = text;
+                        sendBtn.disabled = false;
+                    }
+                    if (window.TSToast) {
+                        window.TSToast.warning('Gagal mengirim pesan', (err && err.message) || 'Pesan tidak dapat dikirim ke server.');
+                    }
+                }
+
+                if (!window.TS_API) {
+                    return;
+                }
+
+                var buyer = getBuyerIdentity();
+                if (activeThreadId) {
+                    window.TS_API.sendChatMessage(activeThreadId, {
+                        sender_role: 'buyer',
+                        sender_name: buyer.name,
+                        body: payloadText
+                    }).then(function (created) {
+                        if (created && created.id) {
+                            renderedMsgIds[created.id] = true;
+                            var idx = pendingOutgoingBodies.indexOf(payloadText);
+                            if (idx !== -1) pendingOutgoingBodies.splice(idx, 1);
+                            if (typeof window.TS_API.markChatThreadRead === 'function') {
+                                window.TS_API.markChatThreadRead(activeThreadId, String(created.created_at || '') + '|' + String(created.body || ''));
+                            }
+                        }
+                    }).catch(rollbackFailedSend);
+                } else if (pendingThreadMeta) {
+                    window.TS_API.createChatThread({
+                        listing_id: pendingThreadMeta.listingId || null,
+                        listing_title: pendingThreadMeta.listingTitle || 'Iklan TAMANSATWA',
+                        buyer_name: buyer.name,
+                        buyer_phone: buyer.phone,
+                        seller_name: pendingThreadMeta.sellerName || 'Penjual TAMANSATWA',
+                        seller_phone: pendingThreadMeta.sellerPhone || '081200000000',
+                        initial_message: payloadText
+                    }).then(function (created) {
+                        if (created && created.id) {
+                            activeThreadId = created.id;
+                            chatId = created.id;
+                            pendingThreadMeta = null;
+                            if (Array.isArray(created.messages)) {
+                                created.messages.forEach(function (m) {
+                                    if (m && m.id) renderedMsgIds[m.id] = true;
+                                });
+                            }
+                            var idx = pendingOutgoingBodies.indexOf(payloadText);
+                            if (idx !== -1) pendingOutgoingBodies.splice(idx, 1);
+                            if (typeof window.TS_API.markChatThreadRead === 'function') {
+                                window.TS_API.markChatThreadRead(created.id, String(created.updated_at || '') + '|' + String(created.last_message || payloadText));
+                            }
+                            connectChatStream(created.id);
+                            if (window.history && window.history.replaceState) {
+                                window.history.replaceState(null, '', 'chat-detail.html?id=' + encodeURIComponent(created.id));
+                            }
+                        }
+                    }).catch(rollbackFailedSend);
+                }
+            }
+
+            function applyConversationData(conv) {
+                if (!conv) {
+                    headerName.textContent = 'Chat tidak ditemukan';
+                    headerStatus.textContent = '';
+                    messagesEl.innerHTML =
+                        '<div class="cd-empty">Percakapan tidak ditemukan. <a href="chat.html">Kembali ke daftar chat</a></div>';
+                    document.getElementById('cdAdCard').style.display = 'none';
+                    return false;
+                }
+
+                data = conv;
+                var isTokoChat = conv.user === 'TAMANSATWA OFC' ||
+                    (conv.ad && conv.ad.category === 'Toko') ||
+                    (conv.ad && String(conv.ad.title || '').indexOf('[TOKO]') === 0);
+
+                var warningEl = document.getElementById('cdTransactionWarning');
+                if (warningEl) warningEl.style.display = isTokoChat ? 'none' : '';
+
+                var adCardEl = document.getElementById('cdAdCard');
+                if (adCardEl) adCardEl.style.display = isTokoChat ? 'none' : '';
+
+                var storeCtxEl = document.getElementById('cdStoreContext');
+                if (storeCtxEl) {
+                    var ctxTitle = (pendingStoreProduct && pendingStoreProduct.title) || pendingStoreContextTitle || '';
+                    if (isTokoChat && ctxTitle) {
+                        storeCtxEl.hidden = false;
+                        document.getElementById('cdStoreContextImg').src = (pendingStoreProduct && pendingStoreProduct.image) || (conv.ad && conv.ad.image) || 'images/avatar/avatar-tamansatwa.svg?v=2';
+                        document.getElementById('cdStoreContextTitle').textContent = ctxTitle;
+                        var priceText = (pendingStoreProduct && pendingStoreProduct.price) || (conv.ad && conv.ad.price) || '';
+                        document.getElementById('cdStoreContextPrice').textContent = (priceText && priceText !== 'Hubungi penjual') ? priceText : '';
+                        var closeDraftBtn = document.getElementById('cdStoreContextClose');
+                        if (closeDraftBtn && !closeDraftBtn.dataset.bound) {
+                            closeDraftBtn.dataset.bound = '1';
+                            closeDraftBtn.addEventListener('click', function () {
+                                pendingStoreProduct = null;
+                                pendingStoreContextTitle = '';
+                                storeCtxEl.hidden = true;
+                            });
+                        }
+                    } else {
+                        storeCtxEl.hidden = true;
+                    }
+                }
+
+                var rekberSlideEl = document.getElementById('cdRekberSlide');
+                if (rekberSlideEl) {
+                    rekberSlideEl.style.display = isTokoChat ? 'none' : '';
+                }
+                document.title = conv.user + ' | Chat TAMANSATWA';
+                var headerTokoWrap = document.getElementById('cdHeaderTokoWrap');
+                if (headerTokoWrap) {
+                    headerTokoWrap.hidden = !isTokoChat;
+                    headerAvatar.style.display = isTokoChat ? 'none' : '';
+                }
+                headerAvatar.src = conv.avatar;
+                headerAvatar.setAttribute('data-src', conv.avatar);
+                headerAvatar.alt = conv.user;
+                headerName.textContent = conv.user;
+                baseStatusText = conv.lastOnline || '';
+                headerStatus.textContent = baseStatusText;
+                headerStatus.classList.remove('is-typing');
+                headerStatus.classList.toggle('is-offline', !conv.online);
+
+                adImage.src = conv.ad.image;
+                adImage.alt = conv.ad.title;
+                adTitle.textContent = conv.ad.title;
+                adLocation.textContent = conv.ad.location;
+                adPrice.textContent = conv.ad.price;
+                adLink.href = 'iklan-detail.html?id=' + encodeURIComponent(conv.ad.listingId || chatId);
+
+                renderMessages(conv.messages || [], conv.avatar);
+                if (activeThreadId) {
+                    connectChatStream(activeThreadId);
+                }
+                bodyEl.scrollTop = 0;
+                return true;
+            }
+
+            function formatMsgTime(iso) {
+                if (!iso) return 'Baru';
+                var d = new Date(iso);
+                if (isNaN(d.getTime())) return 'Baru';
+                return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            }
+
+            function mapApiThread(thread) {
+                if (thread && thread.id && window.TS_API && typeof window.TS_API.markChatThreadRead === 'function') {
+                    window.TS_API.markChatThreadRead(thread.id, String(thread.updated_at || '') + '|' + String(thread.last_message || ''));
+                }
+                var isStoreThread = String(thread.seller_name || '') === 'TAMANSATWA OFC' ||
+                    String(thread.listing_title || '').indexOf('[TOKO]') === 0;
+                var msgs = Array.isArray(thread.messages) ? thread.messages.map(function (m) {
+                    return {
+                        id: m.id,
+                        type: m.sender_role === 'buyer' ? 'out' : 'in',
+                        text: m.body,
+                        time: formatMsgTime(m.created_at)
+                    };
+                }) : [];
+                return {
+                    user: thread.seller_name || 'Penjual',
+                    avatar: isStoreThread ? 'images/avatar/avatar-tamansatwa.svg?v=2' : 'images/avatar/1.webp',
+                    online: true,
+                    lastOnline: isStoreThread ? 'Admin Toko · Online' : 'Online',
+                    ad: {
+                        listingId: thread.listing_id || thread.id,
+                        title: thread.listing_title || 'Iklan TAMANSATWA',
+                        image: isStoreThread ? 'images/avatar/avatar-tamansatwa.svg?v=2' : 'images/iklan/iklan-bsh-1.jpg',
+                        price: 'Hubungi penjual',
+                        category: isStoreThread ? 'Toko' : 'Marketplace',
+                        location: 'Indonesia'
+                    },
+                    messages: msgs
+                };
+            }
+
+            if (data && !params.get('listingId')) {
+                applyConversationData(data);
+            } else if (window.TS_API && typeof window.TS_API.getChatDetail === 'function' && !data) {
+                var isDraftStoreChat = /^toko-/i.test(String(rawChatId || ''));
+                var detailPromise = isDraftStoreChat
+                    ? Promise.reject(new Error('draft_store_chat'))
+                    : window.TS_API.getChatDetail(rawChatId);
+                detailPromise
+                    .then(function (thread) {
+                        if (thread && thread.id) {
+                            activeThreadId = thread.id;
+                            applyConversationData(mapApiThread(thread));
+                        }
+                    })
+                    .catch(function () {
+                        var qTitle = params.get('title');
+                        var qSeller = params.get('seller');
+                        var qCategory = params.get('category') || 'Marketplace';
+                        var isStoreAdmin = qSeller === 'TAMANSATWA OFC' || qCategory === 'Toko';
+                        var storeAvatar = isStoreAdmin ? 'images/avatar/avatar-tamansatwa.svg?v=2' : 'images/avatar/1.webp';
+
+                        function initPendingMeta() {
+                            if (qTitle || qSeller) {
+                                var buyerIdent = getBuyerIdentity();
+                                var sellerPhone = (params.get('phone') || '081200000000').replace(/\D+/g, '') || '081200000000';
+                                if (sellerPhone.length < 8) sellerPhone = '081200000000';
+                                if (isStoreAdmin && qTitle) {
+                                    pendingStoreContextTitle = qTitle.replace(/^\[TOKO\]\s*/i, '').trim();
+                                    pendingStoreProduct = {
+                                        id: params.get('listingId') || '',
+                                        title: pendingStoreContextTitle,
+                                        price: params.get('price') || '',
+                                        image: params.get('image') || 'images/avatar/avatar-tamansatwa.svg?v=2'
+                                    };
+                                }
+                                pendingThreadMeta = {
+                                    listingId: isStoreAdmin ? null : (params.get('listingId') || null),
+                                    listingTitle: isStoreAdmin
+                                        ? ('[TOKO] Chat Admin · ' + buyerIdent.name)
+                                        : (qTitle || 'Iklan TAMANSATWA'),
+                                    sellerName: qSeller || 'Penjual TAMANSATWA',
+                                    sellerPhone: sellerPhone
+                                };
+                                applyConversationData({
+                                    user: pendingThreadMeta.sellerName,
+                                    avatar: storeAvatar,
+                                    online: true,
+                                    lastOnline: isStoreAdmin ? 'Admin Toko · Online' : 'Online',
+                                    ad: {
+                                        listingId: params.get('listingId') || rawChatId,
+                                        title: qTitle || pendingThreadMeta.listingTitle,
+                                        image: params.get('image') || 'images/iklan/iklan-bsh-1.jpg',
+                                        price: params.get('price') || 'Hubungi penjual',
+                                        category: qCategory,
+                                        location: params.get('location') || 'Indonesia'
+                                    },
+                                    messages: [
+                                        { date: 'Hari ini' }
+                                    ]
+                                });
+                            } else {
+                                applyConversationData(data);
+                            }
+                        }
+
+                        if ((qTitle || isStoreAdmin) && window.TS_API && typeof window.TS_API.getChatThreads === 'function') {
+                            var buyerMatchIdent = getBuyerIdentity();
+                            window.TS_API.getChatThreads().then(function (res) {
+                                var items = (res && Array.isArray(res.items)) ? res.items : [];
+                                var match = items.find(function (t) {
+                                    if (!t) return false;
+                                    var sameBuyer =
+                                        (buyerMatchIdent.hasRealPhone && String(t.buyer_phone || '') === buyerMatchIdent.phone) ||
+                                        (buyerMatchIdent.hasRealName && String(t.buyer_name || '').toLowerCase() === buyerMatchIdent.name.toLowerCase());
+                                    if (!sameBuyer) return false;
+                                    if (isStoreAdmin) {
+                                        return String(t.seller_name || '') === 'TAMANSATWA OFC' || String(t.listing_title || '').indexOf('[TOKO]') === 0;
+                                    }
+                                    return String(t.listing_title || '').toLowerCase() === String(qTitle).toLowerCase();
+                                });
+                                if (match && match.id) {
+                                    return window.TS_API.getChatDetail(match.id).then(function (foundThread) {
+                                        if (foundThread && foundThread.id) {
+                                            activeThreadId = foundThread.id;
+                                            if (isStoreAdmin && qTitle) {
+                                                pendingStoreContextTitle = qTitle.replace(/^\[TOKO\]\s*/i, '').trim();
+                                                pendingStoreProduct = {
+                                                    id: params.get('listingId') || '',
+                                                    title: pendingStoreContextTitle,
+                                                    price: params.get('price') || '',
+                                                    image: params.get('image') || 'images/avatar/avatar-tamansatwa.svg?v=2'
+                                                };
+                                            }
+                                            var mapped = mapApiThread(foundThread);
+                                            if (isStoreAdmin) mapped.avatar = storeAvatar;
+                                            if (qTitle) mapped.ad.title = qTitle;
+                                            if (params.get('image')) mapped.ad.image = params.get('image');
+                                            if (params.get('price')) mapped.ad.price = params.get('price');
+                                            mapped.ad.category = qCategory;
+                                            applyConversationData(mapped);
+                                            return;
+                                        }
+                                        initPendingMeta();
+                                    });
+                                }
+                                initPendingMeta();
+                            }).catch(initPendingMeta);
+                        } else {
+                            initPendingMeta();
+                        }
+                    });
+            } else if (params.get('title') || params.get('seller')) {
+                var qTitle2 = params.get('title');
+                var qSeller2 = params.get('seller');
+                var sellerPhone2 = (params.get('phone') || '081200000000').replace(/\D+/g, '') || '081200000000';
+                if (sellerPhone2.length < 8) sellerPhone2 = '081200000000';
+                pendingThreadMeta = {
+                    listingId: params.get('listingId') || null,
+                    listingTitle: qTitle2 || 'Iklan TAMANSATWA',
+                    sellerName: qSeller2 || 'Penjual TAMANSATWA',
+                    sellerPhone: sellerPhone2
+                };
+                applyConversationData({
+                    user: pendingThreadMeta.sellerName,
+                    avatar: 'images/avatar/1.webp',
+                    online: true,
+                    lastOnline: 'Online',
+                    ad: {
+                        listingId: params.get('listingId') || rawChatId,
+                        title: pendingThreadMeta.listingTitle,
+                        image: params.get('image') || 'images/iklan/iklan-bsh-1.jpg',
+                        price: params.get('price') || 'Hubungi penjual',
+                        category: 'Marketplace',
+                        location: params.get('location') || 'Indonesia'
+                    },
+                    messages: [
+                        { date: 'Hari ini' }
+                    ]
+                });
+            } else if (!applyConversationData(data)) {
+                return;
+            }
+
+            inputEl.addEventListener('input', function () {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+                var hasText = Boolean(this.value.trim());
+                sendBtn.disabled = !hasText;
+                if (activeThreadId && window.TS_API && typeof window.TS_API.sendChatTyping === 'function') {
+                    var now = Date.now();
+                    if (!hasText) {
+                        lastTypingSentAt = 0;
+                        window.TS_API.sendChatTyping(activeThreadId, {
+                            sender_role: 'buyer',
+                            sender_name: getBuyerIdentity().name,
+                            is_typing: false
+                        }).catch(function () { });
+                    } else if (now - lastTypingSentAt >= 1500) {
+                        lastTypingSentAt = now;
+                        window.TS_API.sendChatTyping(activeThreadId, {
+                            sender_role: 'buyer',
+                            sender_name: getBuyerIdentity().name,
+                            is_typing: true
+                        }).catch(function () { });
+                    }
+                }
+            });
+
+            inputEl.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' && !event.shiftKey) {
+                    event.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            sendBtn.addEventListener('click', function () {
+                sendMessage();
+            });
+
+            var attachBtn = document.getElementById('cdAttachBtn');
+            var attachInput = document.getElementById('cdAttachInput');
+            if (attachBtn && attachInput) {
+                attachBtn.addEventListener('click', function () {
+                    if (!window.TS_API || typeof window.TS_API.getAccessToken !== 'function' || !window.TS_API.getAccessToken()) {
+                        if (window.TSToast) {
+                            window.TSToast.warning('Login diperlukan', 'Silakan login terlebih dahulu untuk mengirim lampiran.');
+                        }
+                        return;
+                    }
+                    attachInput.click();
+                });
+
+                attachInput.addEventListener('change', function () {
+                    var file = attachInput.files && attachInput.files[0];
+                    attachInput.value = '';
+                    if (!file) return;
+                    var isVideo = String(file.type || '').indexOf('video/') === 0;
+                    var maxBytes = isVideo ? (50 * 1024 * 1024) : (10 * 1024 * 1024);
+                    if (file.size <= 0 || file.size > maxBytes) {
+                        if (window.TSToast) {
+                            window.TSToast.warning(
+                                'Ukuran file terlalu besar',
+                                isVideo ? 'Ukuran video maksimal 50 MB.' : 'Ukuran gambar maksimal 10 MB.'
+                            );
+                        }
+                        return;
+                    }
+                    if (!window.TS_API || typeof window.TS_API.uploadMedia !== 'function') {
+                        return;
+                    }
+                    attachBtn.classList.add('is-uploading');
+                    attachBtn.disabled = true;
+                    window.TS_API.uploadMedia(file)
+                        .then(function (up) {
+                            if (!up || !up.url) {
+                                throw new Error('Gagal mengunggah lampiran.');
+                            }
+                            var kind = String(up.mime_type || file.type || '').indexOf('video/') === 0 ? 'video' : 'image';
+                            sendMessage({ url: up.url, kind: kind });
+                        })
+                        .catch(function (err) {
+                            if (window.TSToast) {
+                                window.TSToast.warning('Gagal unggah lampiran', (err && err.message) || 'Format harus gambar (JPG/PNG/WebP/GIF) atau video (MP4/WebM/MOV).');
+                            }
+                        })
+                        .finally(function () {
+                            attachBtn.classList.remove('is-uploading');
+                            attachBtn.disabled = false;
+                        });
+                });
+            }
+
+            var warningEl = document.getElementById('cdTransactionWarning');
+            var warningClose = document.getElementById('cdTransactionWarningClose');
+            if (warningClose && warningEl) {
+                warningClose.addEventListener('click', function () {
+                    warningEl.classList.add('is-hidden');
+                });
+            }
+
+            var reportBtn = document.getElementById('cdReportBtn');
+            var reportIcon = document.getElementById('cdReportIcon');
+            var reportModal = document.getElementById('cdReportModal');
+            var reportForm = document.getElementById('cdReportForm');
+
+            function setReportedState(isReported) {
+                if (!reportBtn || !reportIcon) {
+                    return;
+                }
+                reportBtn.classList.toggle('is-reported', isReported);
+                reportBtn.setAttribute('aria-pressed', isReported ? 'true' : 'false');
+                reportBtn.setAttribute(
+                    'aria-label',
+                    isReported ? 'Pengguna sudah dilaporkan' : 'Laporkan pengguna'
+                );
+                reportIcon.className = isReported
+                    ? 'ri-triangular-flag-fill'
+                    : 'ri-triangular-flag-line';
+            }
+
+            function openReportModal() {
+                if (!reportModal) {
+                    return;
+                }
+                reportModal.classList.add('is-open');
+                reportModal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeReportModal() {
+                if (!reportModal) {
+                    return;
+                }
+                reportModal.classList.remove('is-open');
+                reportModal.setAttribute('aria-hidden', 'true');
+            }
+
+            function resetReportForm() {
+                if (reportForm) {
+                    reportForm.reset();
+                }
+            }
+
+            if (reportBtn) {
+                reportBtn.addEventListener('click', openReportModal);
+            }
+
+            if (reportModal) {
+                reportModal.querySelectorAll('[data-report-close]').forEach(function (el) {
+                    el.addEventListener('click', function () {
+                        closeReportModal();
+                        resetReportForm();
+                    });
+                });
+            }
+
+            if (reportForm) {
+                reportForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    var selectedReason = reportForm.querySelector('input[name="report-reason"]:checked');
+                    if (!selectedReason) {
+                        if (window.TSToast) {
+                            window.TSToast.warning('Alasan belum dipilih', 'Pilih alasan pelaporan terlebih dahulu.');
+                        }
+                        return;
+                    }
+                    var detailInput = document.getElementById('cdReportDetail');
+                    var detailText = detailInput ? detailInput.value.trim() : '';
+                    var reasonText = selectedReason.value || 'Pelaporan pengguna';
+                    var fullMessage = detailText ? (reasonText + ': ' + detailText) : ('Laporan pengguna: ' + reasonText);
+                    if (fullMessage.length < 5) {
+                        fullMessage = 'Laporan pengguna: ' + fullMessage;
+                    }
+
+                    if (window.TS_API && typeof window.TS_API.submitReport === 'function') {
+                        var buyer = getBuyerIdentity();
+                        window.TS_API.submitReport({
+                            kind: 'listing_report',
+                            target_ref: activeThreadId || chatId,
+                            reporter_name: buyer.name,
+                            reporter_phone: buyer.phone,
+                            subject: reasonText.slice(0, 160),
+                            message: fullMessage.slice(0, 1200)
+                        }).catch(function () { });
+                    }
+
+                    setReportedState(true);
+                    closeReportModal();
+                    resetReportForm();
+                    if (window.TSToast) {
+                        window.TSToast.success('Laporan terkirim', 'Tim TAMANSATWA akan meninjau laporan kamu.');
+                    }
+                });
+            }
+
+            var moreBtn = document.getElementById('cdMoreBtn');
+            var headerMenu = document.getElementById('cdHeaderMenu');
+            var muteNotifBtn = document.getElementById('cdMuteNotifBtn');
+            var muteNotifIcon = document.getElementById('cdMuteNotifIcon');
+            var muteNotifLabel = document.getElementById('cdMuteNotifLabel');
+            var isNotifMuted = false;
+
+            function openHeaderMenu() {
+                if (!headerMenu || !moreBtn) {
+                    return;
+                }
+                headerMenu.classList.add('is-open');
+                headerMenu.setAttribute('aria-hidden', 'false');
+                moreBtn.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeHeaderMenu() {
+                if (!headerMenu || !moreBtn) {
+                    return;
+                }
+                headerMenu.classList.remove('is-open');
+                headerMenu.setAttribute('aria-hidden', 'true');
+                moreBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            function toggleHeaderMenu() {
+                if (headerMenu && headerMenu.classList.contains('is-open')) {
+                    closeHeaderMenu();
+                } else {
+                    openHeaderMenu();
+                }
+            }
+
+            if (moreBtn) {
+                moreBtn.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    toggleHeaderMenu();
+                });
+            }
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.cd-header-menu-wrap')) {
+                    closeHeaderMenu();
+                }
+            });
+
+            if (headerMenu) {
+                headerMenu.querySelectorAll('[data-menu-action]').forEach(function (item) {
+                    item.addEventListener('click', function () {
+                        var action = item.getAttribute('data-menu-action');
+                        closeHeaderMenu();
+
+                        if (action === 'profile') {
+                            if (window.TSToast) {
+                                window.TSToast.warning('Profil pengguna', 'Membuka profil: ' + (headerName ? headerName.textContent : 'Pengguna'));
+                            }
+                        } else if (action === 'delete') {
+                            var askDel = window.TSConfirm
+                                ? window.TSConfirm({
+                                    title: 'Hapus Percakapan?',
+                                    message: 'Percakapan ini akan dihapus dari daftar chat Anda.',
+                                    confirmLabel: 'Hapus',
+                                    cancelLabel: 'Batal',
+                                    danger: true
+                                })
+                                : Promise.resolve(true);
+                            askDel.then(function (ok) {
+                                if (ok) window.location.href = 'chat.html';
+                            });
+                        } else if (action === 'report') {
+                            openReportModal();
+                        } else if (action === 'mute') {
+                            isNotifMuted = !isNotifMuted;
+                            if (muteNotifBtn) {
+                                muteNotifBtn.classList.toggle('is-muted-active', isNotifMuted);
+                            }
+                            if (muteNotifLabel) {
+                                muteNotifLabel.textContent = isNotifMuted
+                                    ? 'Nyalakan Notifikasi'
+                                    : 'Matikan Notifikasi';
+                            }
+                            if (muteNotifIcon) {
+                                muteNotifIcon.className = isNotifMuted
+                                    ? 'ri-notification-line'
+                                    : 'ri-notification-off-line';
+                            }
+                        }
+                    });
+                });
+            }
+
+            (function initRekberSlide() {
+                var slide = document.getElementById('cdRekberSlide');
+                var track = document.getElementById('cdRekberTrack');
+                var thumb = document.getElementById('cdRekberThumb');
+                var fill = document.getElementById('cdRekberFill');
+                var label = document.getElementById('cdRekberLabel');
+                if (!slide || slide.hidden || !track || !thumb || !fill) {
+                    return;
+                }
+
+                var dragging = false;
+                var startX = 0;
+                var startOffset = 0;
+                var currentOffset = 0;
+                var maxOffset = 0;
+                var completed = false;
+
+                function getMaxOffset() {
+                    return Math.max(0, track.offsetWidth - thumb.offsetWidth - 8);
+                }
+
+                function setOffset(offset, animate) {
+                    maxOffset = getMaxOffset();
+                    currentOffset = Math.max(0, Math.min(offset, maxOffset));
+                    thumb.style.transition = animate ? 'transform 0.25s ease' : 'none';
+                    fill.style.transition = animate && !slide.classList.contains('is-dragging')
+                        ? 'width 0.25s ease'
+                        : 'none';
+                    thumb.style.transform = 'translateX(' + currentOffset + 'px)';
+                    fill.style.width = (currentOffset + thumb.offsetWidth + 4) + 'px';
+                    var progress = maxOffset > 0 ? Math.round((currentOffset / maxOffset) * 100) : 0;
+                    thumb.setAttribute('aria-valuenow', String(progress));
+                }
+
+                function completeSlide() {
+                    if (completed) {
+                        return;
+                    }
+                    completed = true;
+                    slide.classList.add('is-complete');
+                    slide.classList.remove('is-dragging');
+                    setOffset(getMaxOffset(), true);
+                    if (label) {
+                        label.innerHTML =
+                            '<i class="ri-check-line" aria-hidden="true"></i>' +
+                            '<span>Rekber berhasil diajukan!</span>';
+                    }
+                    thumb.innerHTML = '<i class="ri-check-line" aria-hidden="true"></i>';
+                    thumb.setAttribute('aria-valuenow', '100');
+                    window.setTimeout(function () {
+                        window.location.href = 'transaksi-rekber.html?id=' + encodeURIComponent(chatId);
+                    }, 450);
+                }
+
+                function resetSlide(animate) {
+                    if (completed) {
+                        return;
+                    }
+                    slide.classList.remove('is-dragging');
+                    setOffset(0, animate);
+                }
+
+                function onPointerDown(clientX) {
+                    if (completed) {
+                        return;
+                    }
+                    dragging = true;
+                    startX = clientX;
+                    startOffset = currentOffset;
+                    slide.classList.add('is-dragging');
+                    thumb.style.transition = 'none';
+                    fill.style.transition = 'none';
+                }
+
+                function onPointerMove(clientX) {
+                    if (!dragging || completed) {
+                        return;
+                    }
+                    setOffset(startOffset + (clientX - startX), false);
+                }
+
+                function onPointerUp() {
+                    if (!dragging || completed) {
+                        return;
+                    }
+                    dragging = false;
+                    maxOffset = getMaxOffset();
+                    if (currentOffset >= maxOffset * 0.82) {
+                        completeSlide();
+                    } else {
+                        resetSlide(true);
+                    }
+                }
+
+                thumb.addEventListener('mousedown', function (event) {
+                    event.preventDefault();
+                    onPointerDown(event.clientX);
+                });
+
+                document.addEventListener('mousemove', function (event) {
+                    if (!dragging) {
+                        return;
+                    }
+                    event.preventDefault();
+                    onPointerMove(event.clientX);
+                });
+
+                document.addEventListener('mouseup', onPointerUp);
+
+                thumb.addEventListener('touchstart', function (event) {
+                    if (event.touches.length !== 1) {
+                        return;
+                    }
+                    onPointerDown(event.touches[0].clientX);
+                }, { passive: true });
+
+                thumb.addEventListener('touchmove', function (event) {
+                    if (!dragging || event.touches.length !== 1) {
+                        return;
+                    }
+                    event.preventDefault();
+                    onPointerMove(event.touches[0].clientX);
+                }, { passive: false });
+
+                thumb.addEventListener('touchend', onPointerUp);
+
+                thumb.addEventListener('keydown', function (event) {
+                    if (completed) {
+                        return;
+                    }
+                    if (event.key === 'ArrowRight' || event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        completeSlide();
+                    }
+                });
+
+                window.addEventListener('resize', function () {
+                    if (!completed) {
+                        setOffset(currentOffset, false);
+                    }
+                });
+
+                setOffset(0, false);
+            })();
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+</body>
+
+</html>

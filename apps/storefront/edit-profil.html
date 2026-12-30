@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34">
+    <title>Edit Profil | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description" content="Perbarui foto profil, data diri, kontak, dan keamanan akun TAMANSATWA kamu.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/tentang-aplikasi.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="assets/css/edit-profil.css">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="ta-page">
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div class="ta-app">
+        <header class="ta-header">
+            <a href="user.html" class="ta-back" aria-label="Kembali ke profil">
+                <i class="ri-arrow-left-line" aria-hidden="true"></i>
+            </a>
+            <h1 class="ta-header-title">Edit Profil</h1>
+        </header>
+
+        <main class="ta-body ta-body--form">
+            <section class="ta-hero ep-hero" aria-label="Foto profil">
+                <div class="ep-avatar-wrap">
+                    <img class="ep-avatar" id="epAvatarPreview" src="images/avatar/11.jpg" alt="Foto profil">
+                    <button type="button" class="ep-avatar-edit" id="epAvatarTrigger" aria-label="Ubah foto profil">
+                        <i class="ri-camera-line" aria-hidden="true"></i>
+                    </button>
+                    <span class="ep-verified up-verified-lottie" id="epVerifiedBadge" data-lottie="images/icon-verified.json" aria-label="Terverifikasi" role="img"></span>
+                </div>
+                <p class="ep-join-date" id="epJoinDate">Bergabung sejak Maret 2021</p>
+                <p class="ta-hero-text">Perbarui identitas dan kontak agar pembeli lebih percaya saat bertransaksi dengan kamu.</p>
+            </section>
+
+            <form id="epForm" novalidate>
+                <input type="file" id="epAvatarInput" accept="image/*" hidden>
+
+                <nav class="ta-tabs" aria-label="Bagian edit profil">
+                    <button type="button" class="ta-tab is-active" data-panel="epPanelProfile" aria-selected="true">Profil</button>
+                    <button type="button" class="ta-tab" data-panel="epPanelContact" aria-selected="false">Kontak</button>
+                    <button type="button" class="ta-tab" data-panel="epPanelSecurity" aria-selected="false">Keamanan</button>
+                </nav>
+
+                <div id="epPanelProfile" class="ta-panel is-active" role="tabpanel">
+                    <section class="ta-section">
+                        <h3 class="ta-section-title"><i class="ri-user-line" aria-hidden="true"></i> Data Diri</h3>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epFullName">Nama Lengkap <span class="ep-required">*</span></label>
+                            <input type="text" class="ep-input" id="epFullName" name="fullName" required maxlength="80" placeholder="Nama sesuai identitas">
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epUsername">Username</label>
+                            <div class="ep-prefix-wrap">
+                                <span class="ep-prefix">@</span>
+                                <input type="text" class="ep-input" id="epUsername" name="username" maxlength="30" pattern="[A-Za-z0-9_.]+" title="Gunakan huruf, angka, garis bawah (_), atau titik (.)" placeholder="satwa_hello">
+                            </div>
+                            <p class="ep-hint">Hanya huruf, angka, dan underscore. Username tampil di profil publik.</p>
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epBio">Bio Profil</label>
+                            <textarea class="ep-textarea" id="epBio" name="bio" maxlength="240" placeholder="Ceritakan singkat tentang kamu atau fokus jualan kamu..."></textarea>
+                            <p class="ep-hint">Maksimal 240 karakter. Tampil di halaman profil publik.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="epPanelContact" class="ta-panel" role="tabpanel" hidden>
+                    <section class="ta-section">
+                        <h3 class="ta-section-title"><i class="ri-contacts-line" aria-hidden="true"></i> Informasi Kontak</h3>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epPhone">Nomor Telepon</label>
+                            <input type="tel" class="ep-input" id="epPhone" name="phone" inputmode="tel" placeholder="+6281312345678">
+                            <p class="ep-hint">Digunakan untuk verifikasi dan komunikasi transaksi.</p>
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epEmail">Email</label>
+                            <input type="email" class="ep-input" id="epEmail" name="email" placeholder="nama@email.com">
+                        </div>
+
+                        <div class="ep-field">
+                            <div class="ep-label-row">
+                                <label class="ep-label" for="epAddress">Alamat Lengkap</label>
+                                <button type="button" class="ep-map-open" id="epMapOpen">
+                                    <i class="ri-map-pin-line" aria-hidden="true"></i> Pilih di Peta
+                                </button>
+                            </div>
+                            <textarea class="ep-textarea" id="epAddress" name="address" placeholder="Jl., RT/RW, kelurahan, kecamatan, kota"></textarea>
+                            <input type="hidden" id="epLat" name="lat">
+                            <input type="hidden" id="epLng" name="lng">
+                            <p class="ep-hint ep-map-coords" id="epMapCoordsHint" hidden></p>
+                            <p class="ep-hint">Ketik manual atau gunakan peta untuk mengisi alamat otomatis.</p>
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epLocationNote">Catatan Lokasi</label>
+                            <input type="text" class="ep-input" id="epLocationNote" name="locationNote" maxlength="300" placeholder="Contoh: No. rumah 12, pagar warna hitam, sebelah minimarket">
+                            <p class="ep-hint">Patokan tambahan seperti nomor rumah, warna pagar, atau blok.</p>
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epCity">Lokasi Iklan Default</label>
+                            <input type="text" class="ep-input" id="epCity" name="city" readonly placeholder="Otomatis dari pilihan lokasi di peta">
+                            <p class="ep-hint">Terisi otomatis berdasarkan titik lokasi yang dipilih di peta.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="epPanelSecurity" class="ta-panel" role="tabpanel" hidden>
+                    <section class="ta-section">
+                        <h3 class="ta-section-title"><i class="ri-lock-password-line" aria-hidden="true"></i> Ubah Password</h3>
+
+                        <div class="ep-security-note">
+                            <i class="ri-shield-keyhole-line" aria-hidden="true"></i>
+                            <span>Kosongkan semua field password jika tidak ingin mengubahnya. Password baru minimal 8 karakter.</span>
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epPasswordCurrent">Password Saat Ini</label>
+                            <input type="password" class="ep-input" id="epPasswordCurrent" name="passwordCurrent" autocomplete="current-password" placeholder="Masukkan password lama">
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epPasswordNew">Password Baru</label>
+                            <input type="password" class="ep-input" id="epPasswordNew" name="passwordNew" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter">
+                        </div>
+
+                        <div class="ep-field">
+                            <label class="ep-label" for="epPasswordConfirm">Konfirmasi Password Baru</label>
+                            <input type="password" class="ep-input" id="epPasswordConfirm" name="passwordConfirm" autocomplete="new-password" placeholder="Ulangi password baru">
+                        </div>
+                    </section>
+                </div>
+            </form>
+        </main>
+
+        <footer class="ep-footer">
+            <button type="submit" class="ep-submit" form="epForm">
+                <i class="ri-save-3-line" aria-hidden="true"></i>
+                Simpan Perubahan
+            </button>
+        </footer>
+    </div>
+
+    <div class="modal fade ts-filter-modal transition-bottom screenFull ep-map-modal" id="epMapModal" tabindex="-1" aria-labelledby="epMapTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable ts-filter-sheet-dialog">
+            <div class="modal-content ts-filter-sheet">
+                <div class="ts-filter-sheet-handle" aria-hidden="true"></div>
+                <div class="modal-header ts-filter-sheet-header ep-map-header">
+                    <h2 class="ts-filter-sheet-title" id="epMapTitle">Pilih Lokasi</h2>
+                    <button type="button" class="ep-map-locate" id="epMapLocate" aria-label="Gunakan lokasi saya">
+                        <i class="ri-focus-3-line" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="ts-filter-close" data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body ts-filter-sheet-body ep-map-body">
+                    <div class="ep-map-search">
+                        <label class="ep-map-search-label" for="epMapSearchInput">Cari Lokasi</label>
+                        <div class="ep-map-search-row">
+                            <div class="ep-map-search-field">
+                                <i class="ri-search-line" aria-hidden="true"></i>
+                                <input type="search" class="ep-map-search-input" id="epMapSearchInput" placeholder="Contoh: Kemang Raya, Jakarta Selatan" autocomplete="off" enterkeyhint="search">
+                            </div>
+                            <button type="button" class="ep-map-search-btn" id="epMapSearchBtn" aria-label="Cari lokasi">
+                                <i class="ri-search-2-line" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <ul class="ep-map-results" id="epMapResults" hidden></ul>
+                    </div>
+                    <div class="ep-map-stage" id="epMapStage">
+                        <div class="ep-map-canvas" id="epMapCanvas" role="application" aria-label="Peta pemilih lokasi"></div>
+                        <div class="ep-map-pin" aria-hidden="true">
+                            <i class="ri-map-pin-2-fill"></i>
+                            <span class="ep-map-pin-shadow"></span>
+                        </div>
+                    </div>
+                    <p class="ep-map-drag-hint"><i class="ri-drag-move-2-line" aria-hidden="true"></i> Geser peta untuk menyesuaikan titik lokasi</p>
+                    <div class="ep-map-preview" id="epMapPreview">
+                        <span class="ep-map-preview-label">Alamat terpilih</span>
+                        <p class="ep-map-preview-text" id="epMapPreviewText">Geser peta untuk memuat alamat...</p>
+                    </div>
+                </div>
+                <div class="modal-footer ts-filter-sheet-footer">
+                    <button type="button" class="ts-filter-apply is-active" id="epMapConfirm">Gunakan Lokasi Ini</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/edit-profil-data.js"></script>
+    <script src="assets/js/edit-profil-map.js"></script>
+    <script src="assets/js/edit-profil.js"></script>
+</body>
+
+</html>

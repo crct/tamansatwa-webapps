@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34">
+    <title>Kategori Kucing | TAMANSATWA</title>
+    <meta name="description" content="Jelajahi iklan kucing terlengkap di TAMANSATWA — Maine Coon, Persia, BSH, Bengal, Ragdoll, dan ras lainnya dari penjual terpercaya.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=25">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@5.1.0/fonts/remixicon.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/kategori-kucing.css">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="TamanSatwa AI Discovery">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky">
+                <div class="un-block-left">
+                    <div class="un-user-profile">
+                        <a href="user.html" aria-label="profile">
+                            <picture>
+                                <source data-srcset="images/avatar/11.webp" type="image/webp">
+                                <img class="lazy img-avatar" data-src="images/avatar/11.jpg" alt="">
+                            </picture>
+                        </a>
+                    </div>
+                </div>
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <section class="main-search-header">
+                <div class="content-search">
+                    <div class="form-group with_icon">
+                        <div class="input_group kk-search-input-group">
+                            <input type="search" class="form-control rounded-pill" id="kkSearch" placeholder="Ketik pencairan ...">
+                            <div class="icon">
+                                <i class="ri-search-2-line"></i>
+                            </div>
+                            <button type="button" class="kk-search-location" id="kkUserLocation" aria-label="Lokasi kamu">
+                                <i class="ri-map-pin-line" aria-hidden="true"></i>
+                                <span id="kkUserLocationLabel">Jakarta</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-box-filter" data-bs-toggle="modal" data-bs-target="#mdllFilter">
+                        <span class="btn-box-filter-lottie" data-lottie="images/icon-setting.json" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SUB KATEGORI PILL -->
+            <section class="un-section-seller kk-subcategory-section category-menu-sticky">
+                <div class="un-block-horizontal">
+                    <div class="swiper kk-subcategory-swiper" id="kk-subcategory-menu">
+                        <div class="swiper-wrapper" id="kkSubcategoryWrapper">
+                            <div class="swiper-slide">
+                                <button type="button" class="kk-sub-pill is-active" data-kk-sub="all" aria-pressed="true">Semua Tipe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BIG BANNER SLIDER -->
+            <section class="unSwiper-cards kk-banner-section">
+                <div class="kk-banner-swiper-wrap">
+                    <div class="swiper kk-banner-swiper" id="kkBannerSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-kategori-1.jpg"
+                                    data-promo-title="Ras Mulus, Harga Gila! Flash Sale Kucing Purebred Diskon 20%"
+                                    data-promo-desc="Diskon hingga 20% untuk kucing ras purebred dari seller terverifikasi. Promo berlaku untuk transaksi melalui TAMANSATWA hingga kuota habis."
+                                    data-promo-url="https://tamansatwa.id/promo/flash-sale-kucing"
+                                    data-promo-cta="Belanja Sekarang">
+                                    <picture>
+                                        <source data-srcset="images/banner-kategori-1.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-kategori-1.jpg" alt="Flash Sale Kucing Ras">
+                                    </picture>
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-kategori-2.jpg"
+                                    data-promo-title="Adopsi Tanpa Batas Wilayah — Gratis Ongkir ke Seluruh Jawa &amp; Bali!"
+                                    data-promo-desc="Bebas biaya pengiriman untuk adopsi kucing ke seluruh Jawa dan Bali. Pastikan hewan dalam kondisi sehat sebelum dikirim ke rumah baru."
+                                    data-promo-url="https://tamansatwa.id/promo/gratis-ongkir-kucing"
+                                    data-promo-cta="Lihat Syarat Promo">
+                                    <picture>
+                                        <source data-srcset="images/banner-kategori-2.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-kategori-2.jpg" alt="Gratis Ongkir Adopsi Kucing">
+                                    </picture>
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-kategori-3.jpg"
+                                    data-promo-title="Beli Kucing, Dapat Dokter! Konsultasi Online Gratis Setiap Minggu"
+                                    data-promo-desc="Dapatkan sesi konsultasi online gratis dengan dokter hewan mitra untuk pembeli kucing di kategori ini. Kuota terbatas setiap minggu."
+                                    data-promo-url="https://tamansatwa.id/promo/konsultasi-vet-kucing"
+                                    data-promo-cta="Klaim Konsultasi">
+                                    <picture>
+                                        <source data-srcset="images/banner-kategori-3.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-kategori-3.jpg" alt="Konsultasi Dokter Hewan Gratis">
+                                    </picture>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination kk-banner-pagination"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEMUA IKLAN -->
+            <section class="discover-iklan-section kk-listing-section" aria-label="Daftar semua iklan">
+                <div class="un-title-default margin-y-15">
+                    <div class="text">
+                        <h2>Semua Iklan</h2>
+                    </div>
+                    <div class="un-block-right">
+                        <select class="form-select kk-sort-select" id="kkSort" aria-label="Urutkan iklan">
+                            <option value="newest" selected>Iklan Terbaru</option>
+                            <option value="price-asc">Harga Terendah</option>
+                            <option value="price-desc">Harga Tertinggi</option>
+                            <option value="popular">Paling Populer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="kk-listing-grid" id="kkListingGrid"></div>
+            </section>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current"><i class="ri-home-5-line"></i></div>
+                        <div class="icon_active"><i class="ri-home-5-fill"></i></div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink" aria-label="Toko">
+                        <div class="icon_current"><i class="ri-store-line"></i></div>
+                        <div class="icon_active"><i class="ri-store-fill"></i></div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan" aria-expanded="false" aria-controls="footer-post-submenu" class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json" aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+                    <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current"><i class="ri-calendar-schedule-line"></i></div>
+                        <div class="icon_active"><i class="ri-calendar-schedule-fill"></i></div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current"><i class="ri-user-4-line"></i></div>
+                        <div class="icon_active"><i class="ri-user-4-fill"></i></div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var catKey = (params.get('cat') || 'kucing').toLowerCase();
+
+            var CATEGORY_PRESETS = {
+                kucing: {
+                    name: 'Kucing',
+                    subs: [
+                        { key: 'maine-coon', label: 'Maine Coon' },
+                        { key: 'persia', label: 'Persia' },
+                        { key: 'bsh', label: 'BSH' },
+                        { key: 'bengal', label: 'Bengal' },
+                        { key: 'ragdoll', label: 'Ragdoll' },
+                        { key: 'sphynx', label: 'Sphynx' },
+                        { key: 'scottish-fold', label: 'Scottish Fold' },
+                        { key: 'domestik', label: 'Domestik' },
+                        { key: 'abyssinian', label: 'Abyssinian' },
+                        { key: 'norwegian', label: 'Norwegian' },
+                        { key: 'munchkin', label: 'Munchkin' },
+                        { key: 'himalayan', label: 'Himalayan' }
+                    ]
+                },
+                anjing: {
+                    name: 'Anjing',
+                    subs: [
+                        { key: 'golden', label: 'Golden Retriever' },
+                        { key: 'french-bulldog', label: 'French Bulldog' },
+                        { key: 'english-bulldog', label: 'English Bulldog' },
+                        { key: 'husky', label: 'Siberian Husky' },
+                        { key: 'pom', label: 'Pomeranian' },
+                        { key: 'poodle', label: 'Poodle' },
+                        { key: 'corgi', label: 'Corgi' },
+                        { key: 'pug', label: 'Pug' },
+                        { key: 'maltese', label: 'Maltese' },
+                        { key: 'chihuahua', label: 'Chihuahua' },
+                        { key: 'bichon', label: 'Bichon Frise' },
+                        { key: 'dachshund', label: 'Dachshund' },
+                        { key: 'beagle', label: 'Beagle' },
+                        { key: 'shiba', label: 'Shiba Inu' },
+                        { key: 'samoyed', label: 'Samoyed' },
+                        { key: 'chowchow', label: 'Chow Chow' },
+                        { key: 'malamute', label: 'Alaskan Malamute' },
+                        { key: 'shihtzu', label: 'Shih Tzu' },
+                        { key: 'labrador', label: 'Labrador Retriever' },
+                        { key: 'herder', label: 'German Shepherd' },
+                        { key: 'rottweiler', label: 'Rottweiler' },
+                        { key: 'doberman', label: 'Doberman' },
+                        { key: 'pitbull', label: 'Pitbull' },
+                        { key: 'kintamani', label: 'Kintamani' },
+                        { key: 'kampung', label: 'Kampung' }
+                    ],
+                    listings: [
+                        { id: 'andi', sub: 'golden', title: 'Golden Retriever Puppy Sahabat Setia Keluarga', image: 'images/iklan/iklan-anjing-golden.jpg', location: 'Yogyakarta', price: 4200000, likes: 142, posted: 1 },
+                        { id: 'anjing-husky', sub: 'husky', title: 'Siberian Husky Mata Biru Stambum', image: 'images/iklan/iklan-anjing-husky.jpg', location: 'Jakarta', price: 5800000, likes: 96, posted: 2 },
+                        { id: 'rina', sub: 'pom', title: 'Pomeranian Mini Lucu Seukuran Telapak Tangan', image: 'images/iklan/iklan-anjing-pom.jpg', location: 'Medan', price: 2950000, likes: 88, posted: 3 },
+                        { id: 'anjing-chowchow', sub: 'chowchow', title: 'Chow Chow Cream Bulu Lebat Vaksin', image: 'images/iklan/iklan-anjing-chowchow.jpg', location: 'Jakarta', price: 6500000, likes: 73, posted: 4 },
+                        { id: 'anjing-malamute', sub: 'malamute', title: 'Alaskan Malamute Giant Line Sehat', image: 'images/iklan/iklan-anjing-alaskanmalammute.jpg', location: 'Depok', price: 7200000, likes: 68, posted: 5 },
+                        { id: 'dewi', sub: 'shihtzu', title: 'Shih Tzu Imperial Bulu Panjang Mewah', image: 'images/iklan/iklan-anjing-shihtzu.jpg', location: 'Bali', price: 2400000, likes: 61, posted: 6 },
+                        { id: 'anjing-pitbull', sub: 'pitbull', title: 'American Pitbull Sehat & Terlatih', image: 'images/iklan/iklan-anjing-pitbulll.jpg', location: 'Bekasi', price: 3200000, likes: 51, posted: 7 }
+                    ]
+                },
+                ikan: {
+                    name: 'Ikan Hias',
+                    subs: [
+                        { key: 'koi', label: 'Koi' },
+                        { key: 'cupang', label: 'Cupang' },
+                        { key: 'louhan', label: 'Louhan' },
+                        { key: 'arwana', label: 'Arwana' },
+                        { key: 'air-tawar', label: 'Air Tawar' },
+                        { key: 'air-laut', label: 'Air Laut' }
+                    ],
+                    listings: [
+                        { id: 'joko', sub: 'koi', title: 'Koi Kohaku Warna Merah Putih Cerah', image: 'images/iklan/iklan-ikan-koi.jpg', location: 'Bandung', price: 450000, likes: 67, posted: 1 },
+                        { id: 'maya', sub: 'koi', title: 'Koi Sanke Show Grade Ekor Sempurna', image: 'images/iklan/iklan-koi-sanke.jpg', location: 'Malang', price: 850000, likes: 53, posted: 3 }
+                    ]
+                },
+                burung: {
+                    name: 'Burung',
+                    subs: [
+                        { key: 'lovebird', label: 'Lovebird' }
+                    ],
+                    listings: [
+                        { id: 'fajar', sub: 'lovebird', title: 'Lovebird Green Orange Aktif & Sehat', image: 'images/iklan/iklan-burung-lovebird.jpg', location: 'Bekasi', price: 320000, likes: 45, posted: 2 },
+                        { id: 'nina', sub: 'lovebird', title: 'Lovebird Pastel DF Gacor Sehari-hari', image: 'images/iklan/iklan-burung-lovebird-2.jpg', location: 'Depok', price: 380000, likes: 52, posted: 4 }
+                    ]
+                },
+                reptil: {
+                    name: 'Reptil',
+                    subs: [
+                        { key: 'sulcata', label: 'Kura-kura Sulcata' }
+                    ],
+                    listings: [
+                        { id: 'kura-sulcata', sub: 'sulcata', title: 'Kura Sulcata Baby DOC Stabil & Makan Rajin', image: 'images/iklan/iklan-kura.jpg', location: 'Tangerang', price: 650000, likes: 39, posted: 1 }
+                    ]
+                },
+                ayam: {
+                    name: 'Ayam Hias',
+                    subs: [
+                        { key: 'silkie', label: 'Ayam Silkie' }
+                    ],
+                    listings: [
+                        { id: 'ayam-silkie', sub: 'silkie', title: 'Ayam Silkie Putih Bulu Halus Seperti Kapas', image: 'images/iklan/iklan-ayam-silky.jpg', location: 'Makassar', price: 275000, likes: 34, posted: 2 }
+                    ]
+                },
+                mamalia: {
+                    name: 'Mamalia & Eksotis',
+                    subs: [
+                        { key: 'capybara', label: 'Capybara' }
+                    ],
+                    listings: [
+                        { id: 'capybara-juvenile', sub: 'capybara', title: 'Capybara Juvenile Eksotis & Jinak', image: 'images/iklan/iklan-capybara.jpg', location: 'Solo', price: 12500000, likes: 213, posted: 2 }
+                    ]
+                },
+                tanaman: {
+                    name: 'Tanaman Hias',
+                    subs: [
+                        { key: 'hias', label: 'Tanaman Hias' }
+                    ],
+                    listings: [
+                        { id: 'tanaman-hias-1', sub: 'hias', title: 'Paket Tanaman Hias Indoor Pet-Friendly', image: 'images/banner-kategori-2.jpg', location: 'Bandung', price: 185000, likes: 41, posted: 3 }
+                    ]
+                },
+                lainnya: {
+                    name: 'Hewan Lainnya',
+                    subs: [
+                        { key: 'eksotis', label: 'Eksotis & Koleksi' }
+                    ],
+                    listings: [
+                        { id: 'robert', sub: 'eksotis', title: 'Capybara Juvenile Jinak & Terawat', image: 'images/iklan/iklan-capybara.jpg', location: 'Solo', price: 12500000, likes: 213, posted: 2 },
+                        { id: 'budi', sub: 'eksotis', title: 'Kura Sulcata Baby Sehat & Aktif', image: 'images/iklan/iklan-kura.jpg', location: 'Jakarta', price: 1450000, likes: 89, posted: 3 }
+                    ]
+                }
+            };
+
+            var activePreset = CATEGORY_PRESETS[catKey] || CATEGORY_PRESETS.kucing;
+            window.KK_ACTIVE_CATEGORY = catKey;
+            window.KK_CATEGORY_PRESET = activePreset;
+            window.KK_SUBCATEGORIES = activePreset.subs;
+            document.title = 'Kategori ' + activePreset.name + ' | TAMANSATWA';
+            var searchInput = document.getElementById('kkSearch');
+            if (searchInput) {
+                searchInput.placeholder = 'Cari ' + activePreset.name.toLowerCase() + ' ...';
+            }
+            var headingEl = document.querySelector('.kk-listing-section .un-title-default h2');
+            if (headingEl) {
+                headingEl.textContent = 'Semua ' + activePreset.name;
+            }
+
+            window.TS_FILTER_CONFIG = {
+                mode: 'subcategory-only',
+                jenisLabel: 'Pilih Jenis',
+                subs: window.KK_SUBCATEGORIES
+            };
+        })();
+    </script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/filter-modal.js?v=13"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/ts-seo.js?v=25"></script>
+    <script src="assets/js/promo-banner.js?v=25"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script>
+        (function () {
+            var KK_SUBCATEGORIES = window.KK_SUBCATEGORIES || [];
+            var subLabels = {};
+
+            KK_SUBCATEGORIES.forEach(function (item) {
+                subLabels[item.key] = item.label;
+            });
+
+            var KK_MID_BANNER_PROMOS = [
+                {
+                    image: 'images/banner-kategori-2.jpg',
+                    title: 'Jeda Sejenak — Temukan Promo Spesial Kucing Pilihan Hari Ini!',
+                    desc: 'Diskon adopsi, gratis ongkir, dan bonus konsultasi dokter hewan untuk kategori kucing. Promo terbatas, cek detail lengkapnya sekarang.',
+                    url: 'https://tamansatwa.id/promo/mid-banner-kucing',
+                    cta: 'Lihat Promo Kucing'
+                }
+            ];
+            var KK_ITEMS_PER_BANNER = 12;
+
+            var listings = (window.KK_CATEGORY_PRESET && Array.isArray(window.KK_CATEGORY_PRESET.listings))
+                ? window.KK_CATEGORY_PRESET.listings
+                : [
+                { id: 'robert', sub: 'bsh', title: 'BSH Silver Tabby Calon Queen Impian', image: 'images/iklan/iklan-bsh-1.jpg', location: 'Jakarta', price: 2800000, likes: 128, posted: 2 },
+                { id: 'siti', sub: 'bsh', title: 'BSH British Blue Bulu Tebal & Empuk', image: 'images/iklan/iklan-bsh-2.jpg', location: 'Bandung', price: 3200000, likes: 94, posted: 5 },
+                { id: 'budi', sub: 'bsh', title: 'BSH Golden Shaded Pedigree Lengkap', image: 'images/iklan/iklan-bsh-3.jpg', location: 'Surabaya', price: 3500000, likes: 76, posted: 7 },
+                { id: 'siti', sub: 'bsh', title: 'BSH Cinnamon Bulu Lembut & Manja', image: 'images/iklan/iklan-kucing-bsh-cinnamon.jpg', location: 'Bandung', price: 300000, likes: 64, posted: 3 },
+                { id: 'budi', sub: 'bsh', title: 'BSH Light Blue Gemesin & Lucu', image: 'images/iklan/iklan-kucing-bsh-lightblue.jpg', location: 'Surabaya', price: 350000, likes: 112, posted: 4 },
+                { id: 'robert', sub: 'maine-coon', title: 'Maine Coon Pedigree CFA', image: 'images/iklan/iklan-kucing-mainecoon.jpg', location: 'Yogyakarta', price: 5000000, likes: 47, posted: 6 },
+                { id: 'siti', sub: 'persia', title: 'Kitten Persia Solid White Betina 4bln', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Depok', price: 0, likes: 93, posted: 0 },
+                { id: 'robert', sub: 'bengal', title: 'Bengal Aktif & Sehat Siap Adopsi', image: 'images/iklan/iklan-kucing-bengal.jpg', location: 'Jakarta', price: 0, likes: 86, posted: 8 },
+                { id: 'budi', sub: 'domestik', title: 'Kucing Domestik Sehat Siap Adopsi', image: 'images/iklan/iklan-kucing-serval.jpg', location: 'Bali', price: 8000000, likes: 58, posted: 9 },
+                { id: 'robert', sub: 'bsh', title: 'BSH Calico Betina Sehat Aktif', image: 'images/iklan/iklan-bsh-1.jpg', location: 'Tangerang', price: 2600000, likes: 71, posted: 10 },
+                { id: 'siti', sub: 'persia', title: 'Persia Flat Face Bulu Panjang', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Bekasi', price: 1800000, likes: 52, posted: 11 },
+                { id: 'robert', sub: 'maine-coon', title: 'Maine Coon Jantan Bulu Lebat', image: 'images/iklan/iklan-kucing-mainecoon.jpg', location: 'Semarang', price: 4200000, likes: 39, posted: 12 },
+                { id: 'siti', sub: 'ragdoll', title: 'Ragdoll Blue Point Jinak & Tenang', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Malang', price: 4500000, likes: 61, posted: 4 },
+                { id: 'budi', sub: 'sphynx', title: 'Sphynx Kitten Sehat Bulu Halus', image: 'images/iklan/iklan-bsh-2.jpg', location: 'Surabaya', price: 12000000, likes: 44, posted: 6 },
+                { id: 'robert', sub: 'scottish-fold', title: 'Scottish Fold Telinga Lipat Imut', image: 'images/iklan/iklan-bsh-3.jpg', location: 'Jakarta', price: 3800000, likes: 73, posted: 3 },
+                { id: 'siti', sub: 'abyssinian', title: 'Abyssinian Aktif Warna Golden', image: 'images/iklan/iklan-kucing-bengal.jpg', location: 'Bandung', price: 2900000, likes: 55, posted: 7 },
+                { id: 'budi', sub: 'norwegian', title: 'Norwegian Forest Cat Bulu Lebat', image: 'images/iklan/iklan-kucing-mainecoon.jpg', location: 'Medan', price: 5500000, likes: 48, posted: 5 },
+                { id: 'robert', sub: 'munchkin', title: 'Munchkin Short Leg Playful', image: 'images/iklan/iklan-kucing-bsh-cinnamon.jpg', location: 'Solo', price: 3100000, likes: 67, posted: 2 },
+                { id: 'siti', sub: 'himalayan', title: 'Himalayan Colourpoint Bulu Panjang', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Denpasar', price: 2700000, likes: 59, posted: 9 }
+            ];
+
+            var activeSubs = ['all'];
+            var activeSort = 'newest';
+            var searchQuery = '';
+            var PRICE_FILTER_DEFAULT = [500000, 10000000];
+            var activeFilter = {
+                locationLabel: '',
+                locationType: '',
+                priceMin: null,
+                priceMax: null
+            };
+            var gridEl = document.getElementById('kkListingGrid');
+            var sortEl = document.getElementById('kkSort');
+            var searchEl = document.getElementById('kkSearch');
+            var userLocationEl = document.getElementById('kkUserLocationLabel');
+            var userLocation = localStorage.getItem('tamansatwa:userLocation') || 'Jakarta';
+
+            if (userLocationEl) {
+                userLocationEl.textContent = userLocation;
+            }
+
+            function initKkUserLocation() {
+                var locationBtn = document.getElementById('kkUserLocation');
+                if (!locationBtn) {
+                    return;
+                }
+
+                locationBtn.addEventListener('click', function () {
+                    var modal = document.getElementById('mdllFilter');
+                    var locationSelect = modal && modal.querySelector('#ts-filter-location');
+                    if (!modal || !locationSelect) {
+                        return;
+                    }
+
+                    bootstrap.Modal.getOrCreateInstance(modal).show();
+
+                    window.setTimeout(function () {
+                        locationSelect.focus();
+                    }, 280);
+                });
+            }
+
+            function isAllSubSelected() {
+                return activeSubs.indexOf('all') !== -1;
+            }
+
+            function syncSubPillStates() {
+                document.querySelectorAll('.kk-sub-pill').forEach(function (pill) {
+                    var sub = pill.getAttribute('data-kk-sub');
+                    var isActive = isAllSubSelected()
+                        ? sub === 'all'
+                        : activeSubs.indexOf(sub) !== -1;
+
+                    pill.classList.toggle('is-active', isActive);
+                    pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+            }
+
+            function toggleSubcategory(sub) {
+                if (sub === 'all') {
+                    activeSubs = ['all'];
+                    return;
+                }
+
+                activeSubs = activeSubs.filter(function (value) {
+                    return value !== 'all';
+                });
+
+                if (activeSubs.indexOf(sub) !== -1) {
+                    activeSubs = activeSubs.filter(function (value) {
+                        return value !== sub;
+                    });
+                } else {
+                    activeSubs.push(sub);
+                }
+
+                if (!activeSubs.length) {
+                    activeSubs = ['all'];
+                }
+            }
+
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatPrice(value) {
+                if (!value) {
+                    return 'Rp. 0';
+                }
+                return 'Rp. ' + value.toLocaleString('id-ID');
+            }
+
+            var monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            function formatPostedDate(daysAgo) {
+                var days = Number(daysAgo);
+                if (!days) {
+                    return 'hari ini';
+                }
+
+                var date = new Date();
+                date.setHours(0, 0, 0, 0);
+                date.setDate(date.getDate() - days);
+
+                return date.getDate() + ' ' + monthLabels[date.getMonth()] + ' ' + String(date.getFullYear()).slice(-2);
+            }
+
+            function isPriceFilterActive() {
+                return activeFilter.priceMin !== null && activeFilter.priceMax !== null;
+            }
+
+            function matchesLocation(item) {
+                if (!activeFilter.locationLabel) {
+                    return true;
+                }
+                if (activeFilter.locationType === 'nearby') {
+                    return true;
+                }
+
+                var city = item.location.toLowerCase();
+                var label = activeFilter.locationLabel.toLowerCase();
+                return label.indexOf(city) !== -1 || city.indexOf(label) !== -1;
+            }
+
+            function getFilteredListings() {
+                var result = listings.filter(function (item) {
+                    if (!isAllSubSelected() && activeSubs.indexOf(item.sub) === -1) {
+                        return false;
+                    }
+                    if (!matchesLocation(item)) {
+                        return false;
+                    }
+                    if (isPriceFilterActive()) {
+                        var price = item.price || 0;
+                        if (price < activeFilter.priceMin || price > activeFilter.priceMax) {
+                            return false;
+                        }
+                    }
+                    if (!searchQuery) {
+                        return true;
+                    }
+                    var haystack = (item.title + ' ' + item.location + ' ' + item.sub).toLowerCase();
+                    return haystack.indexOf(searchQuery) !== -1;
+                });
+
+                result.sort(function (a, b) {
+                    if (activeSort === 'price-asc') {
+                        return a.price - b.price;
+                    }
+                    if (activeSort === 'price-desc') {
+                        return b.price - a.price;
+                    }
+                    if (activeSort === 'popular') {
+                        return b.likes - a.likes;
+                    }
+                    return a.posted - b.posted;
+                });
+
+                return result;
+            }
+
+            function initKkSubcategoryPills() {
+                var wrapper = document.getElementById('kkSubcategoryWrapper');
+                if (!wrapper) {
+                    return;
+                }
+
+                KK_SUBCATEGORIES.forEach(function (sub) {
+                    wrapper.insertAdjacentHTML('beforeend',
+                        '<div class="swiper-slide">' +
+                            '<button type="button" class="kk-sub-pill" data-kk-sub="' + sub.key + '" aria-pressed="false">' + sub.label + '</button>' +
+                        '</div>'
+                    );
+                });
+            }
+
+            function handleKkSubPillActivate(pill) {
+                var sub = pill.getAttribute('data-kk-sub') || 'all';
+                toggleSubcategory(sub);
+                syncSubPillStates();
+                renderListings();
+            }
+
+            function initSubcategorySwiper() {
+                var menuEl = document.getElementById('kk-subcategory-menu');
+                if (!menuEl || !window.TamansatwaSwiper) {
+                    return;
+                }
+
+                window.TamansatwaSwiper.initPillSwiper(menuEl, {
+                    pillSelector: '.kk-sub-pill',
+                    onPillActivate: function (pill) {
+                        handleKkSubPillActivate(pill);
+                    }
+                });
+            }
+
+            function buildCard(item) {
+                var href = 'iklan-detail.html?id=' + encodeURIComponent(item.id);
+                var subBadge = subLabels[item.sub] || item.sub;
+                return '<div class="item-card-gradual bg-transparent" data-kk-sub="' + escapeHtml(item.sub) + '">' +
+                    '<a href="' + href + '" class="body-card">' +
+                        '<div class="cover-iklan">' +
+                            '<span class="card-category-badge">' + escapeHtml(subBadge) + '</span>' +
+                            '<picture>' +
+                                '<source data-srcset="' + escapeHtml(item.image) + '" type="image/jpeg">' +
+                                '<img class="lazy img-cover" data-src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '">' +
+                            '</picture>' +
+                        '</div>' +
+                        '<div class="title-card-iklan">' +
+                            '<div class="side-one">' +
+                                '<h2>' + escapeHtml(item.title) + '</h2>' +
+                                '<div class="card-price">' +
+                                    '<p class="card-location"><i class="ri-map-pin-line" aria-hidden="true"></i>' + escapeHtml(item.location) + '</p>' +
+                                    '<p class="card-posted">' + escapeHtml(formatPostedDate(item.posted)) + '</p>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</a>' +
+                    '<div class="footer-card">' +
+                        '<div class="starting-bad">' +
+                            '<h4>' + formatPrice(item.price) + '</h4>' +
+                        '</div>' +
+                        '<div class="btn-like-click">' +
+                            '<div class="btnLike">' +
+                                '<input type="checkbox">' +
+                                '<span class="count-likes">' + item.likes + '</span>' +
+                                '<i class="ri-heart-3-line"></i>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            function buildMidBanner(bannerIndex) {
+                var promo = KK_MID_BANNER_PROMOS[bannerIndex % KK_MID_BANNER_PROMOS.length];
+                return '<a href="#" class="kk-mid-banner ts-promo-banner-trigger"' +
+                    ' data-promo-image="' + escapeHtml(promo.image) + '"' +
+                    ' data-promo-title="' + escapeHtml(promo.title) + '"' +
+                    ' data-promo-desc="' + escapeHtml(promo.desc) + '"' +
+                    ' data-promo-url="' + escapeHtml(promo.url) + '"' +
+                    ' data-promo-cta="' + escapeHtml(promo.cta) + '">' +
+                    '<img class="lazy" data-src="' + escapeHtml(promo.image) + '" alt="' + escapeHtml(promo.title) + '">' +
+                '</a>';
+            }
+
+            function renderListings() {
+                var items = getFilteredListings();
+                if (!items.length) {
+                    gridEl.innerHTML = '<p class="kk-listing-empty">Tidak ada iklan untuk filter ini.</p>';
+                    return;
+                }
+
+                var html = [];
+                var bannerCount = 0;
+
+                items.forEach(function (item, index) {
+                    html.push(buildCard(item));
+
+                    if ((index + 1) % KK_ITEMS_PER_BANNER === 0 && index + 1 < items.length) {
+                        html.push(buildMidBanner(bannerCount));
+                        bannerCount += 1;
+                    }
+                });
+
+                gridEl.innerHTML = html.join('');
+                if (window.TSLazyLoad) {
+                    window.TSLazyLoad.update();
+                }
+            }
+
+            function initSubcategorySticky() {
+                var section = document.querySelector('.kk-subcategory-section');
+                if (!section || section.dataset.stickyInit === '1') {
+                    return;
+                }
+                section.dataset.stickyInit = '1';
+
+                var sentinel = document.createElement('div');
+                sentinel.className = 'category-menu-sticky-sentinel';
+                sentinel.setAttribute('aria-hidden', 'true');
+                section.parentNode.insertBefore(sentinel, section);
+
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        section.classList.toggle('is-stuck', !entry.isIntersecting);
+                    });
+                }, { threshold: 0 });
+
+                observer.observe(sentinel);
+            }
+
+            function initKkBannerSwiper() {
+                var bannerEl = document.getElementById('kkBannerSwiper');
+                if (!bannerEl || typeof Swiper === 'undefined') {
+                    return;
+                }
+
+                var kkBannerSwiper = new Swiper('#kkBannerSwiper', Object.assign({
+                    slidesPerView: 1,
+                    spaceBetween: 0,
+                    loop: true,
+                    speed: 500,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true
+                    },
+                    pagination: {
+                        el: '#kkBannerSwiper .kk-banner-pagination',
+                        clickable: true
+                    }
+                }, window.TamansatwaSwiper ? window.TamansatwaSwiper.getTapFixDefaults() : {}));
+
+                if (window.TamansatwaSwiper) {
+                    window.TamansatwaSwiper.bindDirectLinkNavigation(bannerEl, kkBannerSwiper, {
+                        linkSelector: 'a.ts-promo-banner-trigger',
+                        promoBanner: true
+                    });
+                }
+            }
+
+            function bindKkFilterSync() {
+                var modal = document.getElementById('mdllFilter');
+                if (!modal) {
+                    return;
+                }
+
+                modal.addEventListener('show.bs.modal', function () {
+                    if (typeof modal._tsFilterSyncJenis !== 'function') {
+                        return;
+                    }
+
+                    var keys = isAllSubSelected() ? [] : activeSubs.slice();
+                    modal._tsFilterSyncJenis(keys);
+                });
+            }
+
+            document.addEventListener('tamansatwa:filterapply', function (event) {
+                var detail = event.detail || {};
+                var keys = detail.subcategoryKeys;
+
+                if (!keys || !keys.length) {
+                    activeSubs = ['all'];
+                } else {
+                    activeSubs = keys.slice();
+                }
+
+                activeFilter.locationLabel = detail.locationLabel || '';
+                activeFilter.locationType = detail.locationType || '';
+
+                if (detail.locationLabel) {
+                    userLocation = detail.locationLabel.indexOf('terdekat') !== -1
+                        ? 'Jakarta'
+                        : detail.locationLabel;
+                    localStorage.setItem('tamansatwa:userLocation', userLocation);
+                    if (userLocationEl) {
+                        userLocationEl.textContent = userLocation;
+                    }
+                }
+
+                if (detail.priceMin !== PRICE_FILTER_DEFAULT[0] || detail.priceMax !== PRICE_FILTER_DEFAULT[1]) {
+                    activeFilter.priceMin = detail.priceMin;
+                    activeFilter.priceMax = detail.priceMax;
+                } else {
+                    activeFilter.priceMin = null;
+                    activeFilter.priceMax = null;
+                }
+
+                syncSubPillStates();
+                renderListings();
+            });
+
+            if (sortEl) {
+                sortEl.addEventListener('change', function () {
+                    activeSort = sortEl.value;
+                    renderListings();
+                });
+            }
+
+            if (searchEl) {
+                searchEl.addEventListener('input', function () {
+                    searchQuery = searchEl.value.trim().toLowerCase();
+                    renderListings();
+                });
+            }
+
+            initKkUserLocation();
+            initSubcategorySticky();
+            initKkSubcategoryPills();
+            initSubcategorySwiper();
+            initKkBannerSwiper();
+            bindKkFilterSync();
+            renderListings();
+
+            // Sync kategori & iklan terbaru dari CMS/API
+            if (window.TS_API) {
+                var activeCatSlug = String(window.KK_ACTIVE_CATEGORY || 'kucing').toLowerCase();
+
+                if (typeof window.TS_API.getCategories === 'function') {
+                    window.TS_API.getCategories('marketplace').then(function (catRes) {
+                        var catItems = (catRes && Array.isArray(catRes.items)) ? catRes.items : [];
+                        var matchedCat = catItems.find(function (c) {
+                            return String(c.slug || '').toLowerCase() === activeCatSlug;
+                        });
+                        if (matchedCat && matchedCat.name) {
+                            document.title = 'Kategori ' + matchedCat.name + ' | TAMANSATWA';
+                            var sInput = document.getElementById('kkSearch');
+                            if (sInput) sInput.placeholder = 'Cari ' + matchedCat.name.toLowerCase() + ' ...';
+                            var hEl = document.querySelector('.kk-listing-section .un-title-default h2');
+                            if (hEl) hEl.textContent = 'Semua ' + matchedCat.name;
+                        }
+                        var childCats = catItems.filter(function (c) {
+                            return String(c.parent_slug || '').toLowerCase() === activeCatSlug;
+                        });
+                        if (childCats.length) {
+                            KK_SUBCATEGORIES = childCats.map(function (c) {
+                                return { key: c.slug, label: c.name };
+                            });
+                            subLabels = {};
+                            KK_SUBCATEGORIES.forEach(function (item) { subLabels[item.key] = item.label; });
+                            var wrapper = document.getElementById('kkSubcategoryWrapper');
+                            if (wrapper) {
+                                wrapper.querySelectorAll('.swiper-slide').forEach(function (sl, idx) {
+                                    if (idx > 0) sl.remove();
+                                });
+                                initKkSubcategoryPills();
+                                initSubcategorySwiper();
+                                syncSubPillStates();
+                            }
+                        }
+                    }).catch(function () {});
+                }
+
+                if (typeof window.TS_API.getListings === 'function') {
+                    window.TS_API.getListings().then(function (listRes) {
+                        var apiItems = (listRes && Array.isArray(listRes.items)) ? listRes.items : [];
+                        var matchedListings = apiItems
+                            .filter(function (item) {
+                                if (item.status && item.status !== 'active') return false;
+                                return String(item.category || '').toLowerCase() === activeCatSlug;
+                            })
+                            .map(function (item) {
+                                var subKey = String(item.sub_category || item.breed || item.category || 'umum')
+                                    .toLowerCase()
+                                    .replace(/\s+/g, '-');
+                                return {
+                                    id: item.id,
+                                    sub: subKey,
+                                    title: item.title,
+                                    image: item.image_url || 'images/iklan/iklan-bsh-1.jpg',
+                                    location: item.city || item.location || 'Jakarta',
+                                    price: typeof item.price === 'number' ? item.price : 0,
+                                    likes: item.likes_count || 0,
+                                    posted: 0
+                                };
+                            });
+                        if (matchedListings.length > 0) {
+                            var apiIds = {};
+                            matchedListings.forEach(function (m) { apiIds[m.id] = true; });
+                            var fallbackRemaining = (listings || []).filter(function (s) {
+                                return !apiIds[s.id];
+                            });
+                            listings = matchedListings.concat(fallbackRemaining);
+                            renderListings();
+                        }
+                    }).catch(function () {});
+                }
+            }
+        })();
+    </script>
+</body>
+
+</html>

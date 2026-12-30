@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Pembayaran QRIS | TAMANSATWA</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap"
+        rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <style>
+        [data-theme=dark] header.default.heade-sticky {
+            background: rgb(14 14 14 / 60%);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme=light] header.default.heade-sticky {
+            background: rgba(255, 255, 255, 0.8);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(46, 184, 114, 0.12);
+            box-shadow: 0 4px 12px rgba(12, 12, 12, 0.08);
+        }
+
+        .pq-container {
+            padding: 16px 16px calc(60px + env(safe-area-inset-bottom, 0px));
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .pq-card {
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+
+        [data-theme=light] .pq-card {
+            border-color: rgba(12, 12, 12, 0.08);
+            background: #ffffff;
+        }
+
+        .pq-card.pq-card--primary,
+        [data-theme=light] .pq-card.pq-card--primary {
+            border-color: var(--primary, #2eb872);
+        }
+
+        .pq-timer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(46, 184, 114, 0.1);
+            border: 1px solid rgba(46, 184, 114, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .pq-timer-label {
+            margin: 0;
+            font-size: 12px;
+            color: var(--dark, #ffffff);
+            font-weight: 500;
+        }
+
+        .pq-timer-countdown {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2eb872;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .pq-qris-head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .pq-qris-merchant {
+            display: grid;
+            grid-template-columns: 40px 1fr 40px;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .pq-qris-merchant>div {
+            text-align: center;
+        }
+
+        .pq-qris-merchant .payment-toko-avatar-wrap {
+            width: 40px;
+            height: 40px;
+        }
+
+        .pq-qris-merchant .payment-toko-avatar {
+            width: 20px !important;
+            height: 20px !important;
+        }
+
+        .pq-qris-merchant h2 {
+            margin: 0 0 2px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+        }
+
+        .pq-qris-merchant p {
+            margin: 0;
+            font-size: 11.5px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pq-qris-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #2eb872;
+            color: #2eb872;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .pq-qris-box {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 18px 20px 16px;
+            border-radius: 14px;
+            background: #ffffff;
+            margin: 0 auto 14px;
+            max-width: 310px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .pq-qris-box::before {
+            content: "";
+            position: absolute;
+            top: 96px;
+            left: 0;
+            width: 36px;
+            height: 150px;
+            background: #e52d27;
+            clip-path: polygon(0 0, 100% 24%, 44% 24%, 44% 82%, 0 100%);
+            pointer-events: none;
+        }
+
+        .pq-qris-box::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 84px;
+            height: 76px;
+            background: #e52d27;
+            clip-path: polygon(100% 0, 100% 100%, 0 100%, 34% 66%, 72% 66%, 72% 28%);
+            pointer-events: none;
+        }
+
+        .pq-qris-card-top {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .pq-qris-brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+
+        .pq-qris-logo-img {
+            height: 24px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .pq-qris-sub {
+            font-size: 9px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #111111;
+            text-align: left;
+        }
+
+        .pq-gpn-logo-img {
+            height: 28px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .pq-qris-merchant-name {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 2px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #111111;
+            letter-spacing: 0.03em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .pq-qris-nmid {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 12px;
+            font-size: 10.5px;
+            font-weight: 500;
+            color: #555555;
+            text-align: center;
+        }
+
+        #pqQrisImg,
+        .pq-qris-box canvas {
+            position: relative;
+            z-index: 1;
+            width: 215px;
+            height: 215px;
+            display: block;
+            background: #ffffff;
+        }
+
+        .pq-qris-printed {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            margin: 12px 0 0;
+            font-size: 10.5px;
+            font-weight: 500;
+            color: #222222;
+            text-align: center;
+        }
+
+        .pq-amount-box {
+            text-align: center;
+            padding: 0;
+        }
+
+        [data-theme=light] .pq-amount-box {
+            border-top-color: rgba(12, 12, 12, 0.12);
+        }
+
+        .pq-amount-label {
+            margin: 0;
+            font-size: 14px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pq-amount-value {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2eb872;
+            line-height: 26px;
+        }
+
+        .pq-detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+        }
+
+        [data-theme=light] .pq-detail-row {
+            border-bottom-color: rgba(12, 12, 12, 0.06);
+        }
+
+        .pq-detail-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .pq-detail-row span {
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pq-detail-row strong {
+            color: var(--dark, #ffffff);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .pq-detail-row strong.is-green {
+            color: #2eb872;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .pq-section-title {
+            margin: 0 0 12px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pq-section-title i {
+            color: #2eb872;
+            font-size: 18px;
+        }
+
+        .pq-steps {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pq-steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--secondary, #b5b5b5);
+        }
+
+        [data-theme=light] .pq-steps li {
+            color: #4a4a4a;
+        }
+
+        .pq-step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(46, 184, 114, 0.16);
+            color: #2eb872;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pq-bottom-bar {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+
+        .pq-bottom-bar .pq-btn-primary,
+        .pq-bottom-bar .pq-btn-outline {
+            padding: 11px 12px;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        .pq-btn-primary {
+            width: 100%;
+            padding: 13px 18px;
+            border: 0;
+            border-radius: 999px;
+            background: #2eb872;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pq-btn-outline {
+            width: 100%;
+            padding: 11px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            background: transparent;
+            color: #2eb872;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        #content {
+            padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        }
+    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="header-always-visible">
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky header-detail">
+                <div class="un-title-page go-back">
+                    <a href="mytransaction.html" class="icon visited" id="payment-back-link" aria-label="Kembali">
+                        <i class="ri-arrow-drop-left-line"></i>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="un-title-page">
+                        <h1>Pesanan Pembayaran</h1>
+                    </div>
+                </div>
+                <div class="un-block-right header-relative">
+                    <div class="btn-like-click shape-box">
+                        <div class="btnLike">
+                            <a href="mytransaction.html" class="visited" aria-label="Transaksi">
+                                <div class="icon-inside">
+                                    <i class="ri-shopping-bag-3-line"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <main class="pq-container">
+                <div class="pq-timer-bar">
+                    <p class="pq-timer-label">Selesaikan pembayaran dalam</p>
+                    <span class="pq-timer-countdown" id="pqCountdown">14:59</span>
+                </div>
+
+                <section class="pq-card">
+                    <div class="pq-qris-head">
+                        <div class="pq-qris-merchant">
+                            <span class="payment-toko-avatar-wrap">
+                                <img class="payment-toko-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2"
+                                    alt="TAMANSATWA OFC">
+                            </span>
+                            <div>
+                                <h2>TAMANSATWA OFC</h2>
+                                <p>NMID: ID1026071200891</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pq-qris-box">
+                        <div class="pq-qris-card-top">
+                            <div class="pq-qris-brand">
+                                <img class="pq-qris-logo-img" src="images/logo-qris.svg" alt="QRIS">
+                                <span class="pq-qris-sub">QR Code Standar<br>Pembayaran Nasional</span>
+                            </div>
+                            <img class="pq-gpn-logo-img" src="images/logo-gpn.svg" alt="GPN">
+                        </div>
+                        <p class="pq-qris-merchant-name">TAMANSATWA OFC</p>
+                        <p class="pq-qris-nmid">NMID: ID1026071200891</p>
+                        <img id="pqQrisImg" src="" alt="QRIS TAMANSATWA OFC">
+                        <p class="pq-qris-printed">Dicetak oleh: 93600503</p>
+                    </div>
+
+                    <div class="pq-amount-box">
+                        <p class="pq-amount-label">Total Nominal Pembayaran</p>
+                        <p class="pq-amount-value" id="pqTotalAmount">Rp. 0</p>
+                    </div>
+                </section>
+
+                <section class="pq-card pq-card--primary">
+                    <h3 class="pq-section-title"><i class="ri-file-list-3-line" aria-hidden="true"></i> Detail Transaksi
+                    </h3>
+                    <div class="pq-detail-row">
+                        <span>ID Pesanan</span>
+                        <strong id="pqOrderId">-</strong>
+                    </div>
+                    <div class="pq-detail-row">
+                        <span>Pengiriman</span>
+                        <strong id="pqShipping">-</strong>
+                    </div>
+                    <div class="pq-detail-row">
+                        <span>Total Produk (<span id="pqItemCount">0</span> item)</span>
+                        <strong id="pqSubtotal">Rp. 0</strong>
+                    </div>
+                    <div class="pq-detail-row">
+                        <span>Ongkos Kirim</span>
+                        <strong id="pqShippingFee">Rp. 0</strong>
+                    </div>
+                    <div class="pq-detail-row">
+                        <span>Total Bayar</span>
+                        <strong class="is-green" id="pqGrandTotal">Rp. 0</strong>
+                    </div>
+                </section>
+
+                <section class="pq-card">
+                    <h3 class="pq-section-title"><i class="ri-information-line" aria-hidden="true"></i> Cara Bayar
+                        dengan QRIS</h3>
+                    <ol class="pq-steps">
+                        <li>
+                            <span class="pq-step-num">1</span>
+                            <span>Buka aplikasi e-wallet atau mobile banking Anda (GoPay, OVO, DANA, ShopeePay, BCA
+                                Mobile, Mandiri, BRI, BNI, dll).</span>
+                        </li>
+                        <li>
+                            <span class="pq-step-num">2</span>
+                            <span>Pilih menu <strong>Scan QR / QRIS</strong>, lalu arahkan kamera ke kode QRIS
+                                TAMANSATWA di atas atau unggah gambar QR yang sudah disimpan.</span>
+                        </li>
+                        <li>
+                            <span class="pq-step-num">3</span>
+                            <span>Pastikan nama merchant tertera <strong>TAMANSATWA OFC</strong> dan nominal pembayaran
+                                sesuai dengan total transaksi.</span>
+                        </li>
+                        <li>
+                            <span class="pq-step-num">4</span>
+                            <span>Masukkan PIN transaksi Anda untuk menyelesaikan pembayaran, lalu klik tombol
+                                <strong>Saya Sudah Bayar</strong> di bawah.</span>
+                        </li>
+                    </ol>
+                </section>
+            </main>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur bottom-paynow">
+            <div class="em_body_navigation border-0 -active-links paynow pq-bottom-bar">
+                <button type="button" class="pq-btn-outline" id="pqDownloadBtn">
+                    <i class="ri-download-2-line" aria-hidden="true"></i>
+                    <span>Simpan Kode QRIS</span>
+                </button>
+                <button type="button" class="pq-btn-primary" id="pqConfirmBtn">Saya Sudah Bayar</button>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal transition-bottom screenFull defaultModal mdlladd__rate fade" id="pqProofModal" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="title-modal">Upload Bukti Pembayaran</h1>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="padding-y-10">
+                        <p class="mb-3" style="font-size:13px;color:var(--text-secondary,#94a3b8);">
+                            Unggah screenshot atau foto bukti pembayaran QRIS agar admin dapat memverifikasi pesanan Anda.
+                        </p>
+                        <input type="file" id="pqProofInput" accept="image/jpeg,image/png,image/webp" hidden>
+                        <label for="pqProofInput" id="pqUploadZone" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 16px;border:1.5px dashed rgba(46,184,114,.5);border-radius:14px;background:rgba(46,184,114,.08);cursor:pointer;text-align:center;">
+                            <i class="ri-upload-cloud-2-line" style="font-size:28px;color:#2eb872;" aria-hidden="true"></i>
+                            <strong style="font-size:13.5px;">Pilih Screenshot Bukti Bayar</strong>
+                            <span style="font-size:11.5px;color:#94a3b8;">Format JPG, PNG, atau WebP (Maks. 5 MB)</span>
+                        </label>
+                        <div id="pqProofPreviewWrap" hidden style="margin-top:12px;text-align:center;">
+                            <img id="pqProofPreviewImg" alt="Preview bukti bayar" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0f1419;">
+                            <button type="button" id="pqProofRemoveBtn" style="margin-top:8px;border:0;background:transparent;color:#f87171;font-size:12px;font-weight:600;cursor:pointer;">Ganti Foto</button>
+                        </div>
+                        <button type="button" id="pqSubmitProofBtn" class="pq-btn-primary w-100 mt-3" disabled>
+                            Kirim Bukti Pembayaran
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal transition-bottom screenFull defaultModal mdlladd__rate fade" id="pqSuccessModal" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="title-modal">Pembayaran Berhasil</h1>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="content-upload-item text-center padding-y-10">
+                        <div class="empty-items">
+                            <div class="success-checkmark">
+                                <div class="check-icon">
+                                    <span class="icon-line line-tip"></span>
+                                    <span class="icon-line line-long"></span>
+                                    <div class="icon-circle"></div>
+                                    <div class="icon-fix"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <h1 class="margin-b-20 payment-success-title">Pembayaran Diterima!</h1>
+                        <p class="text-center mb-4">
+                            Terima kasih telah berbelanja di TAMANSATWA OFC.<br>Pesanan Anda sedang diproses.
+                        </p>
+                        <a href="mytransaction.html" class="pq-btn-primary d-inline-block text-decoration-none">Lihat
+                            Transaksi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/ts-toast.js?v=2"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/toko-orders.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script>
+        (function () {
+            function formatRp(val) {
+                return 'Rp. ' + Number(val || 0).toLocaleString('id-ID');
+            }
+
+            var orderParam = '';
+            try {
+                orderParam = new URLSearchParams(window.location.search).get('order') || '';
+            } catch (e) { }
+
+            var existingOrder = (orderParam && window.TokoOrders && typeof window.TokoOrders.getOrderById === 'function')
+                ? window.TokoOrders.getOrderById(orderParam)
+                : null;
+
+            var cart = null;
+            try {
+                cart = JSON.parse(localStorage.getItem('tamansatwaCart') || localStorage.getItem('pelnigoCart') || 'null');
+            } catch (e) {
+                cart = null;
+            }
+
+            function parseRpDigits(v) {
+                if (typeof v === 'number' && Number.isFinite(v)) return v;
+                return Number(String(v || '').replace(/[^0-9]/g, '')) || 0;
+            }
+
+            var items = existingOrder && Array.isArray(existingOrder.items)
+                ? existingOrder.items
+                : ((cart && Array.isArray(cart.items)) ? cart.items : []);
+            var subtotal = 0;
+            var itemCount = 0;
+            items.forEach(function (it) {
+                var qty = Math.max(1, Number(it.qty) || 1);
+                var price = Number(it.price) || 0;
+                subtotal += price * qty;
+                itemCount += qty;
+            });
+
+            var shippingFee = existingOrder
+                ? parseRpDigits(existingOrder.shippingFee)
+                : ((cart && Number(cart.shippingFee)) ? Number(cart.shippingFee) : 0);
+            var shippingLabel = existingOrder
+                ? (existingOrder.courier || existingOrder.shippingLabel || 'Ambil di Toko')
+                : ((cart && cart.shippingLabel) ? cart.shippingLabel : 'Ambil di Toko');
+            var grandTotal = existingOrder ? (parseRpDigits(existingOrder.grandTotal) || (subtotal + shippingFee)) : (subtotal + shippingFee);
+            var orderId = existingOrder ? existingOrder.id : ((cart && cart.orderId) ? cart.orderId : (orderParam || ('TS-' + String(Date.now()).slice(-6))));
+
+            function renderQrisSummary() {
+                document.getElementById('pqOrderId').textContent = orderId;
+                document.getElementById('pqShipping').textContent = shippingLabel;
+                document.getElementById('pqItemCount').textContent = itemCount;
+                document.getElementById('pqSubtotal').textContent = formatRp(subtotal);
+                document.getElementById('pqShippingFee').textContent = formatRp(shippingFee);
+                document.getElementById('pqGrandTotal').textContent = formatRp(grandTotal);
+                document.getElementById('pqTotalAmount').textContent = formatRp(grandTotal);
+
+                var qrisPayload = '00020101021226610014COM.TAMANSATWA.WWW01189360050300000898740214ID102607120089152045995530336054' +
+                    String(grandTotal).length + String(grandTotal) + '5802ID5914TAMANSATWA OFC6007JAKARTA62140110' + orderId + '6304ABCD';
+                var qrisImg = document.getElementById('pqQrisImg');
+                if (qrisImg) {
+                    qrisImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=4&data=' + encodeURIComponent(qrisPayload);
+                }
+            }
+            renderQrisSummary();
+
+            var isOrderLocked = false;
+            var remaining = 15 * 60 - 1;
+            var countdownEl = document.getElementById('pqCountdown');
+            var confirmBtn = document.getElementById('pqConfirmBtn');
+
+            function syncTimerFromOrder(order) {
+                if (order && order.createdAtIso) {
+                    var createdMs = new Date(order.createdAtIso).getTime();
+                    if (Number.isFinite(createdMs)) {
+                        remaining = Math.max(0, Math.floor((createdMs + 15 * 60 * 1000 - Date.now()) / 1000));
+                    }
+                }
+            }
+
+            function applyOrderStatusGuard(order) {
+                if (!order) return;
+                syncTimerFromOrder(order);
+                var rawSt = order.rawStatus || '';
+                if (rawSt && rawSt !== 'pending_payment') {
+                    isOrderLocked = true;
+                    if (countdownEl) countdownEl.textContent = order.status || 'Selesai';
+                    if (confirmBtn) {
+                        confirmBtn.disabled = true;
+                        confirmBtn.textContent = order.status || 'Tidak Dapat Dibayar';
+                    }
+                    if (window.TSToast) {
+                        window.TSToast.warning('Status Pesanan: ' + (order.status || rawSt), 'Pesanan ini tidak lagi menunggu pembayaran.');
+                    }
+                }
+            }
+
+            applyOrderStatusGuard(existingOrder);
+
+            if (orderParam && window.TokoOrders && typeof window.TokoOrders.fetchOrderFromApi === 'function') {
+                window.TokoOrders.fetchOrderFromApi(orderParam).then(function (fetched) {
+                    if (!fetched) return;
+                    existingOrder = fetched;
+                    orderId = fetched.id;
+                    shippingLabel = fetched.courier || shippingLabel;
+                    shippingFee = parseRpDigits(fetched.shippingFee);
+                    subtotal = parseRpDigits(fetched.subtotal);
+                    grandTotal = parseRpDigits(fetched.grandTotal) || (subtotal + shippingFee);
+                    itemCount = Number(fetched.totalQty) || (Array.isArray(fetched.items) ? fetched.items.length : 0);
+                    renderQrisSummary();
+                    applyOrderStatusGuard(fetched);
+                }).catch(function () { });
+            }
+
+            // Countdown based on order creation time
+            window.setInterval(function () {
+                if (isOrderLocked) return;
+                if (remaining <= 0) {
+                    if (countdownEl) countdownEl.textContent = '00:00';
+                    if (confirmBtn) {
+                        confirmBtn.disabled = true;
+                        confirmBtn.textContent = 'Waktu Habis';
+                    }
+                    return;
+                }
+                remaining -= 1;
+                var m = String(Math.floor(remaining / 60)).padStart(2, '0');
+                var s = String(remaining % 60).padStart(2, '0');
+                if (countdownEl) countdownEl.textContent = m + ':' + s;
+            }, 1000);
+
+            var downloadBtn = document.getElementById('pqDownloadBtn');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function () {
+                    var qrisImgEl = document.getElementById('pqQrisImg');
+                    if (qrisImgEl && qrisImgEl.src) {
+                        window.open(qrisImgEl.src, '_blank', 'noopener,noreferrer');
+                    }
+                    if (window.TSToast) {
+                        window.TSToast.success('Kode QRIS siap', 'Silakan simpan gambar QRIS untuk diunggah di aplikasi pembayaran.');
+                    }
+                });
+            }
+
+            var proofModalEl = document.getElementById('pqProofModal');
+            var proofInput = document.getElementById('pqProofInput');
+            var uploadZone = document.getElementById('pqUploadZone');
+            var previewWrap = document.getElementById('pqProofPreviewWrap');
+            var previewImg = document.getElementById('pqProofPreviewImg');
+            var removeProofBtn = document.getElementById('pqProofRemoveBtn');
+            var submitProofBtn = document.getElementById('pqSubmitProofBtn');
+            var selectedProofFile = null;
+
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', function () {
+                    if (proofModalEl && typeof bootstrap !== 'undefined') {
+                        bootstrap.Modal.getOrCreateInstance(proofModalEl).show();
+                    }
+                });
+            }
+
+            if (proofInput) {
+                proofInput.addEventListener('change', function () {
+                    var file = proofInput.files && proofInput.files[0];
+                    if (!file) return;
+                    selectedProofFile = file;
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        if (previewImg) previewImg.src = ev.target.result;
+                        if (uploadZone) uploadZone.hidden = true;
+                        if (previewWrap) previewWrap.hidden = false;
+                        if (submitProofBtn) submitProofBtn.disabled = false;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (removeProofBtn) {
+                removeProofBtn.addEventListener('click', function () {
+                    selectedProofFile = null;
+                    if (proofInput) proofInput.value = '';
+                    if (previewImg) previewImg.removeAttribute('src');
+                    if (previewWrap) previewWrap.hidden = true;
+                    if (uploadZone) uploadZone.hidden = false;
+                    if (submitProofBtn) submitProofBtn.disabled = true;
+                });
+            }
+
+            if (submitProofBtn) {
+                submitProofBtn.addEventListener('click', function () {
+                    if (!selectedProofFile) return;
+                    submitProofBtn.disabled = true;
+                    submitProofBtn.textContent = 'Mengunggah...';
+                    var uploadPromise = (window.TS_API && typeof window.TS_API.uploadImage === 'function')
+                        ? window.TS_API.uploadImage(selectedProofFile).then(function (up) {
+                            if (!up || !up.url) throw new Error('Gagal mengunggah gambar bukti bayar.');
+                            return up.url;
+                        })
+                        : Promise.reject(new Error('Layanan unggah gambar tidak tersedia.'));
+
+                    uploadPromise.then(function (proofUrl) {
+                        var savedOrder = existingOrder && window.TokoOrders && typeof window.TokoOrders.submitPaymentProof === 'function'
+                            ? window.TokoOrders.submitPaymentProof(orderId, proofUrl)
+                            : ((window.TokoOrders && cart)
+                                ? window.TokoOrders.saveOrderFromCart(cart, {
+                                    orderId: orderId,
+                                    method: 'QRIS TAMANSATWA',
+                                    status: 'Menunggu Verifikasi',
+                                    grandTotal: grandTotal,
+                                    proofImageUrl: proofUrl
+                                })
+                                : null);
+                        var syncPromise = (savedOrder && savedOrder._syncPromise) ? savedOrder._syncPromise : Promise.resolve();
+                        return syncPromise.then(function (remote) {
+                            if (remote && remote.order_code) {
+                                orderId = remote.order_code;
+                            }
+                            localStorage.removeItem('tamansatwa:tokoCart');
+                            localStorage.removeItem('tamansatwaCart');
+                            localStorage.removeItem('pelnigoCart');
+                            if (proofModalEl && typeof bootstrap !== 'undefined') {
+                                bootstrap.Modal.getOrCreateInstance(proofModalEl).hide();
+                            }
+                            var modalEl = document.getElementById('pqSuccessModal');
+                            if (modalEl && typeof bootstrap !== 'undefined') {
+                                var txLink = modalEl.querySelector('a[href="mytransaction.html"]');
+                                if (txLink && !txLink.dataset.replaceBound) {
+                                    txLink.dataset.replaceBound = '1';
+                                    txLink.addEventListener('click', function (ev) {
+                                        ev.preventDefault();
+                                        window.location.replace('mytransaction.html');
+                                    });
+                                }
+                                modalEl.addEventListener('hidden.bs.modal', function () {
+                                    window.location.replace('mytransaction.html');
+                                }, { once: true });
+                                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                            } else {
+                                window.location.replace('mytransaction.html');
+                            }
+                        });
+                    }).catch(function (err) {
+                        if (window.TSToast) {
+                            window.TSToast.error('Gagal menyimpan pesanan', (err && err.message) || 'Silakan coba lagi.');
+                        }
+                    }).finally(function () {
+                        submitProofBtn.disabled = false;
+                        submitProofBtn.textContent = 'Kirim Bukti Pembayaran';
+                    });
+                });
+            }
+        })();
+    </script>
+    <script src="assets/js/payment-settings.js"></script>
+</body>
+
+</html>

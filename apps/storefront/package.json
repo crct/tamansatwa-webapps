@@ -1,0 +1,10 @@
+{
+  "name": "@tamansatwa/storefront",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "echo 'Storefront is static HTML/CSS/JS; ready to serve'"
+  }
+}

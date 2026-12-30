@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Chat | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description"
+        content="Kelola percakapan dengan penjual, pembeli, dan tim support TAMANSATWA. Chat langsung seputar pesanan hewan dan tanaman Anda.">
+    <meta name="keywords"
+        content="chat marketplace, pesan penjual, chat pembeli, support TAMANSATWA, komunikasi pesanan hewan, komunikasi pesanan tanaman" />
+    <meta name="author" content="TAMANSATWA">
+    <meta name="publisher" content="TAMANSATWA">
+    <meta name="copyright" content="TAMANSATWA">
+    <meta name="language" content="Indonesian">
+    <meta name="geo.region" content="ID">
+    <meta name="robots" content="noindex, follow">
+    <meta name="abstract" content="Halaman chat pengguna TAMANSATWA.">
+    <meta name="topic" content="Chat marketplace hewan dan tanaman">
+    <meta name="summary" content="Lihat dan kelola semua percakapan beli-jual hewan dan tanaman.">
+    <meta name="classification" content="E-commerce, Chat, Komunikasi">
+    <meta name="apple-mobile-web-app-title" content="TAMANSATWA">
+    <meta name="application-name" content="TAMANSATWA">
+    <link rel="canonical" href="https://tamansatwa.com/chat.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TAMANSATWA">
+    <meta property="og:title" content="Chat | TAMANSATWA">
+    <meta property="og:description" content="Chat dengan penjual, pembeli, dan support TAMANSATWA.">
+    <meta property="og:image" content="https://tamansatwa.com/images/favicon.png">
+    <meta property="og:url" content="https://tamansatwa.com/chat.html">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Chat | TAMANSATWA">
+    <meta name="twitter:description" content="Kelola percakapan marketplace hewan & tanaman.">
+    <meta name="twitter:image" content="https://tamansatwa.com/images/favicon.png">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <!-- IOS SUPPORT -->
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/vendors/zuck_stories/zuck.min.css">
+    <!-- Font -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/chat.css">
+    <link rel="stylesheet" href="assets/css/notification.css">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=25">
+    <style>
+        .mt-toko-avatar-wrap {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #323232;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .mt-toko-avatar {
+            width: 26px !important;
+            height: 26px !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            object-fit: contain !important;
+            display: block;
+        }
+
+        .chat-empty-state {
+            min-height: calc(100vh - 280px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px 20px;
+            gap: 12px;
+        }
+
+        .chat-empty-icon {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 0;
+        }
+
+        .chat-empty-svg {
+            width: 50px;
+            height: 50px;
+            overflow: visible;
+        }
+
+        .chat-empty-outline {
+            stroke: #a3a3a3;
+            stroke-width: 1.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            animation: chatLottieBob 2.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .chat-empty-dot {
+            fill: #2eb872;
+            animation: chatLottieDot 1.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .chat-empty-dot--2 {
+            animation-delay: 0.2s;
+        }
+
+        .chat-empty-dot--3 {
+            animation-delay: 0.4s;
+        }
+
+        .chat-empty-text {
+            margin: 0;
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        [data-theme=light] .chat-empty-outline {
+            stroke: #1f2937;
+        }
+
+        [data-theme=light] .chat-empty-text {
+            color: rgba(20, 20, 20, 0.6);
+        }
+
+        @keyframes chatLottieBob {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-4px) scale(1.03);
+            }
+        }
+
+        @keyframes chatLottieDot {
+
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: translateY(0) scale(0.85);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(-2px) scale(1.18);
+            }
+        }
+
+        .un-section-seller>.chat-list-item:first-child,
+        .un-section-seller>.chat-swipe-item:first-child {
+            margin-top: 0 !important;
+        }
+
+        .notif-list-item .notif-unread-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2eb872;
+            margin-top: 6px;
+            box-shadow: 0 0 0 3px rgba(46, 184, 114, 0.18);
+        }
+
+        .notif-list-item.is-read .notif-unread-dot {
+            display: none;
+        }
+
+        .notif-list-item.is-read {
+            opacity: 0.78;
+        }
+
+        .tabs-order .nav-tabs-order .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .nav-tab-dot {
+            display: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2eb872;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 3px rgba(46, 184, 114, 0.22);
+        }
+
+        .tabs-order .nav-tabs-order .nav-link.has-unread .nav-tab-dot {
+            display: inline-block;
+        }
+    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="header-always-visible chat-page">
+    <!-- ===================================
+      START LOADER PAGE
+    ==================================== -->
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <!-- START WRAPPER -->
+    <div id="wrapper">
+        <!-- START CONTENT -->
+        <div id="content">
+
+            <!-- HEADER -->
+            <header class="default heade-sticky">
+                <div class="un-block-left">
+                    <div class="un-user-profile">
+                        <a href="user.html" aria-label="profile">
+                            <picture>
+                                <source data-srcset="images/avatar/11.webp" type="image/webp">
+                                <img class="lazy img-avatar" data-src="images/avatar/11.jpg" alt="">
+                            </picture>
+                        </a>
+                    </div>
+                </div>
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan" aria-current="page">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+            <!-- HEADER -->
+
+            <!-- SPACE STICKY -->
+            <div class="space-sticky"></div>
+            <!-- SPACE STICKY -->
+
+            <!-- SEARCH & TAB -->
+            <div class="chat-page-toolbar">
+                <section class="main-search-header">
+                    <div class="content-search">
+                        <div class="form-group with_icon">
+                            <div class="input_group">
+                                <input type="search" class="form-control rounded-pill" id="chatSearch"
+                                    placeholder="Cari semua percakapan di sini...">
+                                <div class="icon">
+                                    <i class="ri-search-2-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tabs-order padding-15">
+                    <ul class="nav nav-tabs nav-tabs-order">
+                        <li class="nav-item">
+                            <button class="nav-link active" type="button" data-chat-tab="all">
+                                Semua
+                                <span class="nav-tab-dot" aria-hidden="true"></span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-chat-tab="unread">
+                                Belum Dibaca
+                                <span class="nav-tab-dot" aria-hidden="true"></span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-chat-tab="notif">
+                                Notifikasi
+                                <span class="nav-tab-dot" aria-hidden="true"></span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- SEARCH & TAB -->
+
+            <!-- CHAT LIST -->
+            <div class="chat-list-scroll">
+                <section class="un-section-seller">
+
+                    <a href="chat-detail.html?id=robert"
+                        class="item-card-gradual bg-transparent margin-15 chat-list-item" data-chat-id="robert"
+                        data-chat-status="unread" data-chat-type="promo" data-chat-user="Robert"
+                        data-chat-avatar="images/avatar/1.webp" data-chat-location="Jakarta Selatan"
+                        data-chat-last-online="Online sekarang">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-bsh-1.jpg" type="image/jpeg">
+                                                <img class="lazy img-iklan" data-src="images/iklan/iklan-bsh-1.jpg"
+                                                    alt="British Shorthair Silver Tabby">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Robert</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">BSH
+                                                    Silver Tabby Calon Queen Impian</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Apakah kucing silver tabby di iklan
+                                                ini sudah divaksin lengkap?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">10:45</span>
+                                        <span class="chat-unread">1</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=siti" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="siti" data-chat-status="unread" data-chat-type="promo" data-chat-user="Siti"
+                        data-chat-avatar="images/avatar/3.webp" data-chat-location="Bandung"
+                        data-chat-last-online="Online 5 menit lalu">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-bsh-2.jpg" type="image/jpeg">
+                                                <img class="lazy img-iklan" data-src="images/iklan/iklan-bsh-2.jpg"
+                                                    alt="British Shorthair Blue">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Siti</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">BSH
+                                                    British Blue Bulu Tebal & Empuk</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Apakah kucing BSH Blue di iklan ini
+                                                masih tersedia kak?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">10:32</span>
+                                        <span class="chat-unread">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=budi" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="budi" data-chat-status="read" data-chat-type="promo" data-chat-user="Budi"
+                        data-chat-avatar="images/avatar/13.webp" data-chat-location="Surabaya"
+                        data-chat-last-online="Online 1 jam lalu">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-bsh-3.jpg" type="image/jpeg">
+                                                <img class="lazy img-iklan" data-src="images/iklan/iklan-bsh-3.jpg"
+                                                    alt="British Shorthair Golden Shaded">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Budi</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">BSH
+                                                    Golden Shaded Pedigree Lengkap</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Untuk iklan BSH Golden Shaded ini,
+                                                sertifikat pedigree bisa dikirim?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">09:58</span>
+                                        <span class="chat-unread">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=andi" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="andi" data-chat-status="unread" data-chat-type="promo" data-chat-user="Andi"
+                        data-chat-avatar="images/avatar/7.webp" data-chat-location="Yogyakarta"
+                        data-chat-last-online="Terakhir online kemarin">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-anjing-golden.jpg"
+                                                    type="image/jpeg">
+                                                <img class="lazy img-iklan"
+                                                    data-src="images/iklan/iklan-anjing-golden.jpg"
+                                                    alt="Golden Retriever Puppy">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Andi</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">Golden
+                                                    Retriever Puppy Sahabat Setia Keluarga</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Anjing golden retriever di iklan
+                                                ini usianya berapa bulan ya?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">09:20</span>
+                                        <span class="chat-unread">4</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=rina" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="rina" data-chat-status="read" data-chat-type="promo" data-chat-user="Rina"
+                        data-chat-avatar="images/avatar/11.jpg" data-chat-location="Jakarta Pusat"
+                        data-chat-last-online="Online 2 jam lalu">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-anjing-pom.jpg"
+                                                    type="image/jpeg">
+                                                <img class="lazy img-iklan" data-src="images/iklan/iklan-anjing-pom.jpg"
+                                                    alt="Pomeranian Mini">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Rina</span><span
+                                                    class="chat-title-sep">•</span><span
+                                                    class="chat-title-ad">Pomeranian Mini Lucu Seukuran Telapak
+                                                    Tangan</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Pom mini di iklan ini bisa dikirim
+                                                aman ke luar kota?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">Kemarin</span>
+                                        <span class="chat-unread">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=dewi" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="dewi" data-chat-status="unread" data-chat-type="promo" data-chat-user="Dewi"
+                        data-chat-avatar="images/avatar/8.webp" data-chat-location="Bekasi"
+                        data-chat-last-online="Online 30 menit lalu">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-anjing-shihtzu.jpg"
+                                                    type="image/jpeg">
+                                                <img class="lazy img-iklan"
+                                                    data-src="images/iklan/iklan-anjing-shihtzu.jpg"
+                                                    alt="Shih Tzu Long Coat">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Dewi</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">Shih Tzu
+                                                    Imperial Bulu Panjang Mewah</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Perawatan bulu shih tzu di iklan
+                                                ini perlu grooming rutin?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">Kemarin</span>
+                                        <span class="chat-unread">1</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=joko" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="joko" data-chat-status="read" data-chat-type="promo" data-chat-user="Joko"
+                        data-chat-avatar="images/avatar/9.webp" data-chat-location="Semarang"
+                        data-chat-last-online="Terakhir online 3 jam lalu">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-ikan-koi.jpg" type="image/jpeg">
+                                                <img class="lazy img-iklan" data-src="images/iklan/iklan-ikan-koi.jpg"
+                                                    alt="Koi Kohaku Premium">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Joko</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">Koi
+                                                    Kohaku Warna Merah Putih Cerah</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Ikan koi kohaku di iklan ini
+                                                ukurannya sekitar berapa cm?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">13 Jun</span>
+                                        <span class="chat-unread">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=maya" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="maya" data-chat-status="unread" data-chat-type="promo" data-chat-user="Maya"
+                        data-chat-avatar="images/avatar/10.webp" data-chat-location="Depok"
+                        data-chat-last-online="Online sekarang">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-koi-sanke.jpg"
+                                                    type="image/jpeg">
+                                                <img class="lazy img-iklan" data-src="images/iklan/iklan-koi-sanke.jpg"
+                                                    alt="Koi Sanke Show Grade">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Maya</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">Koi Sanke
+                                                    Show Grade Ekor Sempurna</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Stok koi sanke show grade di iklan
+                                                ini masih ada?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">12 Jun</span>
+                                        <span class="chat-unread">3</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=fajar"
+                        class="item-card-gradual bg-transparent margin-15 chat-list-item" data-chat-id="fajar"
+                        data-chat-status="unread" data-chat-type="promo" data-chat-user="Fajar"
+                        data-chat-avatar="images/avatar/14.webp" data-chat-location="Tangerang"
+                        data-chat-last-online="Online 15 menit lalu">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-burung-lovebird.jpg"
+                                                    type="image/jpeg">
+                                                <img class="lazy img-iklan"
+                                                    data-src="images/iklan/iklan-burung-lovebird.jpg"
+                                                    alt="Lovebird Green Orange">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Fajar</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">Lovebird
+                                                    Green Orange Aktif & Sehat</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Lovebird green orange di iklan ini
+                                                jantan atau betina kak?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">11 Jun</span>
+                                        <span class="chat-unread">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="chat-detail.html?id=nina" class="item-card-gradual bg-transparent margin-15 chat-list-item"
+                        data-chat-id="nina" data-chat-status="read" data-chat-type="promo" data-chat-user="Nina"
+                        data-chat-avatar="images/avatar/11.webp" data-chat-location="Medan"
+                        data-chat-last-online="Terakhir online 1 hari lalu">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="chat-row">
+                                    <div class="chat-row-main">
+                                        <div class="image-iklan">
+                                            <picture>
+                                                <source data-srcset="images/iklan/iklan-burung-lovebird-2.jpg"
+                                                    type="image/jpeg">
+                                                <img class="lazy img-iklan"
+                                                    data-src="images/iklan/iklan-burung-lovebird-2.jpg"
+                                                    alt="Lovebird Pastel DF">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="chat-user-name">Nina</span><span
+                                                    class="chat-title-sep">•</span><span class="chat-title-ad">Lovebird
+                                                    Pastel DF Gacor Sehari-hari</span></h5>
+                                            <p class="text-muted fs-13 chat-preview">Burung lovebird pastel di iklan ini
+                                                sudah gacor setiap hari?</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-meta">
+                                        <span class="chat-time">10 Jun</span>
+                                        <span class="chat-unread">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </section>
+
+                <!-- LIST NOTIFIKASI -->
+                <section class="un-section-seller" id="chatNotifSection" style="display: none;">
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item"
+                        data-notif-type="system" data-notif-status="unread" data-notif-title="Pembaruan Keamanan Akun"
+                        data-notif-desc="TAMANSATWA memperbarui kebijakan login untuk melindungi akun kamu. Pastikan password kuat dan unik, aktifkan verifikasi tambahan jika tersedia, dan hindari membagikan kode OTP kepada siapa pun. Pembaruan ini berlaku mulai hari ini untuk seluruh pengguna.">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--system" aria-hidden="true"><i
+                                                class="ri-shield-check-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Pembaruan Keamanan Akun</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">TAMANSATWA memperbarui kebijakan
+                                                login. Pastikan password kamu kuat dan unik.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">09:15</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item"
+                        data-notif-type="admin" data-notif-status="unread" data-notif-title="Verifikasi Akun Disetujui"
+                        data-notif-desc="Selamat! Akun penjual kamu telah diverifikasi oleh tim TAMANSATWA. Kamu sekarang dapat memasang iklan, menerima chat pembeli, dan mengakses fitur transaksi lengkap. Terima kasih telah melengkapi data verifikasi dengan benar."
+                        data-notif-url="pasang-iklan.html" data-notif-cta="Mulai Pasang Iklan">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--admin" aria-hidden="true"><i
+                                                class="ri-user-star-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Verifikasi Akun Disetujui</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Selamat! Akun penjual kamu telah
+                                                diverifikasi. Kamu bisa mulai pasang iklan sekarang.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">Kemarin</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item"
+                        data-notif-type="promotion" data-notif-status="unread"
+                        data-notif-title="Diskon 20% Pasang Iklan"
+                        data-notif-desc="Promo weekend spesial untuk penjual TAMANSATWA! Gunakan kode PASANG20 saat checkout paket iklan dan dapatkan diskon 20%. Promo berlaku hingga Minggu pukul 23:59 WIB. Segera pasang iklanmu agar produk lebih cepat dilihat pembeli."
+                        data-notif-image="images/big-banner-2.jpg" data-notif-url="pasang-iklan.html"
+                        data-notif-cta="Gunakan Promo">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <div class="notif-thumb">
+                                            <picture>
+                                                <source data-srcset="images/big-banner-2.jpg" type="image/jpeg">
+                                                <img class="lazy" data-src="images/big-banner-2.jpg"
+                                                    alt="Diskon 20% Pasang Iklan">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Diskon 20% Pasang Iklan</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Promo weekend! Gunakan kode
+                                                PASANG20 sebelum Minggu pukul 23:59 WIB.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">Kemarin</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item is-read"
+                        data-notif-type="system" data-notif-status="read" data-notif-title="Maintenance Terjadwal"
+                        data-notif-desc="TAMANSATWA akan menjalankan maintenance terjadwal pada 12 Juli 2026, pukul 02:00–03:00 WIB. Selama periode ini, aplikasi dan website mungkin tidak dapat diakses sementara. Kami menyarankan untuk menyelesaikan transaksi atau chat penting sebelum waktu maintenance dimulai.">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--system" aria-hidden="true"><i
+                                                class="ri-tools-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Maintenance Terjadwal</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Aplikasi tidak dapat diakses pada
+                                                12 Jul 2026, pukul 02:00–03:00 WIB.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">2 hari</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item is-read"
+                        data-notif-type="admin" data-notif-status="read" data-notif-title="Iklan Perlu Revisi"
+                        data-notif-desc="Iklan &quot;Kucing Persia Putih&quot; belum dapat dipublikasikan karena foto kurang jelas dan tidak memenuhi ketentuan konten. Mohon unggah ulang foto dengan pencahayaan yang baik, hewan terlihat utuh, dan tanpa watermark. Setelah diperbarui, iklan akan ditinjau ulang oleh tim admin."
+                        data-notif-url="edit-iklan.html" data-notif-cta="Perbaiki Iklan">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--admin" aria-hidden="true"><i
+                                                class="ri-file-warning-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Iklan Perlu Revisi</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Iklan "Kucing Persia Putih"
+                                                ditolak. Mohon perbarui foto agar lebih jelas dan sesuai ketentuan.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">3 hari</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item"
+                        data-notif-type="promotion" data-notif-status="unread"
+                        data-notif-title="Flash Sale Perlengkapan Kucing"
+                        data-notif-desc="Buruan cek flash sale perlengkapan kucing! Diskon hingga 35% berlaku untuk kandang, litter box, mainan, dan aksesoris pilihan dari seller terverifikasi. Stok terbatas dan promo hanya berlangsung selama periode campaign ini."
+                        data-notif-image="images/big-banner-3.jpg" data-notif-url="kategori.html?cat=kucing"
+                        data-notif-cta="Lihat Flash Sale">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <div class="notif-thumb">
+                                            <picture>
+                                                <source data-srcset="images/big-banner-3.jpg" type="image/jpeg">
+                                                <img class="lazy" data-src="images/big-banner-3.jpg"
+                                                    alt="Flash Sale Perlengkapan Kucing">
+                                            </picture>
+                                        </div>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Flash Sale Perlengkapan Kucing</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Buruan cek! Diskon hingga 35%
+                                                untuk kandang, litter box, dan mainan kucing pilihan.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">4 hari</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="item-card-gradual bg-transparent margin-15 notif-list-item is-read"
+                        data-notif-type="system" data-notif-status="read" data-notif-title="Versi Aplikasi Terbaru"
+                        data-notif-desc="Tersedia pembaruan aplikasi TAMANSATWA dengan perbaikan performa chat, notifikasi transaksi yang lebih responsif, dan optimasi loading halaman iklan. Disarankan memperbarui aplikasi ke versi terbaru agar pengalaman berjualan dan berbelanja tetap lancar.">
+                        <div class="body-card text-start padding-15">
+                            <div class="title-card-iklan margin-0 align-items-start">
+                                <div class="notif-row">
+                                    <div class="notif-row-main">
+                                        <span class="notif-icon notif-icon--system" aria-hidden="true"><i
+                                                class="ri-download-cloud-2-line"></i></span>
+                                        <div class="margin-l-15 min-w-0">
+                                            <h5><span class="notif-title">Versi Aplikasi Terbaru</span></h5>
+                                            <p class="text-muted fs-13 notif-preview">Tersedia pembaruan dengan
+                                                perbaikan performa chat dan notifikasi transaksi.</p>
+                                        </div>
+                                    </div>
+                                    <div class="notif-meta">
+                                        <span class="notif-time">1 minggu</span>
+                                        <span class="notif-unread" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="notif-empty" id="notifEmpty">
+                        <i class="ri-notification-off-line" aria-hidden="true"></i>
+                        <h3>Belum ada notifikasi</h3>
+                        <p>Notifikasi pada kategori ini akan muncul di sini.</p>
+                    </div>
+                </section>
+                <!-- LIST NOTIFIKASI -->
+            </div>
+            <!-- CHAT LIST -->
+
+        </div>
+
+        <!-- FOOTER PASANG IKLAN SUBMENU -->
+        <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+            <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+        </div>
+        <!-- FOOTER PASANG IKLAN SUBMENU -->
+
+        <!-- FOOTER MENU -->
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current">
+                            <i class="ri-home-5-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-home-5-fill"></i>
+                        </div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink" aria-label="Toko">
+                        <div class="icon_current">
+                            <i class="ri-store-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-store-fill"></i>
+                        </div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan"
+                        aria-expanded="false" aria-controls="footer-post-submenu"
+                        class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json"
+                                aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current">
+                            <i class="ri-calendar-schedule-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-calendar-schedule-fill"></i>
+                        </div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current">
+                            <i class="ri-user-4-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-user-4-fill"></i>
+                        </div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+
+            </div>
+        </footer>
+        <!-- FOOTER MENU -->
+
+    </div>
+
+    <!-- CHAT ACTION SHEET -->
+    <div class="chat-action-sheet" id="chatActionSheet" aria-hidden="true">
+        <div class="chat-action-sheet-backdrop" data-chat-sheet-close></div>
+        <div class="chat-action-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="chatActionSheetTitle">
+            <div class="chat-action-sheet-header">
+                <img class="lazy chat-action-sheet-avatar" id="chatActionSheetAvatar" data-src="images/avatar/11.jpg"
+                    alt="Avatar pengguna">
+                <div class="chat-action-sheet-user">
+                    <p class="chat-action-sheet-title" id="chatActionSheetTitle">Nama Pengguna</p>
+                    <p class="chat-action-sheet-meta" id="chatActionSheetMeta">
+                        <span class="chat-action-sheet-location" id="chatActionSheetLocation"><i class="ri-map-pin-line"
+                                aria-hidden="true"></i>Jakarta</span>
+                        <span class="chat-action-sheet-sep">·</span>
+                        <span class="chat-action-sheet-online" id="chatActionSheetOnline">Online 5 menit lalu</span>
+                    </p>
+                </div>
+            </div>
+            <button type="button" class="chat-action-sheet-item" data-chat-action="profile">
+                <i class="ri-user-line" aria-hidden="true"></i>
+                <span>Lihat Profil</span>
+            </button>
+            <button type="button" class="chat-action-sheet-item" data-chat-action="read">
+                <i class="ri-check-double-line" aria-hidden="true"></i>
+                <span>Tandai Sudah Dibaca</span>
+            </button>
+            <button type="button" class="chat-action-sheet-item" data-chat-action="mute">
+                <i class="ri-notification-off-line" aria-hidden="true"></i>
+                <span>Matikan Notifikasi</span>
+            </button>
+            <button type="button" class="chat-action-sheet-item chat-action-sheet-item--danger"
+                data-chat-action="delete">
+                <i class="ri-delete-bin-line" aria-hidden="true"></i>
+                <span>Hapus</span>
+            </button>
+            <button type="button" class="chat-action-sheet-cancel" data-chat-sheet-close>Batal</button>
+        </div>
+    </div>
+    <!-- CHAT ACTION SHEET -->
+
+    <div class="notif-action-sheet" id="notifActionSheet" aria-hidden="true">
+        <div class="notif-action-sheet-backdrop" data-notif-sheet-close></div>
+        <div class="notif-action-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="notifActionSheetTitle">
+            <div class="notif-action-sheet-header">
+                <p class="notif-action-sheet-category" id="notifActionSheetCategory">Sistem</p>
+                <p class="notif-action-sheet-title" id="notifActionSheetTitle">Judul Notifikasi</p>
+            </div>
+            <button type="button" class="notif-action-sheet-item" data-notif-action="read">
+                <i class="ri-check-double-line" aria-hidden="true"></i>
+                <span>Tandai Sudah Dibaca</span>
+            </button>
+            <button type="button" class="notif-action-sheet-item notif-action-sheet-item--danger"
+                data-notif-action="delete">
+                <i class="ri-delete-bin-line" aria-hidden="true"></i>
+                <span>Hapus</span>
+            </button>
+            <button type="button" class="notif-action-sheet-cancel" data-notif-sheet-close>Batal</button>
+        </div>
+    </div>
+
+    <!-- JS FILES -->
+    <script src="assets/vendors/zuck_stories/zuck.min.js"></script>
+    <script src="assets/vendors/smoothscroll/smoothscroll.min.js"></script>
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="assets/vendors/nouislider/wNumb.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/filter-modal.js?v=13"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <!-- PWA APP SERVICE REGISTRATION AND WORKS JS -->
+    <script src="assets/js/pwa-services.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var SWIPE_WIDTH = 128;
+            var swipeItems = [];
+            var activeSwipeItem = null;
+            var actionSheet = document.getElementById('chatActionSheet');
+            var actionSheetTitle = document.getElementById('chatActionSheetTitle');
+            var actionSheetAvatar = document.getElementById('chatActionSheetAvatar');
+            var actionSheetLocation = document.getElementById('chatActionSheetLocation');
+            var actionSheetOnline = document.getElementById('chatActionSheetOnline');
+            var currentActionItem = null;
+
+            function wrapChatItems() {
+                document.querySelectorAll('.un-section-seller:not(#chatNotifSection) .chat-list-item:not(.notif-list-item)').forEach(function (link) {
+                    if (link.closest('.chat-swipe-item')) {
+                        return;
+                    }
+
+                    var chatId = link.getAttribute('data-chat-id') || '';
+                    var status = link.getAttribute('data-chat-status') || 'read';
+                    var type = link.getAttribute('data-chat-type') || 'promo';
+                    var userName = link.getAttribute('data-chat-user') || 'Pengguna';
+                    var userAvatar = link.getAttribute('data-chat-avatar') || 'images/avatar/11.jpg';
+                    var userLocation = link.getAttribute('data-chat-location') || 'Indonesia';
+                    var userLastOnline = link.getAttribute('data-chat-last-online') || 'Online baru-baru ini';
+                    if (chatId && (!link.getAttribute('href') || link.getAttribute('href') === '#')) {
+                        link.href = 'chat-detail.html?id=' + encodeURIComponent(chatId);
+                    }
+                    link.removeAttribute('data-chat-id');
+                    link.removeAttribute('data-chat-status');
+                    link.removeAttribute('data-chat-type');
+                    link.removeAttribute('data-chat-user');
+                    link.removeAttribute('data-chat-avatar');
+                    link.removeAttribute('data-chat-location');
+                    link.removeAttribute('data-chat-last-online');
+                    link.classList.remove('margin-15');
+
+                    var wrapper = document.createElement('div');
+                    wrapper.className = 'chat-swipe-item';
+                    wrapper.setAttribute('data-chat-id', chatId);
+                    wrapper.setAttribute('data-chat-status', status);
+                    wrapper.setAttribute('data-chat-type', type);
+                    wrapper.setAttribute('data-chat-user', userName);
+                    wrapper.setAttribute('data-chat-avatar', userAvatar);
+                    wrapper.setAttribute('data-chat-location', userLocation);
+                    wrapper.setAttribute('data-chat-last-online', userLastOnline);
+
+                    var actions = document.createElement('div');
+                    actions.className = 'chat-swipe-actions';
+                    actions.innerHTML =
+                        '<button type="button" class="chat-swipe-action chat-swipe-action--delete" aria-label="Hapus chat">' +
+                        '<i class="ri-delete-bin-line"></i>' +
+                        '</button>' +
+                        '<button type="button" class="chat-swipe-action chat-swipe-action--more" aria-label="Opsi lainnya">' +
+                        '<i class="ri-more-2-line"></i>' +
+                        '</button>';
+
+                    var content = document.createElement('div');
+                    content.className = 'chat-swipe-content';
+
+                    link.parentNode.insertBefore(wrapper, link);
+                    content.appendChild(link);
+                    wrapper.appendChild(actions);
+                    wrapper.appendChild(content);
+
+                    swipeItems.push(wrapper);
+                    initSwipeGesture(wrapper, content);
+                    bindSwipeActions(wrapper, actions);
+                });
+            }
+
+            function closeSwipeItem(item, animate) {
+                if (!item) {
+                    return;
+                }
+
+                var content = item.querySelector('.chat-swipe-content');
+                item.classList.remove('is-open', 'is-swiping');
+                if (content) {
+                    content.style.transition = animate === false ? 'none' : '';
+                    content.style.transform = '';
+                }
+                if (activeSwipeItem === item) {
+                    activeSwipeItem = null;
+                }
+            }
+
+            function closeAllSwipeItems(except) {
+                swipeItems.forEach(function (item) {
+                    if (item !== except) {
+                        closeSwipeItem(item);
+                    }
+                });
+            }
+
+            function openSwipeItem(item) {
+                closeAllSwipeItems(item);
+                var content = item.querySelector('.chat-swipe-content');
+                item.classList.add('is-open');
+                if (content) {
+                    content.style.transform = 'translateX(-' + SWIPE_WIDTH + 'px)';
+                }
+                activeSwipeItem = item;
+            }
+
+            function initSwipeGesture(wrapper, content) {
+                var startX = 0;
+                var startY = 0;
+                var currentX = 0;
+                var lastOffsetX = 0;
+                var dragging = false;
+                var isHorizontal = false;
+                var moved = false;
+
+                content.addEventListener('touchstart', function (event) {
+                    if (event.touches.length !== 1) {
+                        return;
+                    }
+                    startX = event.touches[0].clientX;
+                    startY = event.touches[0].clientY;
+                    currentX = wrapper.classList.contains('is-open') ? -SWIPE_WIDTH : 0;
+                    lastOffsetX = currentX;
+                    dragging = true;
+                    isHorizontal = false;
+                    moved = false;
+                    content.style.transition = 'none';
+                }, { passive: true });
+
+                content.addEventListener('touchmove', function (event) {
+                    if (!dragging || event.touches.length !== 1) {
+                        return;
+                    }
+
+                    var deltaX = event.touches[0].clientX - startX;
+                    var deltaY = event.touches[0].clientY - startY;
+
+                    if (!isHorizontal) {
+                        if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) {
+                            return;
+                        }
+                        isHorizontal = Math.abs(deltaX) > Math.abs(deltaY);
+                    }
+
+                    if (!isHorizontal) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    moved = true;
+                    wrapper.classList.add('is-swiping');
+                    lastOffsetX = currentX + deltaX;
+                    if (lastOffsetX > 0) {
+                        lastOffsetX = 0;
+                    }
+                    if (lastOffsetX < -SWIPE_WIDTH) {
+                        lastOffsetX = -SWIPE_WIDTH;
+                    }
+                    content.style.transform = 'translateX(' + lastOffsetX + 'px)';
+                }, { passive: false });
+
+                content.addEventListener('touchend', function () {
+                    if (!dragging) {
+                        return;
+                    }
+
+                    dragging = false;
+                    content.style.transition = '';
+                    wrapper.classList.remove('is-swiping');
+
+                    if (lastOffsetX <= -SWIPE_WIDTH / 2) {
+                        openSwipeItem(wrapper);
+                    } else {
+                        closeSwipeItem(wrapper);
+                    }
+                });
+
+                content.addEventListener('click', function (event) {
+                    if (moved) {
+                        event.preventDefault();
+                        moved = false;
+                        return;
+                    }
+                    if (wrapper.classList.contains('is-open')) {
+                        event.preventDefault();
+                        closeSwipeItem(wrapper);
+                    }
+                }, true);
+            }
+
+            function getChatUserName(item) {
+                return item.getAttribute('data-chat-user') || 'Pengguna';
+            }
+
+            function getChatUserAvatar(item) {
+                return item.getAttribute('data-chat-avatar') || 'images/avatar/11.jpg';
+            }
+
+            function getChatUserLocation(item) {
+                return item.getAttribute('data-chat-location') || 'Indonesia';
+            }
+
+            function getChatUserLastOnline(item) {
+                return item.getAttribute('data-chat-last-online') || 'Online baru-baru ini';
+            }
+
+            function isOfflineStatus(statusText) {
+                return /^terakhir online/i.test(statusText || '');
+            }
+
+            function setActionSheetOnlineStatus(statusText) {
+                actionSheetOnline.textContent = statusText;
+                actionSheetOnline.classList.toggle('is-offline', isOfflineStatus(statusText));
+            }
+
+            function markChatAsRead(item) {
+                item.setAttribute('data-chat-status', 'read');
+                var link = item.querySelector('.chat-list-item');
+                if (link) {
+                    link.setAttribute('data-chat-status', 'read');
+                }
+            }
+
+            function toggleMuteChat(item) {
+                item.classList.toggle('is-muted');
+            }
+
+            function removeChatItem(item) {
+                closeSwipeItem(item, false);
+                item.style.transition = 'opacity 0.2s ease, transform 0.2s ease, max-height 0.25s ease, margin 0.25s ease';
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-12px)';
+                item.style.maxHeight = item.offsetHeight + 'px';
+                item.style.overflow = 'hidden';
+
+                window.setTimeout(function () {
+                    item.style.maxHeight = '0';
+                    item.style.marginBottom = '0';
+                }, 20);
+
+                window.setTimeout(function () {
+                    var index = swipeItems.indexOf(item);
+                    if (index > -1) {
+                        swipeItems.splice(index, 1);
+                    }
+                    item.remove();
+                }, 260);
+            }
+
+            function openActionSheet(item) {
+                currentActionItem = item;
+                var userName = getChatUserName(item);
+                var userLocation = getChatUserLocation(item);
+                var userLastOnline = getChatUserLastOnline(item);
+                actionSheetTitle.textContent = userName;
+                actionSheetAvatar.src = getChatUserAvatar(item);
+                actionSheetAvatar.alt = userName;
+                actionSheetLocation.innerHTML = '<i class="ri-map-pin-line" aria-hidden="true"></i>' + userLocation;
+                setActionSheetOnlineStatus(userLastOnline);
+                actionSheet.classList.add('is-open');
+                actionSheet.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeActionSheet() {
+                actionSheet.classList.remove('is-open');
+                actionSheet.setAttribute('aria-hidden', 'true');
+                currentActionItem = null;
+            }
+
+            function bindSwipeActions(wrapper, actions) {
+                var deleteBtn = actions.querySelector('.chat-swipe-action--delete');
+                var moreBtn = actions.querySelector('.chat-swipe-action--more');
+
+                deleteBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    removeChatItem(wrapper);
+                });
+
+                moreBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    openActionSheet(wrapper);
+                });
+            }
+
+            actionSheet.querySelectorAll('[data-chat-sheet-close]').forEach(function (el) {
+                el.addEventListener('click', closeActionSheet);
+            });
+
+            actionSheet.querySelectorAll('[data-chat-action]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    if (!currentActionItem) {
+                        return;
+                    }
+
+                    var action = button.getAttribute('data-chat-action');
+                    var item = currentActionItem;
+                    closeActionSheet();
+                    closeSwipeItem(item);
+
+                    if (action === 'profile') {
+                        if (window.TSToast) {
+                            window.TSToast.warning('Profil pengguna', 'Membuka profil: ' + getChatUserName(item));
+                        }
+                    } else if (action === 'read') {
+                        markChatAsRead(item);
+                    } else if (action === 'mute') {
+                        toggleMuteChat(item);
+                    } else if (action === 'delete') {
+                        removeChatItem(item);
+                    }
+                });
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.chat-swipe-item')) {
+                    closeAllSwipeItems();
+                }
+            });
+
+            wrapChatItems();
+
+            var tabButtons = document.querySelectorAll('[data-chat-tab]');
+            var notifSection = document.getElementById('chatNotifSection');
+            var chatSearchInput = document.getElementById('chatSearch');
+            var currentChatFilter = 'all';
+            var currentChatQuery = '';
+
+            function buildChatEmptyHtml(message) {
+                return (
+                    '<div class="chat-empty-state">' +
+                    '  <div class="chat-empty-icon" aria-hidden="true">' +
+                    '    <svg class="chat-empty-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
+                    '      <path class="chat-empty-outline" d="M6.455 19L2 22.5V4a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.455z" />' +
+                    '      <circle class="chat-empty-dot chat-empty-dot--1" cx="8" cy="11" r="1.3" />' +
+                    '      <circle class="chat-empty-dot chat-empty-dot--2" cx="12" cy="11" r="1.3" />' +
+                    '      <circle class="chat-empty-dot chat-empty-dot--3" cx="16" cy="11" r="1.3" />' +
+                    '    </svg>' +
+                    '  </div>' +
+                    '  <p class="chat-empty-text">' + message + '</p>' +
+                    '</div>'
+                );
+            }
+
+            function syncSectionEmptyState(section, hasVisibleCards, message) {
+                var existing = section.querySelector('.chat-empty-state');
+                if (hasVisibleCards) {
+                    if (existing) existing.remove();
+                    return;
+                }
+                if (!existing) {
+                    var wrap = document.createElement('div');
+                    wrap.innerHTML = buildChatEmptyHtml(message);
+                    section.appendChild(wrap.firstChild);
+                } else {
+                    var txt = existing.querySelector('.chat-empty-text');
+                    if (txt) txt.textContent = message;
+                }
+            }
+
+            function applyFilter(filter) {
+                if (typeof filter === 'string') {
+                    currentChatFilter = filter;
+                }
+
+                if (currentChatFilter === 'notif') {
+                    swipeItems.forEach(function (item) {
+                        item.style.display = 'none';
+                        closeSwipeItem(item);
+                    });
+                    document.querySelectorAll('.un-section-seller:not(#chatNotifSection)').forEach(function (section) {
+                        section.style.display = 'none';
+                    });
+                    if (notifSection) {
+                        notifSection.style.display = 'block';
+                        notifSection.querySelectorAll('.notif-list-item').forEach(function (el) {
+                            el.style.display = '';
+                        });
+                        if (!notifSection.querySelector('.notif-list-item') && typeof loadChatNotifications === 'function') {
+                            loadChatNotifications();
+                        }
+                    }
+                    return;
+                }
+
+                if (notifSection) {
+                    notifSection.style.display = 'none';
+                }
+
+                swipeItems.forEach(function (item) {
+                    var status = item.getAttribute('data-chat-status');
+                    var show = true;
+
+                    if (currentChatFilter === 'unread' && status !== 'unread') {
+                        show = false;
+                    }
+
+                    if (show && currentChatQuery) {
+                        var text = (item.textContent || '').toLowerCase();
+                        if (text.indexOf(currentChatQuery) === -1) {
+                            show = false;
+                        }
+                    }
+
+                    item.style.display = show ? '' : 'none';
+                    if (!show) {
+                        closeSwipeItem(item);
+                    }
+                });
+
+                document.querySelectorAll('.un-section-seller:not(#chatNotifSection)').forEach(function (section) {
+                    var visibleCards = Array.from(section.querySelectorAll('.chat-swipe-item')).filter(function (card) {
+                        return card.style.display !== 'none';
+                    });
+                    section.style.display = '';
+                    var emptyMsg = currentChatFilter === 'unread'
+                        ? 'Tidak ada pesan.'
+                        : 'Belum ada percakapan.';
+                    syncSectionEmptyState(section, visibleCards.length > 0, emptyMsg);
+                });
+            }
+
+            if (chatSearchInput) {
+                chatSearchInput.addEventListener('input', function () {
+                    currentChatQuery = chatSearchInput.value.trim().toLowerCase();
+                    applyFilter();
+                });
+            }
+
+            tabButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var filter = this.getAttribute('data-chat-tab');
+
+                    tabButtons.forEach(function (b) {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    applyFilter(filter);
+                });
+            });
+
+            applyFilter('all');
+
+            function normalizeChatPhone(raw) {
+                var digits = String(raw || '').replace(/\D/g, '');
+                if (!digits) return '';
+                if (digits.indexOf('62') === 0) return '0' + digits.slice(2);
+                if (digits.indexOf('8') === 0) return '0' + digits;
+                return digits;
+            }
+
+            function getCurrentChatUser() {
+                var session = null;
+                var profile = null;
+                try { session = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null'); } catch (e) { }
+                try { profile = JSON.parse(localStorage.getItem('ts-profile-data') || 'null'); } catch (e) { }
+                var userObj = (session && session.user) || {};
+                var rawPhone = userObj.phone || (session && session.phone) || (profile && profile.phone) || '';
+                var rawName = userObj.full_name || (session && session.name) || (profile && profile.fullName) || '';
+                return {
+                    loggedIn: !!(session && (session.loggedIn || session.access_token || userObj.id || userObj.email)),
+                    phone: normalizeChatPhone(rawPhone),
+                    name: String(rawName || '').trim().toLowerCase()
+                };
+            }
+
+            function isPlaceholderPhone(p) {
+                return !p || p === '081200000000';
+            }
+
+            function threadBelongsToUser(thread, currentUser) {
+                if (!currentUser || !currentUser.loggedIn) return false;
+                var tBuyerPhone = normalizeChatPhone(thread.buyer_phone);
+                var tSellerPhone = normalizeChatPhone(thread.seller_phone);
+                if (!isPlaceholderPhone(currentUser.phone)) {
+                    if ((!isPlaceholderPhone(tBuyerPhone) && currentUser.phone === tBuyerPhone) ||
+                        (!isPlaceholderPhone(tSellerPhone) && currentUser.phone === tSellerPhone)) {
+                        return true;
+                    }
+                }
+                var bName = String(thread.buyer_name || '').trim().toLowerCase();
+                var sName = String(thread.seller_name || '').trim().toLowerCase();
+                if (currentUser.name && currentUser.name !== 'member tamansatwa') {
+                    if (bName === currentUser.name || sName === currentUser.name) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            function loadChatNotifications() {
+                var chatNotifSec = document.getElementById('chatNotifSection');
+                if (!chatNotifSec) {
+                    return;
+                }
+                var loader = (window.TS_API && typeof window.TS_API.getNotifications === 'function')
+                    ? window.TS_API.getNotifications()
+                    : fetch('/v1/notifications?page_size=50').then(function (r) {
+                        if (!r.ok) throw new Error('notif fetch failed');
+                        return r.json();
+                    });
+                loader.then(function (res) {
+                    var ntfItems = res && Array.isArray(res.items) ? res.items : [];
+                    chatNotifSec.innerHTML = '';
+                    if (!ntfItems.length) {
+                        chatNotifSec.innerHTML = buildChatEmptyHtml('Belum ada notifikasi.');
+                        return;
+                    }
+                    function escNtf(text) {
+                        return String(text || '')
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;');
+                    }
+                    function resolveNotifImg(rawUrl) {
+                        var url = String(rawUrl || '').trim();
+                        if (!url) return '';
+                        if (url.indexOf('/v1/') === 0 && window.location.pathname.indexOf('/apps/storefront/') !== -1) {
+                            return url;
+                        }
+                        return url;
+                    }
+                    ntfItems.forEach(function (ntf) {
+                        var ntfType = String(ntf.notif_type || ntf.kind || 'system').toLowerCase();
+                        var isPromo = ntfType === 'promo' || ntfType === 'promotion' || ntfType === 'event';
+                        var descText = ntf.message || ntf.body || '';
+                        var actionUrl = ntf.action_url || ntf.cta_url || 'notification.html';
+                        var imgUrl = resolveNotifImg(ntf.image_url);
+                        var isRead = window.TS_API && typeof window.TS_API.isNotificationRead === 'function' && window.TS_API.isNotificationRead(ntf.id);
+                        var a = document.createElement('a');
+                        a.href = actionUrl;
+                        a.className = 'item-card-gradual bg-transparent margin-15 chat-list-item notif-list-item' + (isRead ? ' is-read' : '');
+                        a.setAttribute('data-notif-id', ntf.id || '');
+                        a.setAttribute('data-notif-type', isPromo ? 'promotion' : 'system');
+                        a.setAttribute('data-notif-status', isRead ? 'read' : 'unread');
+                        a.setAttribute('data-notif-title', ntf.title || 'Notifikasi');
+                        a.setAttribute('data-notif-desc', descText);
+                        if (imgUrl) a.setAttribute('data-notif-image', imgUrl);
+                        if (actionUrl) a.setAttribute('data-notif-url', actionUrl);
+                        if (ntf.cta_label) a.setAttribute('data-notif-cta', ntf.cta_label);
+                        var mediaHtml = imgUrl
+                            ? '<div class="image-iklan"><img class="img-iklan" src="' + escNtf(imgUrl) + '" alt="' + escNtf(ntf.title) + '"></div>'
+                            : '<div class="image-user"><span class="mt-toko-avatar-wrap"><i class="' + (isPromo ? 'ri-megaphone-line' : 'ri-shield-check-line') + '" style="font-size:18px;color:#2eb872;"></i></span></div>';
+                        a.innerHTML =
+                            '<div class="body-card text-start padding-15">' +
+                            '  <div class="title-card-iklan margin-0 align-items-start">' +
+                            '    <div class="chat-row">' +
+                            '      <div class="chat-row-main">' +
+                            mediaHtml +
+                            '        <div class="margin-l-15 min-w-0">' +
+                            '          <h5><span class="chat-title-ad">' + escNtf(ntf.title) + '</span></h5>' +
+                            '          <p class="text-muted fs-13 chat-preview">' + escNtf(descText) + '</p>' +
+                            '        </div>' +
+                            '      </div>' +
+                            '      <div class="chat-meta">' +
+                            '        <span class="chat-time">Baru</span>' +
+                            '        <span class="notif-unread-dot" aria-hidden="true"></span>' +
+                            '      </div>' +
+                            '    </div>' +
+                            '  </div>' +
+                            '</div>';
+                        chatNotifSec.appendChild(a);
+                    });
+
+                    syncChatTabBadges();
+
+                    if (!chatNotifSec._tsDetailBound) {
+                        chatNotifSec._tsDetailBound = true;
+                        chatNotifSec.addEventListener('click', function (event) {
+                            var card = event.target.closest('.notif-list-item');
+                            if (!card) return;
+                            event.preventDefault();
+                            openChatNotifSheet(card);
+                        });
+                    }
+                }).catch(function () {
+                    if (chatNotifSec) {
+                        chatNotifSec.innerHTML = buildChatEmptyHtml('Belum ada notifikasi.');
+                    }
+                });
+            }
+
+            function syncChatTabBadges() {
+                var unreadChats = document.querySelectorAll('.un-section-seller:not(#chatNotifSection) .chat-swipe-item[data-chat-status="unread"]').length;
+                var unreadNotifs = document.querySelectorAll('#chatNotifSection .notif-list-item:not(.is-read)').length;
+                var allTab = document.querySelector('[data-chat-tab="all"]');
+                var unreadTab = document.querySelector('[data-chat-tab="unread"]');
+                var notifTab = document.querySelector('[data-chat-tab="notif"]');
+                if (allTab) allTab.classList.toggle('has-unread', unreadChats > 0);
+                if (unreadTab) unreadTab.classList.toggle('has-unread', unreadChats > 0);
+                if (notifTab) notifTab.classList.toggle('has-unread', unreadNotifs > 0);
+            }
+
+            loadChatNotifications();
+            window.addEventListener('ts:new-notification', loadChatNotifications);
+
+            function openChatNotifSheet(card) {
+                var modalEl = document.getElementById('chatNotifDetailModal');
+                if (!modalEl || typeof bootstrap === 'undefined' || !bootstrap.Modal) return;
+
+                var ntfId = card.getAttribute('data-notif-id') || '';
+                var type = card.getAttribute('data-notif-type') || 'system';
+                var title = card.getAttribute('data-notif-title') || 'Notifikasi';
+                var desc = card.getAttribute('data-notif-desc') || '';
+                var img = card.getAttribute('data-notif-image') || '';
+                var url = card.getAttribute('data-notif-url') || '';
+                var cta = card.getAttribute('data-notif-cta') || '';
+
+                var badgeEl = document.getElementById('chatNotifSheetBadge');
+                var imgWrap = document.getElementById('chatNotifSheetImgWrap');
+                var imgEl = document.getElementById('chatNotifSheetImg');
+                var titleEl = document.getElementById('chatNotifSheetTitle');
+                var descEl = document.getElementById('chatNotifSheetDesc');
+                var ctaBtn = document.getElementById('chatNotifSheetCta');
+
+                if (badgeEl) badgeEl.textContent = type === 'promotion' ? 'Promo' : 'Sistem';
+                if (titleEl) titleEl.textContent = title;
+                if (descEl) descEl.textContent = desc || 'Tidak ada deskripsi tambahan.';
+                if (imgWrap && imgEl) {
+                    if (img) {
+                        imgEl.src = img;
+                        imgEl.alt = title;
+                        imgWrap.hidden = false;
+                    } else {
+                        imgEl.removeAttribute('src');
+                        imgWrap.hidden = true;
+                    }
+                }
+
+                var hasAction = url && url !== '#' && url !== 'notification.html';
+                if (ctaBtn) {
+                    ctaBtn.textContent = hasAction ? (cta || 'Lihat Selengkapnya') : 'Mengerti';
+                    ctaBtn.onclick = function () {
+                        if (ntfId && window.TS_API && typeof window.TS_API.post === 'function') {
+                            Promise.resolve(window.TS_API.post('/notifications/' + encodeURIComponent(ntfId) + '/track?type=click', {})).catch(function () { });
+                        }
+                        var inst = bootstrap.Modal.getInstance(modalEl);
+                        if (inst) inst.hide();
+                        if (hasAction) {
+                            window.location.href = url;
+                        }
+                    };
+                }
+
+                if (ntfId) {
+                    card.classList.add('is-read');
+                    card.setAttribute('data-notif-status', 'read');
+                    if (window.TS_API && typeof window.TS_API.markNotificationRead === 'function') {
+                        window.TS_API.markNotificationRead(ntfId);
+                    }
+                    syncChatTabBadges();
+                    if (window.TS_API && typeof window.TS_API.post === 'function') {
+                        Promise.resolve(window.TS_API.post('/notifications/' + encodeURIComponent(ntfId) + '/track?type=view', {})).catch(function () { });
+                    }
+                }
+
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            }
+
+            if (window.TS_API && typeof window.TS_API.getChatThreads === 'function') {
+                var currentUser = getCurrentChatUser();
+                var chatSection = document.querySelector('.un-section-seller:not(#chatNotifSection)');
+                if (chatSection) {
+                    chatSection.innerHTML = '';
+                }
+
+                if (!currentUser.loggedIn) {
+                    applyFilter(currentChatFilter);
+                    syncChatTabBadges();
+                } else {
+                window.TS_API.getChatThreads().then(function (res) {
+                    var allItems = Array.isArray(res && res.items) ? res.items : [];
+                    var section = document.querySelector('.un-section-seller:not(#chatNotifSection)');
+                    if (!section) {
+                        return;
+                    }
+
+                    var items = allItems.filter(function (t) { return threadBelongsToUser(t, currentUser); });
+                    section.innerHTML = '';
+
+                    if (!items.length) {
+                        applyFilter(currentChatFilter);
+                        syncChatTabBadges();
+                        return;
+                    }
+
+                    function esc(text) {
+                        return String(text || '')
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;');
+                    }
+
+                    function formatTime(iso) {
+                        if (!iso) return 'Baru';
+                        var d = new Date(iso);
+                        if (isNaN(d.getTime())) return 'Baru';
+                        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+                    }
+
+                    function formatPreviewText(raw) {
+                        var str = String(raw || '').replace(/^\[\[REPLY:(\{[\s\S]*?\})\]\]\s*/i, '');
+                        var m = str.match(/^\[\[PRODUCT_CARD:(\{[\s\S]*?\})\]\]\s*([\s\S]*)$/);
+                        if (m && m[1]) {
+                            try {
+                                var p = JSON.parse(m[1]);
+                                var txt = (m[2] || '').trim();
+                                return '[' + (p.title || 'Produk') + ']' + (txt ? (' ' + txt) : '');
+                            } catch (e) { }
+                        }
+                        return str;
+                    }
+
+                    function extractProductCard(raw) {
+                        var str = String(raw || '').replace(/^\[\[REPLY:(\{[\s\S]*?\})\]\]\s*/i, '');
+                        var m = str.match(/^\[\[PRODUCT_CARD:(\{[\s\S]*?\})\]\]/);
+                        if (m && m[1]) {
+                            try {
+                                return JSON.parse(m[1]);
+                            } catch (e) { }
+                        }
+                        return null;
+                    }
+
+                    function resolveChatThumb(rawUrl) {
+                        var url = String(rawUrl || '').trim();
+                        if (!url) return '';
+                        if (url.indexOf('/v1/') === 0 && window.location.pathname.indexOf('/apps/storefront/') !== -1) {
+                            return url;
+                        }
+                        return url;
+                    }
+
+                    items.slice().reverse().forEach(function (thread) {
+                        var card = document.createElement('a');
+                        var isStoreThread = String(thread.seller_name || '') === 'TAMANSATWA OFC' || String(thread.listing_title || '').indexOf('[TOKO]') === 0;
+                        var prodCard = extractProductCard(thread.last_message);
+                        var prodImg = prodCard && prodCard.image ? resolveChatThumb(prodCard.image) : '';
+                        var avatarSrc = isStoreThread ? 'images/avatar/avatar-tamansatwa.svg?v=2' : 'images/avatar/1.webp';
+                        var thumbSrc = prodImg || (isStoreThread ? 'images/avatar/avatar-tamansatwa.svg?v=2' : 'images/iklan/iklan-bsh-1.jpg');
+                        var displayTitle = isStoreThread ? ((prodCard && prodCard.title) || 'Chat Admin Toko') : (thread.listing_title || 'Iklan TAMANSATWA');
+                        var showProductThumb = Boolean(prodImg) || !isStoreThread;
+                        var isThreadRead = window.TS_API && typeof window.TS_API.isChatThreadRead === 'function'
+                            ? window.TS_API.isChatThreadRead(thread.id, String(thread.updated_at || '') + '|' + String(thread.last_message || ''))
+                            : (Number(thread.unread_count || 0) === 0);
+                        card.href = 'chat-detail.html?id=' + encodeURIComponent(thread.id);
+                        card.className = 'item-card-gradual bg-transparent margin-15 chat-list-item';
+                        card.setAttribute('data-chat-id', thread.id);
+                        card.setAttribute('data-chat-status', isThreadRead ? 'read' : 'unread');
+                        card.setAttribute('data-chat-type', isStoreThread ? 'toko' : 'promo');
+                        card.setAttribute('data-chat-user', thread.seller_name || 'Penjual');
+                        card.setAttribute('data-chat-avatar', avatarSrc);
+                        card.setAttribute('data-chat-location', 'Indonesia');
+                        card.setAttribute('data-chat-last-online', isStoreThread ? 'Admin Toko · Online' : 'Online');
+                        card.innerHTML =
+                            '<div class="body-card text-start padding-15">' +
+                            '  <div class="title-card-iklan margin-0 align-items-start">' +
+                            '    <div class="chat-row">' +
+                            '      <div class="chat-row-main">' +
+                            (showProductThumb
+                                ? '        <div class="image-iklan"><picture><img class="lazy img-iklan" data-src="' + esc(thumbSrc) + '" src="' + esc(thumbSrc) + '" alt="' + esc(displayTitle) + '"></picture></div>'
+                                : '        <div class="image-user"><span class="mt-toko-avatar-wrap"><img class="mt-toko-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="TAMANSATWA OFC"></span></div>') +
+                            '        <div class="margin-l-15 min-w-0">' +
+                            '          <h5><span class="chat-user-name">' + esc(thread.seller_name) + '</span><span class="chat-title-sep">&bull;</span><span class="chat-title-ad">' + esc(displayTitle) + '</span></h5>' +
+                            '          <p class="text-muted fs-13 chat-preview">' + esc(formatPreviewText(thread.last_message)) + '</p>' +
+                            '        </div>' +
+                            '      </div>' +
+                            '      <div class="chat-meta">' +
+                            '        <span class="chat-time">' + formatTime(thread.updated_at) + '</span>' +
+                            '        <span class="chat-unread">' + (isThreadRead ? 0 : Math.max(1, Number(thread.unread_count || 0))) + '</span>' +
+                            '      </div>' +
+                            '    </div>' +
+                            '  </div>' +
+                            '</div>';
+                        section.insertBefore(card, section.firstChild);
+
+                        if (isStoreThread && !prodImg && window.TS_API && typeof window.TS_API.getChatDetail === 'function') {
+                            window.TS_API.getChatDetail(thread.id).then(function (detail) {
+                                var msgs = (detail && Array.isArray(detail.messages)) ? detail.messages : [];
+                                var foundProd = null;
+                                for (var mIdx = msgs.length - 1; mIdx >= 0; mIdx -= 1) {
+                                    var parsed = extractProductCard(msgs[mIdx] && msgs[mIdx].body);
+                                    if (parsed && parsed.image) {
+                                        foundProd = parsed;
+                                        break;
+                                    }
+                                }
+                                if (!foundProd || !foundProd.image) return;
+                                var resolvedImg = resolveChatThumb(foundProd.image);
+                                var rowMain = card.querySelector('.chat-row-main');
+                                var avatarWrap = rowMain ? rowMain.querySelector('.image-user') : null;
+                                if (avatarWrap) {
+                                    var imgBox = document.createElement('div');
+                                    imgBox.className = 'image-iklan';
+                                    imgBox.innerHTML = '<picture><img class="img-iklan" src="' + esc(resolvedImg) + '" alt="' + esc(foundProd.title || 'Produk') + '"></picture>';
+                                    rowMain.replaceChild(imgBox, avatarWrap);
+                                }
+                                var titleAd = card.querySelector('.chat-title-ad');
+                                if (titleAd && foundProd.title) {
+                                    titleAd.textContent = foundProd.title;
+                                }
+                            }).catch(function () { });
+                        }
+                    });
+
+                    wrapChatItems();
+                    applyFilter(currentChatFilter);
+                    syncChatTabBadges();
+                    if (window.TSLazyLoad && typeof window.TSLazyLoad.update === 'function') {
+                        window.TSLazyLoad.update();
+                    }
+                }).catch(function () { });
+                }
+            }
+        });
+    </script>
+
+
+    <div class="modal fade ts-filter-modal transition-bottom screenFull ts-promo-banner-modal ts-notif-detail-modal"
+        id="chatNotifDetailModal" tabindex="-1" aria-labelledby="chatNotifSheetTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable ts-filter-sheet-dialog">
+            <div class="modal-content ts-filter-sheet">
+                <div class="ts-filter-sheet-handle" aria-hidden="true"></div>
+                <div class="modal-header ts-filter-sheet-header ts-promo-banner-header">
+                    <span class="ts-promo-banner-badge" id="chatNotifSheetBadge">Notifikasi</span>
+                    <button type="button" class="ts-filter-close" data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body ts-filter-sheet-body ts-promo-banner-body">
+                    <div class="ts-promo-banner-media" id="chatNotifSheetImgWrap" hidden>
+                        <img id="chatNotifSheetImg" alt=""
+                            style="width:100%;border-radius:12px;object-fit:cover;max-height:220px;">
+                    </div>
+                    <h2 class="ts-promo-banner-title" id="chatNotifSheetTitle" style="margin-top:12px;">Notifikasi</h2>
+                    <p class="ts-promo-banner-desc" id="chatNotifSheetDesc"></p>
+                </div>
+                <div class="modal-footer ts-filter-sheet-footer">
+                    <button type="button" class="ts-filter-apply is-active" id="chatNotifSheetCta">Mengerti</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

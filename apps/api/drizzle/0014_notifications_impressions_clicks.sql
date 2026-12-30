@@ -1,0 +1,2 @@
+ALTER TABLE notifications ADD COLUMN impressions_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE notifications ADD COLUMN clicks_count INTEGER NOT NULL DEFAULT 0;

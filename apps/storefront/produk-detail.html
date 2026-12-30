@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" translate="no" class="notranslate">
+
+<head>
+    <base href="/">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="content-language" content="id">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Detail Produk | TAMANSATWA</title>
+    <meta name="description" content="Lihat detail produk pet supplies di TAMANSATWA OFC.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=27">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/iklan-detail.css">
+    <style>
+        .id-price-row {
+            justify-content: space-between;
+        }
+
+        .id-spec-value.is-available {
+            color: var(--primary, #2eb872);
+            font-weight: 600;
+        }
+
+        .id-seller-other-slider .item-card-gradual .footer-card {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px;
+        }
+
+        .toko-btn-add-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            border: 0;
+            border-radius: 50%;
+            background-color: var(--ts-primary, #2eb872);
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 1;
+            padding: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+
+        .toko-btn-add-circle:active {
+            transform: scale(0.92);
+        }
+
+        .id-seller-avatar-toko-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #323232;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .id-seller-avatar--toko {
+            width: 28px !important;
+            height: 28px !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            object-fit: contain !important;
+            display: block;
+        }
+    </style>
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="TamanSatwa AI Discovery">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="id-page">
+    <div id="wrapper" class="id-wrapper">
+    <div id="content" class="id-app">
+        <header class="id-header">
+            <a href="toko.html" class="id-back" id="idBackLink" aria-label="Kembali">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <h1 class="id-header-title">Detail Produk</h1>
+            <div class="id-header-actions">
+                <a href="keranjang.html" class="id-header-btn un-header-cart" aria-label="Keranjang">
+                    <i class="ri-shopping-basket-line"></i>
+                    <span class="cart-badge" aria-hidden="true"></span>
+                </a>
+                <div class="id-header-menu-wrap">
+                    <button type="button" class="id-header-btn" id="idMoreBtn" aria-label="Menu lainnya" aria-expanded="false" aria-haspopup="menu">
+                        <i class="ri-more-2-line"></i>
+                    </button>
+                    <div class="id-header-menu" id="idHeaderMenu" role="menu" aria-hidden="true">
+                        <button type="button" class="id-header-menu-item" role="menuitem" data-menu-action="share">
+                            <i class="ri-share-forward-line"></i>
+                            <span>Share to</span>
+                        </button>
+                        <button type="button" class="id-header-menu-item" role="menuitem" data-menu-action="favorite" id="idMenuFavorite">
+                            <i class="ri-heart-3-line" id="idMenuFavoriteIcon"></i>
+                            <span id="idMenuFavoriteLabel">Favoritkan</span>
+                        </button>
+                        <button type="button" class="id-header-menu-item id-header-menu-item--danger" role="menuitem" data-menu-action="report">
+                            <i class="ri-flag-line"></i>
+                            <span>Laporkan Produk</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="id-body" id="idBody">
+            <div id="idContent"></div>
+        </main>
+    </div>
+
+    <footer class="un-bottom-navigation filter-blur id-actions-footer" id="idActions" hidden>
+        <div class="em_body_navigation border-0 id-actions-bar">
+            <button type="button" class="id-btn id-btn--chat" id="idAddCartBtn">
+                <i class="ri-shopping-basket-line" aria-hidden="true"></i>
+                <span>+ Keranjang</span>
+            </button>
+            <a href="chat.html" class="id-btn id-btn--rekber" id="idChatStoreBtn" aria-label="Chat dengan Toko">
+                <i class="ri-chat-3-line" aria-hidden="true"></i>
+            </a>
+        </div>
+    </footer>
+    </div>
+
+    <div class="id-lightbox" id="idLightbox" aria-hidden="true" hidden>
+        <button type="button" class="id-lightbox-close" id="idLightboxClose" aria-label="Tutup gambar">
+            <i class="ri-close-line"></i>
+        </button>
+        <div class="id-lightbox-counter" id="idLightboxCounter">1 / 1</div>
+        <button type="button" class="id-lightbox-nav id-lightbox-nav--prev" id="idLightboxPrev" aria-label="Gambar sebelumnya">
+            <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <button type="button" class="id-lightbox-nav id-lightbox-nav--next" id="idLightboxNext" aria-label="Gambar berikutnya">
+            <i class="ri-arrow-right-s-line"></i>
+        </button>
+        <div class="swiper id-lightbox-swiper" id="idLightboxSwiper">
+            <div class="swiper-wrapper" id="idLightboxWrapper"></div>
+        </div>
+    </div>
+
+    <div class="id-share-sheet" id="idShareSheet" aria-hidden="true">
+        <div class="id-share-sheet-backdrop" data-share-sheet-close></div>
+        <div class="id-share-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="idShareSheetTitle">
+            <div class="id-share-sheet-handle" aria-hidden="true"></div>
+            <h2 class="id-share-sheet-title" id="idShareSheetTitle">Bagikan Produk</h2>
+            <div class="id-share-ad">
+                <img class="id-share-ad-thumb" id="idShareAdThumb" src="" alt="">
+                <div class="id-share-ad-info">
+                    <h3 class="id-share-ad-name" id="idShareAdName">Nama Produk</h3>
+                    <div class="id-share-ad-price-row">
+                        <p class="id-share-ad-price" id="idShareAdPrice">Rp. 0</p>
+                    </div>
+                    <div class="id-share-ad-stats">
+                        <span><i class="ri-map-pin-line" aria-hidden="true"></i><span id="idShareAdLocation">Jakarta</span></span>
+                        <span><i class="ri-scales-3-line" aria-hidden="true"></i><span id="idShareAdUnit">1 pcs</span></span>
+                    </div>
+                </div>
+            </div>
+            <p class="id-share-options-label">Bagikan ke</p>
+            <div class="id-share-grid">
+                <button type="button" class="id-share-option" data-share-target="copy">
+                    <span class="id-share-option-icon id-share-option-icon--copy"><i class="ri-link"></i></span>
+                    <span class="id-share-option-label">Copy Link</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="facebook">
+                    <span class="id-share-option-icon id-share-option-icon--facebook"><i class="ri-facebook-fill"></i></span>
+                    <span class="id-share-option-label">Facebook</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="instagram">
+                    <span class="id-share-option-icon id-share-option-icon--instagram"><i class="ri-instagram-line"></i></span>
+                    <span class="id-share-option-label">Instagram</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="twitter">
+                    <span class="id-share-option-icon id-share-option-icon--twitter"><i class="ri-twitter-x-line"></i></span>
+                    <span class="id-share-option-label">Twitter</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="whatsapp">
+                    <span class="id-share-option-icon id-share-option-icon--whatsapp"><i class="ri-whatsapp-line"></i></span>
+                    <span class="id-share-option-label">WhatsApp</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="telegram">
+                    <span class="id-share-option-icon id-share-option-icon--telegram"><i class="ri-telegram-line"></i></span>
+                    <span class="id-share-option-label">Telegram</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="more">
+                    <span class="id-share-option-icon id-share-option-icon--more"><i class="ri-more-line"></i></span>
+                    <span class="id-share-option-label">Lainnya</span>
+                </button>
+            </div>
+            <button type="button" class="id-share-cancel" data-share-sheet-close>Batal</button>
+        </div>
+    </div>
+
+    <div class="id-share-toast" id="idShareToast" role="status" aria-live="polite"></div>
+
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js?v=2"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/ts-seo.js?v=25"></script>
+    <script src="assets/js/toko-products.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/promo-banner.js?v=30"></script>
+    <script>
+        (function () {
+            function initIdPageViewport() {
+                var root = document.documentElement;
+                var wrapper = document.getElementById('wrapper');
+                var content = document.getElementById('content');
+                var rafId = 0;
+
+                function sync() {
+                    var vv = window.visualViewport;
+                    var height = vv ? vv.height : (window.innerHeight || document.documentElement.clientHeight);
+
+                    if (!vv) {
+                        root.style.removeProperty('--id-footer-bottom');
+                        root.style.removeProperty('--id-vvh');
+                        root.style.minHeight = '';
+                        document.body.style.minHeight = '';
+                        if (wrapper) wrapper.style.minHeight = '';
+                        if (content) content.style.minHeight = '';
+                        return;
+                    }
+
+                    var visualBottom = vv.offsetTop + vv.height;
+                    var layoutBottom = window.innerHeight;
+                    var footerBottom = layoutBottom - visualBottom;
+
+                    root.style.setProperty('--id-footer-bottom', footerBottom + 'px');
+                    root.style.setProperty('--id-vvh', height + 'px');
+                    root.style.minHeight = height + 'px';
+                    document.body.style.minHeight = height + 'px';
+                    if (wrapper) wrapper.style.minHeight = height + 'px';
+                    if (content) content.style.minHeight = height + 'px';
+                }
+
+                function scheduleSync() {
+                    if (rafId) return;
+                    rafId = window.requestAnimationFrame(function () {
+                        rafId = 0;
+                        sync();
+                    });
+                }
+
+                sync();
+                window.addEventListener('resize', scheduleSync, { passive: true });
+                window.addEventListener('orientationchange', scheduleSync, { passive: true });
+                if (window.visualViewport) {
+                    window.visualViewport.addEventListener('resize', scheduleSync, { passive: true });
+                    window.visualViewport.addEventListener('scroll', scheduleSync, { passive: true });
+                }
+            }
+
+            initIdPageViewport();
+
+            if (window.TamansatwaNav && window.TamansatwaNav.initDetailBackLink) {
+                window.TamansatwaNav.initDetailBackLink('idBackLink', { fallbackHref: 'toko.html' });
+            }
+
+            function escapeHtml(text) {
+                return String(text || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatPrice(value) {
+                if (!value) return 'Rp. 0';
+                return 'Rp. ' + Number(value).toLocaleString('id-ID');
+            }
+
+            var products = window.TOKO_PRODUCTS || [];
+            var subLabels = window.TOKO_SUB_LABELS || {};
+
+            var params = new URLSearchParams(window.location.search);
+            var pathSlug = (window.location.pathname.match(/^\/produk\/([^/?#]+)/i) || [])[1];
+            var productId = params.get('id') || (pathSlug ? decodeURIComponent(pathSlug) : '') || '';
+            var product = products.find(function (p) { return p.id === productId; }) || products[0];
+
+            var contentEl = document.getElementById('idContent');
+            var actionsEl = document.getElementById('idActions');
+
+            if (!product) {
+                contentEl.innerHTML =
+                    '<div class="id-empty">' +
+                        '<p>Produk tidak ditemukan.</p>' +
+                        '<a href="toko.html">Kembali ke Toko TAMANSATWA</a>' +
+                    '</div>';
+                return;
+            }
+
+            var categoryLabel = subLabels[product.sub] || 'Pet Supplies';
+            var formattedPrice = formatPrice(product.price);
+            var unitLabel = product.unit || '1 pcs';
+            var viewsCount = 120 + ((product.likes || 50) * 2);
+
+            document.title = product.title + ' | Toko TAMANSATWA';
+            if (window.TS_SEO) {
+                var pDesc = (product.desc || ('Beli ' + product.title + ' di Toko TAMANSATWA — ' + formattedPrice)).slice(0, 160);
+                var pImg = new URL(product.image || 'images/favicon.png', window.location.href).href;
+                window.TS_SEO.updatePageMeta({ title: document.title, description: pDesc, image: pImg });
+                window.TS_SEO.setEntitySchema({
+                    '@context': 'https://schema.org',
+                    '@type': 'Product',
+                    name: product.title,
+                    description: pDesc,
+                    image: pImg,
+                    category: categoryLabel,
+                    offers: {
+                        '@type': 'Offer',
+                        priceCurrency: 'IDR',
+                        price: Number(product.price || 0),
+                        availability: (typeof product.stock === 'number' && product.stock <= 0) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+                        url: window.location.href
+                    }
+                });
+            }
+
+            var gallerySlides = '<div class="swiper-slide" data-gallery-index="0">' +
+                '<img class="id-gallery-image" src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.title) + '">' +
+            '</div>';
+
+            var specs = [
+                { label: 'Kategori', value: categoryLabel },
+                { label: 'Berat / Isi', value: unitLabel },
+                { label: 'Cabang Toko', value: 'TAMANSATWA ' + product.location },
+                { label: 'Kondisi', value: 'Baru & Original' },
+                { label: 'Pengiriman', value: 'Instan / Ambil di Toko' },
+                { label: 'Stok', value: typeof product.stock === 'number' ? (product.stock > 0 ? 'Tersedia (' + product.stock + ')' : 'Stok Habis') : 'Tersedia' }
+            ];
+
+            var specsHtml = specs.map(function (spec) {
+                var valueClass = 'id-spec-value' + (spec.label === 'Stok' && spec.value.indexOf('Tersedia') === 0 ? ' is-available' : '');
+                return '<div class="id-spec">' +
+                    '<span class="id-spec-label">' + escapeHtml(spec.label) + '</span>' +
+                    '<span class="' + valueClass + '">' + escapeHtml(spec.value) + '</span>' +
+                '</div>';
+            }).join('');
+
+            var otherProducts = products.filter(function (p) {
+                return p.id !== product.id && p.sub === product.sub;
+            }).slice(0, 6);
+
+            if (otherProducts.length < 4) {
+                otherProducts = products.filter(function (p) {
+                    return p.id !== product.id;
+                }).slice(0, 6);
+            }
+
+            var otherAdsHtml = otherProducts.map(function (item) {
+                return '<div class="swiper-slide">' +
+                    '<div class="item-card-gradual bg-transparent">' +
+                        '<a href="produk-detail.html?id=' + encodeURIComponent(item.id) + '" class="body-card">' +
+                            '<div class="cover-iklan">' +
+                                '<picture>' +
+                                    '<source data-srcset="' + escapeHtml(item.image) + '" type="image/webp">' +
+                                    '<img class="lazy img-cover" data-src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '">' +
+                                '</picture>' +
+                            '</div>' +
+                            '<div class="title-card-iklan">' +
+                                '<div class="side-one">' +
+                                    '<h2>' + escapeHtml(item.title) + '</h2>' +
+                                    '<div class="card-price">' +
+                                        '<p class="card-location">' + escapeHtml(item.unit || '') + '</p>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</a>' +
+                        '<div class="footer-card">' +
+                            '<div class="starting-bad">' +
+                                '<h4>' + formatPrice(item.price) + '</h4>' +
+                            '</div>' +
+                            '<button type="button" class="toko-btn-add-circle" data-toko-add="' + escapeHtml(item.id) + '" aria-label="Tambah ' + escapeHtml(item.title) + '"><i class="ri-add-line" aria-hidden="true"></i></button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+
+            var descParagraphs = String(product.desc || 'Produk original tersedia di TAMANSATWA OFC.')
+                .split('\n\n')
+                .map(function (para) {
+                    return '<p>' + escapeHtml(para) + '</p>';
+                }).join('');
+
+            contentEl.innerHTML =
+                '<section class="id-gallery">' +
+                    '<span class="id-gallery-badge">' + escapeHtml(categoryLabel) + '</span>' +
+                    '<button type="button" class="id-gallery-favorite" id="idFavoriteBtn" aria-label="Simpan ke favorit" aria-pressed="false">' +
+                        '<i class="ri-heart-3-line" id="idFavoriteIcon"></i>' +
+                    '</button>' +
+                    '<div class="swiper id-gallery-swiper">' +
+                        '<div class="swiper-wrapper">' + gallerySlides + '</div>' +
+                        '<div class="swiper-pagination"></div>' +
+                    '</div>' +
+                '</section>' +
+                '<div class="id-main">' +
+                    '<h2 class="id-title" id="idTitle">' + escapeHtml(product.title) + '</h2>' +
+                    '<div class="id-price-row">' +
+                        '<p class="id-price" id="idPrice">' + formattedPrice + '</p>' +
+                        '<span class="id-negotiable">' + escapeHtml(unitLabel) + '</span>' +
+                    '</div>' +
+                    '<div class="id-meta">' +
+                        '<span><i class="ri-map-pin-line"></i>' + escapeHtml(product.location) + '</span>' +
+                        '<span><i class="ri-price-tag-3-line"></i>' + escapeHtml(categoryLabel) + '</span>' +
+                        '<span><i class="ri-eye-line"></i>' + viewsCount + ' dilihat</span>' +
+                    '</div>' +
+                    '<div class="id-warning" id="idWarning" role="alert">' +
+                        '<i class="id-warning-icon ri-store-2-line" aria-hidden="true"></i>' +
+                        '<p class="id-warning-title">Info TAMANSATWA OFC</p>' +
+                        '<ul class="id-warning-list">' +
+                            '<li>Produk <strong>100% Original</strong> dari TAMANSATWA OFC (' + escapeHtml(product.location) + ').</li>' +
+                            '<li>Toko buka setiap hari pukul <strong>09.00 - 20.00 WIB</strong>.</li>' +
+                            '<li>Tersedia layanan <strong>ambil langsung di toko</strong> atau <strong>kirim instan</strong>.</li>' +
+                            '<li>Hubungi admin toko jika butuh rekomendasi pemakaian untuk anabul.</li>' +
+                        '</ul>' +
+                        '<button type="button" class="id-warning-close" id="idWarningClose" aria-label="Tutup peringatan">' +
+                            '<i class="ri-close-line" aria-hidden="true"></i>' +
+                        '</button>' +
+                    '</div>' +
+                    '<section class="id-card">' +
+                        '<h3 class="id-card-title">Deskripsi</h3>' +
+                        '<p class="id-description" id="idDescription">' + escapeHtml(product.desc || 'Produk original tersedia di TAMANSATWA OFC.') + '</p>' +
+                    '</section>' +
+                    '<section class="id-card">' +
+                        '<h3 class="id-card-title">Detail Produk</h3>' +
+                        '<div class="id-specs">' + specsHtml + '</div>' +
+                    '</section>' +
+                    '<section class="id-card id-card-seller">' +
+                        '<div class="id-card-title-row">' +
+                            '<h3 class="id-card-title">Informasi Toko</h3>' +
+                            '<span class="id-seller-member">Cabang ' + escapeHtml(product.location) + '</span>' +
+                        '</div>' +
+                        '<div class="id-seller">' +
+                            '<a href="toko.html" class="id-seller-avatar-link">' +
+                                '<span class="id-seller-avatar-wrap">' +
+                                    '<span class="id-seller-avatar-toko-wrap">' +
+                                        '<img class="lazy id-seller-avatar--toko" data-src="images/avatar/avatar-tamansatwa.svg?v=2" alt="TAMANSATWA OFC">' +
+                                    '</span>' +
+                                    '<span class="id-seller-verified-lottie" data-lottie="images/icon-verified.json" aria-label="Toko terverifikasi" role="img"></span>' +
+                                '</span>' +
+                            '</a>' +
+                            '<div class="id-seller-info">' +
+                                '<div class="id-seller-name-row">' +
+                                    '<a href="toko.html" class="id-seller-name-link">' +
+                                        '<p class="id-seller-name">TAMANSATWA OFC</p>' +
+                                    '</a>' +
+                                    '<span class="id-seller-location"><i class="ri-map-pin-line" aria-hidden="true"></i>' + escapeHtml(product.location) + '</span>' +
+                                '</div>' +
+                                '<p class="id-seller-stats">' +
+                                    '<span><strong><i class="ri-star-fill"></i> 4.9</strong></span>' +
+                                    '<span class="id-seller-stat-dot" aria-hidden="true"></span>' +
+                                    '<span class="id-seller-stat-item"><span class="id-seller-sold-count">120+</span> Terjual</span>' +
+                                    '<span class="id-seller-stat-dot" aria-hidden="true"></span>' +
+                                    '<span class="id-seller-stat-item"><span class="id-seller-sold-count">' + products.length + '</span> Produk</span>' +
+                                '</p>' +
+                            '</div>' +
+                        '</div>' +
+                    '</section>' +
+                    '<section class="unSwiper-cards id-seller-ads">' +
+                        '<div class="un-title-default">' +
+                            '<div class="text"><h2>Lihat Produk Lainnya</h2></div>' +
+                            '<div class="un-block-right">' +
+                                '<a href="toko.html" class="icon-back" aria-label="Lihat semua produk toko">' +
+                                    '<i class="ri-arrow-right-line"></i>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="content-cards-iklan margin-t-10">' +
+                            '<div class="swiper iklan-terbaru-slider id-seller-other-slider">' +
+                                '<div class="swiper-wrapper">' + otherAdsHtml + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</section>' +
+                '</div>';
+
+            actionsEl.hidden = false;
+
+            function addProductToCart(targetProduct) {
+                var itemToAdd = targetProduct || product;
+                if (!itemToAdd) return;
+                var cart = [];
+                try {
+                    var saved = JSON.parse(localStorage.getItem('tamansatwa:tokoCart') || '[]');
+                    if (Array.isArray(saved)) cart = saved;
+                } catch (e) {
+                    cart = [];
+                }
+                var existing = cart.find(function (entry) { return entry.id === itemToAdd.id; });
+                if (existing) {
+                    existing.qty = (Number(existing.qty) || 1) + 1;
+                } else {
+                    cart.push({
+                        id: itemToAdd.id,
+                        title: itemToAdd.title,
+                        price: itemToAdd.price,
+                        image: itemToAdd.image,
+                        location: itemToAdd.location,
+                        qty: 1
+                    });
+                }
+                localStorage.setItem('tamansatwa:tokoCart', JSON.stringify(cart));
+                if (window.TamansatwaCart && typeof window.TamansatwaCart.syncBadge === 'function') {
+                    window.TamansatwaCart.syncBadge();
+                }
+                if (window.TSToast && typeof window.TSToast.show === 'function') {
+                    window.TSToast.show({
+                        type: 'success',
+                        position: 'bottom',
+                        image: itemToAdd.image,
+                        title: itemToAdd.title,
+                        message: 'Berhasil ditambahkan ke keranjang',
+                        href: 'keranjang.html',
+                        actionLabel: 'Lihat',
+                        duration: 3500
+                    });
+                }
+            }
+
+            var addCartBtn = document.getElementById('idAddCartBtn');
+            if (addCartBtn) {
+                addCartBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    addProductToCart(product);
+                });
+            }
+
+            var chatStoreBtn = document.getElementById('idChatStoreBtn');
+            if (chatStoreBtn && product) {
+                var chatParams = new URLSearchParams();
+                chatParams.set('id', 'toko-' + product.id);
+                chatParams.set('title', '[TOKO] ' + product.title);
+                chatParams.set('seller', 'TAMANSATWA OFC');
+                chatParams.set('phone', '081211223344');
+                chatParams.set('image', product.image || 'images/toko/default.jpg');
+                chatParams.set('price', product.priceFormatted || ('Rp. ' + Number(product.price || 0).toLocaleString('id-ID')));
+                chatParams.set('category', 'Toko');
+                chatParams.set('location', 'Cabang Depok');
+                chatParams.set('from', 'produk-detail');
+                chatStoreBtn.href = 'chat-detail.html?' + chatParams.toString();
+            }
+
+            contentEl.addEventListener('click', function (event) {
+                var addCircleBtn = event.target.closest('.toko-btn-add-circle');
+                if (!addCircleBtn) return;
+                event.preventDefault();
+                event.stopPropagation();
+                var itemId = addCircleBtn.getAttribute('data-toko-add');
+                var found = products.find(function (p) { return p.id === itemId; });
+                if (found) {
+                    addProductToCart(found);
+                }
+            });
+
+            (function initSellerOtherAdsSlider() {
+                var selector = '.id-seller-other-slider';
+                var sliderEl = document.querySelector(selector);
+                if (!sliderEl || typeof Swiper === 'undefined') return;
+
+                function syncTitleHeights() {
+                    var titles = sliderEl.querySelectorAll('.title-card-iklan');
+                    titles.forEach(function (t) { t.style.minHeight = ''; });
+                    var maxH = 0;
+                    titles.forEach(function (t) { maxH = Math.max(maxH, t.getBoundingClientRect().height); });
+                    if (maxH > 0) {
+                        titles.forEach(function (t) { t.style.minHeight = maxH + 'px'; });
+                    }
+                }
+
+                new Swiper(selector, {
+                    slidesPerView: 'auto',
+                    spaceBetween: 20,
+                    freeMode: true,
+                    on: {
+                        init: syncTitleHeights,
+                        resize: syncTitleHeights
+                    }
+                });
+                syncTitleHeights();
+                document.addEventListener('tamansatwa:productsSynced', function (ev) {
+                var synced = (ev && ev.detail && Array.isArray(ev.detail.items)) ? ev.detail.items : (window.TOKO_PRODUCTS || []);
+                if (!synced.length) return;
+                products = synced;
+                var fresh = synced.find(function (p) { return p.id === productId || p.slug === productId; });
+                if (!fresh) return;
+                product = fresh;
+                document.title = fresh.title + ' | Toko TAMANSATWA';
+                var titleEl = document.querySelector('.id-title');
+                if (titleEl) titleEl.textContent = fresh.title;
+                var priceEl = document.querySelector('.id-price');
+                if (priceEl) priceEl.textContent = formatPrice(fresh.price);
+                var descEl = document.getElementById('idDescription');
+                if (descEl) descEl.textContent = fresh.desc || 'Produk original tersedia di TAMANSATWA OFC.';
+                var imgEl = document.querySelector('.id-gallery-image');
+                if (imgEl && fresh.image) {
+                    imgEl.setAttribute('src', fresh.image);
+                    imgEl.setAttribute('alt', fresh.title);
+                }
+                var specValues = document.querySelectorAll('.id-spec');
+                specValues.forEach(function (row) {
+                    var lbl = row.querySelector('.id-spec-label');
+                    var val = row.querySelector('.id-spec-value');
+                    if (!lbl || !val) return;
+                    if (lbl.textContent === 'Stok') {
+                        var hasStock = typeof fresh.stock !== 'number' || fresh.stock > 0;
+                        val.textContent = typeof fresh.stock === 'number'
+                            ? (fresh.stock > 0 ? 'Tersedia (' + fresh.stock + ')' : 'Stok Habis')
+                            : 'Tersedia';
+                        val.classList.toggle('is-available', hasStock);
+                    } else if (lbl.textContent === 'Berat / Isi') {
+                        val.textContent = fresh.unit || '1 pcs';
+                    } else if (lbl.textContent === 'Cabang Toko') {
+                        val.textContent = 'TAMANSATWA ' + fresh.location;
+                    }
+                });
+            });
+        })();
+
+            var warningEl = document.getElementById('idWarning');
+            var warningClose = document.getElementById('idWarningClose');
+            if (warningClose && warningEl) {
+                warningClose.addEventListener('click', function () {
+                    warningEl.classList.add('is-hidden');
+                });
+            }
+
+            if (typeof Swiper !== 'undefined') {
+                new Swiper('.id-gallery-swiper', {
+                    loop: false,
+                    speed: 400,
+                    grabCursor: true,
+                    pagination: {
+                        el: '.id-gallery-swiper .swiper-pagination',
+                        clickable: true
+                    }
+                });
+            }
+
+            if (window.TSLazyLoad) {
+                window.TSLazyLoad.update();
+            }
+
+            (function initIdSellerVerifiedLottie() {
+                var el = document.querySelector('.id-seller-verified-lottie[data-lottie]');
+                if (!el || typeof lottie === 'undefined' || el.dataset.lottieLoaded === 'true') return;
+                el.dataset.lottieLoaded = 'true';
+                lottie.loadAnimation({
+                    container: el,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: el.dataset.lottie
+                });
+                document.addEventListener('tamansatwa:productsSynced', function (ev) {
+                var synced = (ev && ev.detail && Array.isArray(ev.detail.items)) ? ev.detail.items : (window.TOKO_PRODUCTS || []);
+                if (!synced.length) return;
+                products = synced;
+                var fresh = synced.find(function (p) { return p.id === productId || p.slug === productId; });
+                if (!fresh) return;
+                product = fresh;
+                document.title = fresh.title + ' | Toko TAMANSATWA';
+                var titleEl = document.querySelector('.id-title');
+                if (titleEl) titleEl.textContent = fresh.title;
+                var priceEl = document.querySelector('.id-price');
+                if (priceEl) priceEl.textContent = formatPrice(fresh.price);
+                var descEl = document.getElementById('idDescription');
+                if (descEl) descEl.textContent = fresh.desc || 'Produk original tersedia di TAMANSATWA OFC.';
+                var imgEl = document.querySelector('.id-gallery-image');
+                if (imgEl && fresh.image) {
+                    imgEl.setAttribute('src', fresh.image);
+                    imgEl.setAttribute('alt', fresh.title);
+                }
+                var specValues = document.querySelectorAll('.id-spec');
+                specValues.forEach(function (row) {
+                    var lbl = row.querySelector('.id-spec-label');
+                    var val = row.querySelector('.id-spec-value');
+                    if (!lbl || !val) return;
+                    if (lbl.textContent === 'Stok') {
+                        var hasStock = typeof fresh.stock !== 'number' || fresh.stock > 0;
+                        val.textContent = typeof fresh.stock === 'number'
+                            ? (fresh.stock > 0 ? 'Tersedia (' + fresh.stock + ')' : 'Stok Habis')
+                            : 'Tersedia';
+                        val.classList.toggle('is-available', hasStock);
+                    } else if (lbl.textContent === 'Berat / Isi') {
+                        val.textContent = fresh.unit || '1 pcs';
+                    } else if (lbl.textContent === 'Cabang Toko') {
+                        val.textContent = 'TAMANSATWA ' + fresh.location;
+                    }
+                });
+            });
+        })();
+
+            // Lightbox
+            var lightboxEl = document.getElementById('idLightbox');
+            var lightboxWrapper = document.getElementById('idLightboxWrapper');
+            var lightboxCounter = document.getElementById('idLightboxCounter');
+            var lightboxClose = document.getElementById('idLightboxClose');
+
+            if (lightboxWrapper && lightboxEl) {
+                lightboxWrapper.innerHTML = '<div class="swiper-slide"><img class="id-lightbox-image" src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.title) + '"></div>';
+                var lightboxPrevBtn = document.getElementById('idLightboxPrev');
+                var lightboxNextBtn = document.getElementById('idLightboxNext');
+                if (lightboxPrevBtn) lightboxPrevBtn.hidden = true;
+                if (lightboxNextBtn) lightboxNextBtn.hidden = true;
+                var gallerySlideEl = contentEl.querySelector('.id-gallery-slide, .id-gallery-swiper .swiper-slide img');
+                if (gallerySlideEl) {
+                    gallerySlideEl.style.cursor = 'zoom-in';
+                    gallerySlideEl.addEventListener('click', function () {
+                        lightboxCounter.textContent = '1 / 1';
+                        lightboxEl.hidden = false;
+                        lightboxEl.setAttribute('aria-hidden', 'false');
+                        document.body.style.overflow = 'hidden';
+                    });
+                }
+                if (lightboxClose) {
+                    lightboxClose.addEventListener('click', function () {
+                        lightboxEl.hidden = true;
+                        lightboxEl.setAttribute('aria-hidden', 'true');
+                        document.body.style.overflow = '';
+                    });
+                }
+                lightboxEl.addEventListener('click', function (e) {
+                    if (e.target === lightboxEl) {
+                        lightboxEl.hidden = true;
+                        lightboxEl.setAttribute('aria-hidden', 'true');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+
+            // Header menu & Share sheet
+            var moreBtn = document.getElementById('idMoreBtn');
+            var headerMenu = document.getElementById('idHeaderMenu');
+            var menuFavoriteBtn = document.getElementById('idMenuFavorite');
+            var menuFavoriteIcon = document.getElementById('idMenuFavoriteIcon');
+            var menuFavoriteLabel = document.getElementById('idMenuFavoriteLabel');
+            var shareSheet = document.getElementById('idShareSheet');
+            var shareToast = document.getElementById('idShareToast');
+            var isFavorited = false;
+            var toastTimer = null;
+
+            function showShareToast(msg) {
+                if (!shareToast) return;
+                clearTimeout(toastTimer);
+                shareToast.textContent = msg;
+                shareToast.classList.add('is-visible');
+                toastTimer = window.setTimeout(function () {
+                    shareToast.classList.remove('is-visible');
+                }, 2200);
+            }
+
+            function closeHeaderMenu() {
+                if (!headerMenu || !moreBtn) return;
+                headerMenu.classList.remove('is-open');
+                headerMenu.setAttribute('aria-hidden', 'true');
+                moreBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            if (moreBtn && headerMenu) {
+                moreBtn.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    var nextOpen = !headerMenu.classList.contains('is-open');
+                    headerMenu.classList.toggle('is-open', nextOpen);
+                    headerMenu.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+                    moreBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+                });
+            }
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.id-header-menu-wrap')) closeHeaderMenu();
+            });
+
+            function openShareSheet() {
+                if (!shareSheet) return;
+                document.getElementById('idShareAdThumb').src = product.image;
+                document.getElementById('idShareAdName').textContent = product.title;
+                document.getElementById('idShareAdPrice').textContent = formattedPrice;
+                document.getElementById('idShareAdLocation').textContent = product.location;
+                document.getElementById('idShareAdUnit').textContent = unitLabel;
+                shareSheet.classList.add('is-open');
+                shareSheet.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeShareSheet() {
+                if (!shareSheet) return;
+                shareSheet.classList.remove('is-open');
+                shareSheet.setAttribute('aria-hidden', 'true');
+            }
+
+            if (shareSheet) {
+                shareSheet.querySelectorAll('[data-share-sheet-close]').forEach(function (el) {
+                    el.addEventListener('click', closeShareSheet);
+                });
+                shareSheet.querySelectorAll('[data-share-target]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var target = btn.getAttribute('data-share-target');
+                        var url = window.location.href;
+                        var text = product.title + ' — ' + formattedPrice;
+                        if (target === 'copy' || target === 'instagram') {
+                            if (navigator.clipboard && navigator.clipboard.writeText) {
+                                navigator.clipboard.writeText(url).then(function () {
+                                    showShareToast('Link produk berhasil disalin');
+                                });
+                            }
+                        } else if (target === 'whatsapp') {
+                            window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener,noreferrer');
+                        } else if (target === 'facebook') {
+                            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener,noreferrer');
+                        } else if (target === 'twitter') {
+                            window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+                        } else if (target === 'telegram') {
+                            window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+                        } else if (target === 'more' && navigator.share) {
+                            navigator.share({ title: product.title, text: text, url: url }).catch(function () {});
+                        }
+                    });
+                });
+            }
+
+            var favoriteBtn = document.getElementById('idFavoriteBtn');
+            var favoriteIcon = document.getElementById('idFavoriteIcon');
+
+            function toggleFavorite() {
+                isFavorited = !isFavorited;
+                if (favoriteBtn) favoriteBtn.setAttribute('aria-pressed', isFavorited ? 'true' : 'false');
+                if (favoriteIcon) favoriteIcon.className = isFavorited ? 'ri-heart-3-fill' : 'ri-heart-3-line';
+                if (menuFavoriteIcon) menuFavoriteIcon.className = isFavorited ? 'ri-heart-3-fill' : 'ri-heart-3-line';
+                if (menuFavoriteLabel) menuFavoriteLabel.textContent = isFavorited ? 'Hapus Favorit' : 'Favoritkan';
+                if (menuFavoriteBtn) menuFavoriteBtn.classList.toggle('is-active', isFavorited);
+                showShareToast(isFavorited ? 'Produk ditambahkan ke favorit' : 'Produk dihapus dari favorit');
+            }
+
+            if (favoriteBtn) {
+                favoriteBtn.addEventListener('click', toggleFavorite);
+            }
+
+            if (headerMenu) {
+                headerMenu.querySelectorAll('[data-menu-action]').forEach(function (item) {
+                    item.addEventListener('click', function () {
+                        var action = item.getAttribute('data-menu-action');
+                        closeHeaderMenu();
+                        if (action === 'share') {
+                            openShareSheet();
+                        } else if (action === 'favorite') {
+                            toggleFavorite();
+                        } else if (action === 'report') {
+                            if (window.TS_API && typeof window.TS_API.openReportModal === 'function') {
+                                window.TS_API.openReportModal({
+                                    targetType: 'Produk',
+                                    targetRef: (product && product.id) || productId || 'produk',
+                                    targetTitle: (product && (product.name || product.title)) || ''
+                                });
+                            } else if (window.TSToast) {
+                                window.TSToast.success('Laporan terkirim', 'Terima kasih. Laporan produk akan ditinjau oleh tim TAMANSATWA.');
+                            }
+                        }
+                    });
+                });
+            }
+            document.addEventListener('tamansatwa:productsSynced', function (ev) {
+                var synced = (ev && ev.detail && Array.isArray(ev.detail.items)) ? ev.detail.items : (window.TOKO_PRODUCTS || []);
+                if (!synced.length) return;
+                products = synced;
+                var fresh = synced.find(function (p) { return p.id === productId || p.slug === productId; });
+                if (!fresh) return;
+                product = fresh;
+                document.title = fresh.title + ' | Toko TAMANSATWA';
+                var titleEl = document.querySelector('.id-title');
+                if (titleEl) titleEl.textContent = fresh.title;
+                var priceEl = document.querySelector('.id-price');
+                if (priceEl) priceEl.textContent = formatPrice(fresh.price);
+                var descEl = document.getElementById('idDescription');
+                if (descEl) descEl.textContent = fresh.desc || 'Produk original tersedia di TAMANSATWA OFC.';
+                var imgEl = document.querySelector('.id-gallery-image');
+                if (imgEl && fresh.image) {
+                    imgEl.setAttribute('src', fresh.image);
+                    imgEl.setAttribute('alt', fresh.title);
+                }
+                var specValues = document.querySelectorAll('.id-spec');
+                specValues.forEach(function (row) {
+                    var lbl = row.querySelector('.id-spec-label');
+                    var val = row.querySelector('.id-spec-value');
+                    if (!lbl || !val) return;
+                    if (lbl.textContent === 'Stok') {
+                        var hasStock = typeof fresh.stock !== 'number' || fresh.stock > 0;
+                        val.textContent = typeof fresh.stock === 'number'
+                            ? (fresh.stock > 0 ? 'Tersedia (' + fresh.stock + ')' : 'Stok Habis')
+                            : 'Tersedia';
+                        val.classList.toggle('is-available', hasStock);
+                    } else if (lbl.textContent === 'Berat / Isi') {
+                        val.textContent = fresh.unit || '1 pcs';
+                    } else if (lbl.textContent === 'Cabang Toko') {
+                        val.textContent = 'TAMANSATWA ' + fresh.location;
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

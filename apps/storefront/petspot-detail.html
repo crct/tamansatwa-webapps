@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" translate="no" class="notranslate">
+
+<head>
+    <base href="/">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="content-language" content="id">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Detail Pet Spot | TAMANSATWA</title>
+    <meta name="description" content="Lihat detail toko, layanan, dan fasilitas hewan di TAMANSATWA Pet Spot.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=36">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=27">
+    <link rel="stylesheet" href="assets/css/petspot-detail.css?v=29">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="TamanSatwa AI Discovery">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="id-page">
+    <div id="wrapper" class="id-wrapper">
+        <div id="content" class="id-app">
+            <header class="id-header">
+                <a href="index.html" class="id-back" id="psBackLink" aria-label="Kembali">
+                    <i class="ri-arrow-left-line"></i>
+                </a>
+                <h1 class="id-header-title">Detail Pet Spot</h1>
+                <div class="id-header-actions">
+                    <div class="id-header-menu-wrap">
+                        <button type="button" class="id-header-btn" id="psMoreBtn" aria-label="Menu lainnya" aria-expanded="false" aria-haspopup="menu">
+                            <i class="ri-more-2-line"></i>
+                        </button>
+                        <div class="id-header-menu" id="psHeaderMenu" role="menu" aria-hidden="true">
+                            <button type="button" class="id-header-menu-item" role="menuitem" data-menu-action="share">
+                                <i class="ri-share-forward-line"></i>
+                                <span>Share to</span>
+                            </button>
+                            <button type="button" class="id-header-menu-item" role="menuitem" data-menu-action="favorite" id="psMenuFavorite">
+                                <i class="ri-heart-3-line" id="psMenuFavoriteIcon"></i>
+                                <span id="psMenuFavoriteLabel">Favoritkan</span>
+                            </button>
+                            <button type="button" class="id-header-menu-item id-header-menu-item--danger" role="menuitem" data-menu-action="report">
+                                <i class="ri-flag-line"></i>
+                                <span>Laporkan Pet Spot</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="id-body" id="psBody">
+                <div id="psContent"></div>
+            </main>
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur id-actions-footer" id="psActions" hidden>
+            <div class="em_body_navigation border-0 id-actions-bar">
+                <a href="#" class="id-btn id-btn--chat" id="psChatBtn">
+                    <i class="ri-chat-3-line"></i>
+                    <span id="psChatLabel">Chat</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="id-lightbox" id="psLightbox" aria-hidden="true" hidden>
+        <button type="button" class="id-lightbox-close" id="psLightboxClose" aria-label="Tutup gambar">
+            <i class="ri-close-line"></i>
+        </button>
+        <div class="id-lightbox-counter" id="psLightboxCounter">1 / 3</div>
+        <button type="button" class="id-lightbox-nav id-lightbox-nav--prev" id="psLightboxPrev" aria-label="Gambar sebelumnya">
+            <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <button type="button" class="id-lightbox-nav id-lightbox-nav--next" id="psLightboxNext" aria-label="Gambar berikutnya">
+            <i class="ri-arrow-right-s-line"></i>
+        </button>
+        <div class="swiper id-lightbox-swiper" id="psLightboxSwiper">
+            <div class="swiper-wrapper" id="psLightboxWrapper"></div>
+        </div>
+    </div>
+
+    <div class="id-share-sheet" id="psShareSheet" aria-hidden="true">
+        <div class="id-share-sheet-backdrop" data-share-sheet-close></div>
+        <div class="id-share-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="psShareSheetTitle">
+            <div class="id-share-sheet-handle" aria-hidden="true"></div>
+            <h2 class="id-share-sheet-title" id="psShareSheetTitle">Bagikan Pet Spot</h2>
+            <div class="id-share-ad">
+                <img class="id-share-ad-thumb" id="psShareThumb" src="" alt="">
+                <div class="id-share-ad-info">
+                    <h3 class="id-share-ad-name" id="psShareName">Nama Pet Spot</h3>
+                    <div class="id-share-ad-price-row">
+                        <p class="id-share-ad-price" id="psShareRating">4.8</p>
+                    </div>
+                    <div class="id-share-ad-stats">
+                        <span><i class="ri-map-pin-line" aria-hidden="true"></i><span id="psShareLocation">Jakarta</span></span>
+                        <span><i class="ri-time-line" aria-hidden="true"></i><span id="psShareHours">09.00 – 21.00</span></span>
+                        <span><i class="ri-heart-3-line" aria-hidden="true"></i><span id="psShareLikes">0 suka</span></span>
+                    </div>
+                </div>
+            </div>
+            <p class="id-share-options-label">Bagikan ke</p>
+            <div class="id-share-grid">
+                <button type="button" class="id-share-option" data-share-target="copy">
+                    <span class="id-share-option-icon id-share-option-icon--copy"><i class="ri-link"></i></span>
+                    <span class="id-share-option-label">Copy Link</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="whatsapp">
+                    <span class="id-share-option-icon id-share-option-icon--whatsapp"><i class="ri-whatsapp-line"></i></span>
+                    <span class="id-share-option-label">WhatsApp</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="telegram">
+                    <span class="id-share-option-icon id-share-option-icon--telegram"><i class="ri-telegram-line"></i></span>
+                    <span class="id-share-option-label">Telegram</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="more">
+                    <span class="id-share-option-icon id-share-option-icon--more"><i class="ri-more-line"></i></span>
+                    <span class="id-share-option-label">Lainnya</span>
+                </button>
+            </div>
+            <button type="button" class="id-share-cancel" data-share-sheet-close>Batal</button>
+        </div>
+    </div>
+
+    <div class="ps-claim-sheet" id="psClaimSheet" aria-hidden="true" hidden>
+        <div class="ps-claim-sheet-backdrop" data-claim-sheet-close></div>
+        <div class="ps-claim-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="psClaimSheetTitle">
+            <div class="id-share-sheet-handle" aria-hidden="true"></div>
+            <div class="ps-claim-sheet-head">
+                <div>
+                    <span class="ps-claim-sheet-kicker">Verifikasi Pemilik Bisnis</span>
+                    <h2 class="ps-claim-sheet-title" id="psClaimSheetTitle">Claim Petspot</h2>
+                </div>
+                <button type="button" class="ps-claim-sheet-close" data-claim-sheet-close aria-label="Tutup">
+                    <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="ps-claim-spot-card">
+                <img class="ps-claim-spot-thumb" id="psClaimThumb" src="" alt="">
+                <div class="ps-claim-spot-info">
+                    <strong class="ps-claim-spot-name" id="psClaimSpotName">Nama Pet Spot</strong>
+                    <span class="ps-claim-spot-meta" id="psClaimSpotMeta">Pet Spot · Indonesia</span>
+                </div>
+            </div>
+            <div id="psClaimAuthGate" class="ps-claim-auth-gate" hidden>
+                <div class="ps-claim-auth-icon"><i class="ri-user-received-line" aria-hidden="true"></i></div>
+                <h3>Masuk / Daftar Akun Terlebih Dahulu</h3>
+                <p>Hanya pengguna terdaftar di TAMANSATWA yang dapat mengajukan klaim kepemilikan Pet Spot.</p>
+                <div class="ps-claim-actions">
+                    <button type="button" class="ps-claim-btn-cancel" data-claim-sheet-close>Batal</button>
+                    <a href="login-register.html" class="ps-claim-btn-submit" style="text-decoration:none;">
+                        <i class="ri-login-box-line" aria-hidden="true"></i>
+                        <span>Masuk / Daftar</span>
+                    </a>
+                </div>
+            </div>
+            <form id="psClaimForm" class="ps-claim-form">
+                <div class="ps-claim-user-chip">
+                    <i class="ri-user-check-line" aria-hidden="true"></i>
+                    <span>Akun Terdaftar: <strong id="psClaimUserName">Member TAMANSATWA</strong></span>
+                </div>
+                <div class="ps-claim-field">
+                    <label for="psClaimEmail">Alamat Email <span>*</span></label>
+                    <input type="email" id="psClaimEmail" required placeholder="nama@bisnis.com">
+                </div>
+                <div class="ps-claim-field">
+                    <label for="psClaimWa">Nomor WhatsApp <span>*</span></label>
+                    <input type="tel" id="psClaimWa" required placeholder="0812xxxxxxxx">
+                </div>
+                <div class="ps-claim-field">
+                    <label for="psClaimPhotoInput">Foto Petspot (Bukti Lokasi / Usaha) <span>*</span></label>
+                    <label class="ps-claim-upload-box" for="psClaimPhotoInput">
+                        <img id="psClaimPhotoPreview" src="" alt="" hidden>
+                        <div id="psClaimPhotoPlaceholder" class="ps-claim-upload-placeholder">
+                            <i class="ri-image-add-line" aria-hidden="true"></i>
+                            <span>Pilih atau ambil foto Petspot</span>
+                        </div>
+                    </label>
+                    <input type="file" id="psClaimPhotoInput" accept="image/*" hidden>
+                </div>
+                <div class="ps-claim-actions">
+                    <button type="button" class="ps-claim-btn-cancel" data-claim-sheet-close>Batal</button>
+                    <button type="submit" class="ps-claim-btn-submit" id="psClaimSubmitBtn">
+                        <i class="ri-shield-check-line" aria-hidden="true"></i>
+                        <span>Ajukan Klaim</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="id-share-toast" id="psShareToast" role="status" aria-live="polite"></div>
+
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/ts-seo.js?v=25"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/promo-banner.js?v=30"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="assets/js/petspot-brand-cover.js?v=36"></script></script></script>
+    <script src="assets/js/petspot-detail.js?v=32"></script>
+</body>
+
+</html>

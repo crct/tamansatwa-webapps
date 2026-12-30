@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Keranjang Belanja | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <link rel="stylesheet" href="assets/css/mytransaction.css">
+    <script src="assets/js/theme-init.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <style>
+        .kr-main {
+            padding: 0 0 32px;
+            min-height: calc(100dvh - 64px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #krCartSection.kr-section--empty {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 !important;
+        }
+
+        .kr-card > .body-card.text-start {
+            border: 1px solid var(--gray-200);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .kr-card > .footer-card.mt-toko-cart-footer {
+            border: 1px solid var(--gray-200);
+            border-top: 0;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .kr-empty {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px 20px;
+            gap: 12px;
+            margin: auto;
+        }
+
+        .kr-empty-lottie {
+            width: 72px;
+            height: 72px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kr-empty h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+        }
+
+        .kr-empty p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--secondary, rgba(255, 255, 255, 0.6));
+            max-width: 260px;
+        }
+
+        .kr-empty-cta {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 12px;
+            background: #2eb872;
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div id="wrapper">
+        <div id="content">
+            <header class="default heade-sticky header-detail">
+                <div class="un-title-page go-back">
+                    <a href="toko.html" class="icon" id="krBackBtn" aria-label="Kembali">
+                        <i class="ri-arrow-drop-left-line"></i>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="un-title-page">
+                        <h1>Keranjang Belanja</h1>
+                    </div>
+                </div>
+                <div class="un-block-right header-relative">
+                    <div class="btn-like-click shape-box">
+                        <div class="btnLike">
+                            <a href="toko.html" aria-label="Belanja Lagi di Toko" title="Belanja Lagi">
+                                <div class="icon-inside">
+                                    <i class="ri-store-2-line"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <main class="kr-main">
+                <section class="un-section-seller margin-y-20 mt-10" id="krCartSection"></section>
+            </main>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            var TOKO_CART_KEY = 'tamansatwa:tokoCart';
+            var section = document.getElementById('krCartSection');
+            var backBtn = document.getElementById('krBackBtn');
+
+            if (backBtn) {
+                backBtn.addEventListener('click', function (event) {
+                    var ref = document.referrer || '';
+                    var isCheckoutRef = /\/(keranjang|payment|payment-qris|payment-ewallet|payment-transfer|mytransaction)\.html(\?|#|$)/i.test(ref);
+                    var isSameOrigin = false;
+                    try {
+                        isSameOrigin = Boolean(ref && new URL(ref, window.location.href).origin === window.location.origin);
+                    } catch (e) {
+                        isSameOrigin = false;
+                    }
+                    if (isSameOrigin && !isCheckoutRef && window.history.length > 1) {
+                        event.preventDefault();
+                        window.history.back();
+                        return;
+                    }
+                    event.preventDefault();
+                    window.location.href = 'toko.html';
+                });
+            }
+
+            function escapeHtml(text) {
+                return String(text || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatRp(num) {
+                return 'Rp. ' + Math.max(0, Number(num) || 0).toLocaleString('id-ID');
+            }
+
+            function getTokoCart() {
+                try {
+                    var parsed = JSON.parse(localStorage.getItem(TOKO_CART_KEY) || '[]');
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveTokoCart(items) {
+                try {
+                    if (items.length) {
+                        localStorage.setItem(TOKO_CART_KEY, JSON.stringify(items));
+                    } else {
+                        localStorage.removeItem(TOKO_CART_KEY);
+                    }
+                } catch (e) { }
+                if (window.TamansatwaCart && typeof window.TamansatwaCart.syncBadge === 'function') {
+                    window.TamansatwaCart.syncBadge();
+                }
+            }
+
+            function renderCart() {
+                if (!section) return;
+                var cart = getTokoCart();
+                if (!cart.length) {
+                    section.classList.add('kr-section--empty');
+                    section.innerHTML =
+                        '<div class="kr-empty">' +
+                            '<div class="category-menu-lottie kr-empty-lottie" data-lottie="images/icon-animal/icon-ayam-B.json" aria-hidden="true"></div>' +
+                            '<h2>Keranjang masih kosong</h2>' +
+                            '<p>Tambahkan produk kebutuhan satwa kesayanganmu dari Toko TAMANSATWA.</p>' +
+                            '<a href="toko.html" class="kr-empty-cta"><i class="ri-store-2-line" aria-hidden="true"></i> Lihat Produk Toko</a>' +
+                        '</div>';
+                    var lottieEl = section.querySelector('.kr-empty-lottie[data-lottie]');
+                    if (lottieEl && typeof lottie !== 'undefined') {
+                        lottieEl.dataset.lottieLoaded = 'true';
+                        var emptyAnim = lottie.loadAnimation({
+                            container: lottieEl,
+                            renderer: 'svg',
+                            loop: true,
+                            autoplay: true,
+                            path: lottieEl.getAttribute('data-lottie')
+                        });
+                        if (emptyAnim && typeof emptyAnim.addEventListener === 'function') {
+                            emptyAnim.addEventListener('DOMLoaded', function () {
+                                if (typeof window.applyCategoryMenuLottieDarkStrokes === 'function') {
+                                    window.applyCategoryMenuLottieDarkStrokes(lottieEl);
+                                }
+                            });
+                        }
+                    }
+                    return;
+                }
+
+                section.classList.remove('kr-section--empty');
+                var totalQty = 0;
+                var totalPrice = 0;
+                var itemsHtml = cart.map(function (item) {
+                    var qty = Math.max(1, Number(item.qty) || 1);
+                    var price = Number(item.price) || 0;
+                    var subtotal = price * qty;
+                    totalQty += qty;
+                    totalPrice += subtotal;
+
+                    return '<div class="mt-toko-cart-item" data-toko-id="' + escapeHtml(item.id) + '">' +
+                        '<a href="produk-detail.html?id=' + encodeURIComponent(item.id) + '">' +
+                            '<img class="mt-toko-cart-thumb" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '">' +
+                        '</a>' +
+                        '<div class="mt-toko-cart-info">' +
+                            '<a href="produk-detail.html?id=' + encodeURIComponent(item.id) + '" class="mt-toko-cart-title">' + escapeHtml(item.title) + '</a>' +
+                            '<div class="mt-toko-cart-bottom">' +
+                                '<div class="mt-toko-cart-prices">' +
+                                    '<p class="mt-toko-cart-unit-price">' + formatRp(price) + ' &times; ' + qty + '</p>' +
+                                    '<p class="mt-toko-cart-subtotal">' + formatRp(subtotal) + '</p>' +
+                                '</div>' +
+                                '<div class="mt-toko-qty-ctrl">' +
+                                    '<button type="button" class="mt-toko-qty-btn mt-toko-qty-btn--min" data-toko-dec="' + escapeHtml(item.id) + '" aria-label="Kurangi jumlah">' +
+                                        '<i class="ri-subtract-line" aria-hidden="true"></i>' +
+                                    '</button>' +
+                                    '<span class="mt-toko-qty-val">' + qty + '</span>' +
+                                    '<button type="button" class="mt-toko-qty-btn" data-toko-inc="' + escapeHtml(item.id) + '" aria-label="Tambah jumlah">' +
+                                        '<i class="ri-add-line" aria-hidden="true"></i>' +
+                                    '</button>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+
+                section.innerHTML =
+                    '<div class="item-card-gradual bg-transparent margin-10 mt-0 kr-card">' +
+                        '<div class="body-card text-start">' +
+                            '<div class="title-card-iklan margin-0 align-items-start">' +
+                                '<div class="side-one d-flex align-items-center justify-content-start">' +
+                                    '<div class="image-user">' +
+                                        '<span class="mt-toko-avatar-wrap">' +
+                                            '<img class="mt-toko-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="TAMANSATWA OFC">' +
+                                        '</span>' +
+                                    '</div>' +
+                                    '<div class="margin-l-15">' +
+                                        '<h3>TAMANSATWA OFC</h3>' +
+                                        '<p class="text-success fs-13 mb-0">Produk : ' + totalQty + ' Item</p>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<button type="button" class="mt-toko-qty-btn mt-toko-qty-btn--min" data-toko-clear="1" aria-label="Kosongkan keranjang" title="Kosongkan keranjang">' +
+                                    '<i class="ri-delete-bin-6-line" aria-hidden="true"></i>' +
+                                '</button>' +
+                            '</div>' +
+                            '<div class="mt-toko-cart-list">' + itemsHtml + '</div>' +
+                        '</div>' +
+                        '<div class="footer-card mt-toko-cart-footer">' +
+                            '<div>' +
+                                '<p class="mt-toko-cart-total-label">Total Harga (' + totalQty + ' pcs)</p>' +
+                                '<p class="mt-toko-cart-total-val">' + formatRp(totalPrice) + '</p>' +
+                            '</div>' +
+                            '<button type="button" class="mt-toko-buy-btn" id="krCheckoutBtn">Checkout</button>' +
+                        '</div>' +
+                    '</div>';
+            }
+
+            if (section) {
+                section.addEventListener('click', function (event) {
+                    if (event.target.closest('[data-toko-clear]')) {
+                        event.preventDefault();
+                        saveTokoCart([]);
+                        renderCart();
+                        if (window.TSToast) {
+                            window.TSToast.success('Keranjang dikosongkan', 'Semua produk telah dihapus dari keranjang.');
+                        }
+                        return;
+                    }
+
+                    if (event.target.closest('#krCheckoutBtn')) {
+                        event.preventDefault();
+                        var tokoCart = getTokoCart();
+                        if (!tokoCart.length) return;
+                        var tamansatwaPayload = {
+                            restaurant: {
+                                name: 'TAMANSATWA OFC',
+                                source: 'keranjang.html',
+                                logo: 'images/avatar/avatar-tamansatwa.svg'
+                            },
+                            orderId: 'TS-' + String(Date.now()).slice(-6),
+                            createdAt: new Date().toISOString(),
+                            items: tokoCart.map(function (it) {
+                                return {
+                                    id: it.id,
+                                    name: it.title,
+                                    price: Number(it.price) || 0,
+                                    qty: Math.max(1, Number(it.qty) || 1),
+                                    image: it.image,
+                                    location: it.location || 'Jakarta'
+                                };
+                            }),
+                            shippingMethod: 'pickup',
+                            shippingFee: 0,
+                            shippingLabel: 'Ambil di Toko',
+                            secureTransaction: false,
+                            paymentMethod: 'QRIS'
+                        };
+                        localStorage.setItem('tamansatwaCart', JSON.stringify(tamansatwaPayload));
+                        localStorage.removeItem('pelnigoCart');
+                        window.location.href = 'payment.html';
+                        return;
+                    }
+
+                    var incBtn = event.target.closest('[data-toko-inc]');
+                    var decBtn = event.target.closest('[data-toko-dec]');
+                    if (!incBtn && !decBtn) return;
+
+                    event.preventDefault();
+                    var id = (incBtn || decBtn).getAttribute(incBtn ? 'data-toko-inc' : 'data-toko-dec');
+                    var cart = getTokoCart();
+                    var idx = cart.findIndex(function (entry) { return entry.id === id; });
+                    if (idx === -1) return;
+
+                    var curQty = Number(cart[idx].qty) || 1;
+                    if (incBtn) {
+                        cart[idx].qty = curQty + 1;
+                    } else if (curQty > 1) {
+                        cart[idx].qty = curQty - 1;
+                    } else {
+                        cart.splice(idx, 1);
+                    }
+                    saveTokoCart(cart);
+                    renderCart();
+                });
+            }
+
+            window.addEventListener('ts:cart-updated', renderCart);
+            renderCart();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34">
+    <title>Edit Iklan | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description" content="Edit iklan hewan, tanaman, atau perlengkapan kamu di TAMANSATWA. Perbarui kategori, detail, harga, dan foto iklan yang sudah tayang.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/pasang-iklan.css">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="pi-page">
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div class="pi-app">
+        <header class="pi-header">
+            <a href="user.html" class="pi-back" aria-label="Kembali ke profil">
+                <i class="ri-arrow-left-line" aria-hidden="true"></i>
+            </a>
+            <h1 class="pi-header-title">Edit Iklan</h1>
+        </header>
+
+        <main class="pi-body">
+            <div class="pi-intro">
+                <div class="pi-intro-icon" aria-hidden="true">
+                    <i class="ri-pencil-line"></i>
+                </div>
+                <div>
+                    <h2 class="pi-intro-title">Perbarui iklan kamu</h2>
+                    <p class="pi-intro-text">Ubah kategori, detail, harga, atau foto iklan yang sudah tayang. Pastikan informasi tetap akurat dan terbaru.</p>
+                </div>
+            </div>
+
+            <form id="piForm" novalidate>
+                <section class="pi-section" aria-labelledby="piSectionCategory">
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">1</span>
+                        <h2 class="pi-section-title" id="piSectionCategory">Kategori Iklan</h2>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="piItemType">Pilih Item yang Dijual <span class="pi-required">*</span></label>
+                        <div class="pi-select-wrap">
+                            <select class="pi-select" id="piItemType" name="itemType" required>
+                                <option value="">Pilih Item</option>
+                            </select>
+                            <i class="ri-arrow-down-s-line pi-select-chevron" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="piType">Pilih Kategori <span class="pi-required">*</span></label>
+                        <div class="pi-select-wrap">
+                            <select class="pi-select" id="piType" name="type" required disabled>
+                                <option value="">Pilih Kategori</option>
+                            </select>
+                            <i class="ri-arrow-down-s-line pi-select-chevron" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="piJenis">Pilih Jenis <span class="pi-required">*</span></label>
+                        <div class="pi-select-wrap">
+                            <select class="pi-select" id="piJenis" name="jenis" required disabled>
+                                <option value="">Pilih Jenis</option>
+                            </select>
+                            <i class="ri-arrow-down-s-line pi-select-chevron" aria-hidden="true"></i>
+                        </div>
+                        <p class="pi-hint">Pilih item dan kategori terlebih dahulu untuk menampilkan jenis.</p>
+                    </div>
+
+                    <div class="pi-field" id="piVarietasField" hidden>
+                        <label class="pi-label" for="piVarietas">Pilih Varietas <span class="pi-required">*</span></label>
+                        <div class="pi-select-wrap">
+                            <select class="pi-select" id="piVarietas" name="varietas" disabled>
+                                <option value="">Pilih Varietas</option>
+                            </select>
+                            <i class="ri-arrow-down-s-line pi-select-chevron" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div id="piCategorySummary" class="pi-category-summary" hidden></div>
+                </section>
+
+                <section class="pi-section" id="piDetailSection" aria-labelledby="piSectionDetail" hidden>
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">2</span>
+                        <h2 class="pi-section-title" id="piSectionDetail">Spesifikasi Item</h2>
+                    </div>
+
+                    <div id="piDynamicFields"></div>
+                </section>
+
+                <section class="pi-section" id="piInfoSection" aria-labelledby="piSectionInfo" hidden>
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">3</span>
+                        <h2 class="pi-section-title" id="piSectionInfo">Informasi Iklan</h2>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="piTitle">Judul Iklan <span class="pi-required">*</span></label>
+                        <input type="text" class="pi-input" id="piTitle" name="title" required maxlength="120" placeholder="Contoh: Kucing BSH Silver Tabby Sehat & Jinak">
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="piPrice">Harga (Rp) <span class="pi-required">*</span></label>
+                        <input type="text" class="pi-input" id="piPrice" name="price" required inputmode="numeric" placeholder="0">
+                    </div>
+
+                    <div class="pi-check-row">
+                        <input type="checkbox" id="piNegotiable" name="negotiable">
+                        <label for="piNegotiable">Harga bisa nego</label>
+                    </div>
+
+                    <div class="pi-field pi-field--spaced-top">
+                        <label class="pi-label" id="piLocationLabel">Lokasi Iklan</label>
+                        <div class="pi-location-readonly" aria-labelledby="piLocationLabel">
+                            <i class="ri-map-pin-line" aria-hidden="true"></i>
+                            <span id="piLocationText">Jakarta Selatan</span>
+                        </div>
+                        <input type="hidden" id="piLocation" name="location" value="Jakarta Selatan">
+                        <p class="pi-hint">Lokasi diambil dari profil kamu. <a href="user.html">Ubah di Profil</a></p>
+                    </div>
+
+                    <div class="pi-field">
+                        <label class="pi-label" for="piDescription">Deskripsi <span class="pi-required">*</span></label>
+                        <textarea class="pi-textarea" id="piDescription" name="description" required placeholder="Jelaskan kondisi, riwayat perawatan, keunikan produk, dan info penting lainnya..."></textarea>
+                        <p class="pi-hint">Semakin detail, semakin mudah pembeli memutuskan.</p>
+                    </div>
+                </section>
+
+                <section class="pi-section" aria-labelledby="piSectionVideo">
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">4</span>
+                        <h2 class="pi-section-title" id="piSectionVideo">Video Iklan</h2>
+                    </div>
+
+                    <div class="pi-video-upload" id="piVideoUpload"></div>
+                    <input type="file" id="piVideoInput" accept="video/mp4,video/quicktime,video/webm,video/*" hidden>
+
+                    <div class="pi-photo-meta">
+                        <span class="pi-photo-count" id="piVideoStatus">Belum ada video</span>
+                        <span class="pi-hint">Format · MP4-MOV · maks. 50 MB</span>
+                    </div>
+                </section>
+
+                <section class="pi-section" aria-labelledby="piSectionPhoto">
+                    <div class="pi-section-head">
+                        <span class="pi-section-step">5</span>
+                        <h2 class="pi-section-title" id="piSectionPhoto">Foto Iklan</h2>
+                    </div>
+
+                    <div class="pi-photo-grid" id="piPhotoGrid"></div>
+                    <input type="file" id="piPhotoInput" accept="image/*" multiple hidden>
+
+                    <div class="pi-photo-meta">
+                        <span class="pi-photo-count" id="piPhotoCount">0 / 6 foto</span>
+                        <span class="pi-hint">Foto pertama menjadi cover iklan</span>
+                    </div>
+                </section>
+            </form>
+        </main>
+
+        <footer class="pi-footer">
+            <button type="submit" class="pi-submit" form="piForm">
+                <i class="ri-save-3-line" aria-hidden="true"></i>
+                Simpan Perubahan
+            </button>
+        </footer>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/listings-feed.js"></script>
+    <script src="assets/js/pasang-iklan-form.js?v=7"></script>
+    <script src="assets/js/edit-iklan-data.js"></script>
+    <script src="assets/js/edit-iklan.js?v=3"></script>
+</body>
+
+</html>

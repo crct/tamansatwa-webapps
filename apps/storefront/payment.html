@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <!-- <meta name="theme-color" content="#ffffff"> -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Pembayaran | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description" content="Selesaikan pembayaran pembelian hewan dan tanaman di TAMANSATWA dengan aman. Tersedia transfer bank, virtual account, e-wallet, QRIS, dan metode pembayaran terpercaya lainnya.">
+    <meta name="keywords" content="pembayaran TAMANSATWA, checkout hewan, checkout tanaman, QRIS, e-wallet, transfer bank, beli hewan online, beli tanaman online" />
+    <meta name="author" content="TAMANSATWA">
+    <meta name="publisher" content="TAMANSATWA">
+    <meta name="copyright" content="TAMANSATWA">
+    <meta name="language" content="Indonesian">
+    <meta name="geo.region" content="ID">
+    <meta name="robots" content="noindex, follow">
+    <meta name="abstract" content="Halaman pembayaran transaksi marketplace hewan dan tanaman TAMANSATWA.">
+    <meta name="topic" content="Pembayaran e-commerce hewan dan tanaman">
+    <meta name="summary" content="Checkout aman untuk pembelian hewan, tanaman, dan perlengkapannya di TAMANSATWA.">
+    <meta name="classification" content="E-commerce, Pembayaran, Checkout">
+    <meta name="apple-mobile-web-app-title" content="TAMANSATWA">
+    <meta name="application-name" content="TAMANSATWA">
+    <link rel="canonical" href="https://tamansatwa.com/payment.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TAMANSATWA">
+    <meta property="og:title" content="Pembayaran | TAMANSATWA">
+    <meta property="og:description" content="Bayar pesanan hewan dan tanaman Anda dengan metode pembayaran aman di TAMANSATWA.">
+    <meta property="og:image" content="https://tamansatwa.com/images/favicon.png">
+    <meta property="og:url" content="https://tamansatwa.com/payment.html">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Pembayaran | TAMANSATWA">
+    <meta name="twitter:description" content="Checkout aman marketplace hewan dan tanaman Indonesia.">
+    <meta name="twitter:image" content="https://tamansatwa.com/images/favicon.png">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <!-- IOS SUPPORT -->
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/vendors/zuck_stories/zuck.min.css">
+    <!-- Font -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="assets/css/edit-profil.css">
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <script src="assets/js/theme-init.js"></script>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+    <!-- ===================================
+      START LOADER PAGE
+    ==================================== -->
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <!-- START WRAPPER -->
+    <div id="wrapper">
+        <!-- START CONTENT -->
+        <div id="content">
+
+            <!-- HEADER -->
+            <header class="default heade-sticky header-detail">
+                <div class="un-title-page go-back">
+                    <a href="keranjang.html" class="icon" id="payment-back-link">
+                        <i class="ri-arrow-drop-left-line"></i>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="un-title-page">
+                        <h1>Pesanan Pembayaran</h1>
+                    </div>
+                </div>
+                <div class="un-block-right header-relative">
+                    <div class="btn-like-click shape-box">
+                        <div class="btnLike">
+                            <a href="mytransaction.html" aria-label="Transaksi">
+                                <div class="icon-inside">
+                                    <i class="ri-calendar-schedule-line"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- HEADER -->
+
+            <!-- SPACE STICKY -->
+            <div class="space-sticky"></div>
+            <!-- SPACE STICKY -->
+
+            <!-- CART ORDER -->
+            <section class="un-section-seller margin-y-20 mt-10">
+
+                <div class="item-card-gradual bg-transparent margin-10 mt-0" data-order-status="ongoing" id="payment-order-card">
+                     <div class="body-card text-start">
+                         <div class="title-card-iklan margin-0 align-items-start">
+                             <div class="side-one d-flex align-items-center justify-content-start">
+                                 <div class="image-user">
+                                     <div id="payment-restaurant-logo" data-lottie="images/icon-resto.json" aria-hidden="true"></div>
+                                 </div>
+                                 <div class="margin-l-15">
+                                     <h3 id="payment-restaurant-name">Tamansatwa Pet Shop</h3>
+                                     <p class="text-warning fs-13">Menunggu Pembayaran</p>
+                                 </div>
+                             </div>
+                             <div class="btn-like-click fave-product">
+                                 <div class="btnLike">
+                                     <i class="ri-more-2-line"></i>
+                                 </div>
+                             </div>
+                         </div>
+ 
+                         <div class="info-cart payment-order-meta-grid margin-t-10">
+                             <div class="info-cart-list">
+                                 <div>
+                                     <p>ID Pesanan :</p>
+                                     <h4 id="payment-order-id">-</h4>
+                                 </div>
+                             </div>
+                             <div class="info-cart-list">
+                                 <div>
+                                     <p>Date :</p>
+                                     <h4 id="payment-order-date">-</h4>
+                                 </div>
+                             </div>
+                             <div class="info-cart-list">
+                                 <div>
+                                     <p>Total Produk :</p>
+                                     <h4 class="total-price" id="totalOrderAmount">Rp. 0</h4>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+ 
+                     <div id="payment-cart-items"></div>
+ 
+                 </div>
+ 
+ 
+             </section>
+             <!-- CART ORDER -->
+
+            <!-- BORDER -->
+            <div class="border-sections-home"></div>
+            <!-- BORDER -->
+
+            <!-- ALAMAT PENGIRIMAN -->
+            <section class="un-section-seller margin-y-20" id="payment-recipient-section">
+                <div class="un-title-default">
+                    <div class="text">
+                        <h2>Alamat Pengiriman</h2>
+                        <p>Tentukan titik lokasi terlebih dahulu untuk menghitung ongkir</p>
+                    </div>
+                </div>
+                <div class="item-card-gradual bg-transparent margin-15" id="payment-recipient-card">
+                    <div class="body-card payment-recipient-card text-start">
+                        <div class="payment-recipient-field">
+                            <label class="payment-recipient-label" for="paymentRecipientName">Nama Penerima</label>
+                            <input type="text" class="payment-recipient-input" id="paymentRecipientName" placeholder="Masukkan nama lengkap penerima" autocomplete="name">
+                        </div>
+                        <div class="payment-recipient-field">
+                            <label class="payment-recipient-label" for="paymentRecipientPhone">No. WhatsApp / HP</label>
+                            <input type="tel" class="payment-recipient-input" id="paymentRecipientPhone" placeholder="Contoh: 081234567890" inputmode="numeric" autocomplete="tel">
+                        </div>
+                        <div class="payment-recipient-field" id="paymentRecipientAddressWrap">
+                            <div class="ep-label-row">
+                                <label class="payment-recipient-label" for="paymentRecipientAddress">Alamat Pengiriman</label>
+                                <button type="button" class="ep-map-open" id="paymentMapOpen">
+                                    <i class="ri-map-pin-2-line" aria-hidden="true"></i>
+                                    <span>Pilih di Peta</span>
+                                </button>
+                            </div>
+                            <textarea class="payment-recipient-input" id="paymentRecipientAddress" rows="2" placeholder="Nama jalan, nomor rumah, kecamatan, kota, dan kode pos"></textarea>
+                            <input type="hidden" id="paymentRecipientLat">
+                            <input type="hidden" id="paymentRecipientLng">
+                            <p class="ep-map-coords" id="paymentMapCoordsHint" hidden></p>
+                        </div>
+                        <div class="payment-recipient-field">
+                            <label class="payment-recipient-label" for="paymentRecipientNote">Catatan Pesanan (Opsional)</label>
+                            <input type="text" class="payment-recipient-input" id="paymentRecipientNote" placeholder="Contoh: Titip di pos satpam / cek tanggal kedaluwarsa">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ALAMAT PENGIRIMAN -->
+
+            <!-- BORDER -->
+            <div class="border-sections-home"></div>
+            <!-- BORDER -->
+
+            <!-- PENGIRIMAN -->
+            <section class="un-section-seller margin-y-20" id="payment-shipping-section">
+                <div class="un-title-default">
+                    <div class="text">
+                        <h2>Pilih Pengiriman</h2>
+                        <p id="paymentShippingSubtitle">Pilih metode pengiriman pesanan Anda</p>
+                    </div>
+                </div>
+                <div class="payment-shipping-list">
+                    <label class="payment-shipping-option">
+                        <div class="form-check">
+                            <input class="form-check-input check-product" type="radio" name="payment-shipping" value="pickup" data-shipping-fee="0" data-shipping-label="Ambil di Toko" checked>
+                        </div>
+                        <div class="payment-shipping-info">
+                            <h3>Ambil di Toko</h3>
+                            <p>Jl. Nusantara No. 12A, Pasir Gunung Selatan</p>
+                        </div>
+                        <span class="payment-shipping-fee">Gratis</span>
+                    </label>
+                    <label class="payment-shipping-option">
+                        <div class="form-check">
+                            <input class="form-check-input check-product" type="radio" name="payment-shipping" value="kurir_toko" data-shipping-fee="10000" data-shipping-label="Kurir Toko (-3km)">
+                        </div>
+                        <div class="payment-shipping-info">
+                            <h3>Kurir Toko (-3km)</h3>
+                            <p>Pengantaran area sekitar toko (&le; 3 km)</p>
+                        </div>
+                        <span class="payment-shipping-fee">Rp. 10.000</span>
+                    </label>
+                    <label class="payment-shipping-option">
+                        <div class="form-check">
+                            <input class="form-check-input check-product" type="radio" name="payment-shipping" value="gojek_instant" data-shipping-fee="22000" data-shipping-label="Gojek Instant">
+                        </div>
+                        <div class="payment-shipping-info">
+                            <h3>Gojek Instant</h3>
+                            <p>Tiba dalam 1-2 jam</p>
+                        </div>
+                        <span class="payment-shipping-fee">Rp. 22.000</span>
+                    </label>
+                    <label class="payment-shipping-option">
+                        <div class="form-check">
+                            <input class="form-check-input check-product" type="radio" name="payment-shipping" value="jne_reguler" data-shipping-fee="15000" data-shipping-label="Reguler JNE">
+                        </div>
+                        <div class="payment-shipping-info">
+                            <h3>Reguler JNE</h3>
+                            <p>Estimasi 2-3 hari kerja</p>
+                        </div>
+                        <span class="payment-shipping-fee">Rp. 15.000</span>
+                    </label>
+                </div>
+
+                <div class="item-card-gradual bg-transparent margin-15" id="payment-shipping-summary">
+                    <div class="payment-method margin-15">
+                        <p>Total produk :</p>
+                        <h4 id="shippingSubtotalAmount">Rp. 0</h4>
+                    </div>
+                    <div class="payment-method margin-15">
+                        <p>Ongkir (<span id="shippingSelectedLabel">Ambil di Toko</span>) :</p>
+                        <h4 id="shippingFeeAmount">Rp. 0</h4>
+                    </div>
+                    <div class="footer-card">
+                        <div class="starting-bad">
+                            <h4 class="fs-13">Total Produk + Ongkir</h4>
+                        </div>
+                        <div class="starting-bad">
+                            <h4 class="total-price text-red" id="shippingGrandAmount">Rp. 0</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- PENGIRIMAN -->
+
+            <!-- BORDER -->
+            <div class="border-sections-home"></div>
+            <!-- BORDER -->
+
+            <!-- PAYMENT METHOD -->
+            <section class="un-section-seller margin-y-20">
+                <!-- DIGICLO WALLET -->
+                <div class="un-title-default">
+                    <div class="text">
+                        <h2>Metode Pembayaran</h2>
+                        <p>Please choose your method</p>
+                    </div>
+                    <select id="payment-method-select" class="form-select kk-sort-select select-metode" aria-label="Pilih metode pembayaran" hidden>
+                        <option value="qris" selected>QRIS</option>
+                        <option value="transfer_bank">Transfer Bank</option>
+                        <option value="gopay">Gopay</option>
+                        <option value="dana">Dana</option>
+                        <option value="shopeepay">ShopeePay</option>
+                    </select>
+                    <div class="pm-dropdown" id="pmDropdown">
+                        <button type="button" class="pm-dropdown-trigger" id="pmDropdownTrigger" aria-expanded="false" aria-haspopup="listbox">
+                            <span class="pm-trigger-label" id="pmTriggerLabel">QRIS</span>
+                            <i class="ri-arrow-down-s-line pm-trigger-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="pm-dropdown-menu" id="pmDropdownMenu" role="listbox" hidden>
+                            <button type="button" class="pm-dropdown-item is-active" data-pm-value="qris" role="option">
+                                <span>QRIS</span>
+                            </button>
+                            <button type="button" class="pm-dropdown-item" data-pm-value="transfer_bank" role="option">
+                                <span>Transfer Bank</span>
+                            </button>
+                            <button type="button" class="pm-dropdown-item" data-pm-value="gopay" role="option">
+                                <span>Gopay</span>
+                            </button>
+                            <button type="button" class="pm-dropdown-item" data-pm-value="dana" role="option">
+                                <span>Dana</span>
+                            </button>
+                            <button type="button" class="pm-dropdown-item" data-pm-value="shopeepay" role="option">
+                                <span>ShopeePay</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+               <div class="item-card-gradual bg-transparent margin-15" id="payment-method-card">
+                    <div class="body-card text-start">
+                        <div class="title-card-iklan margin-0 align-items-start">
+                            <div class="side-one d-flex align-items-center justify-content-start">
+                                <div class="image-user">
+                                    <div class="payment-method-qris-icon" id="payment-method-icon-box">
+                                        <i class="ri-qr-code-line"></i>
+                                    </div>
+                                </div>
+                                <div class="digiclo-wallet">
+                                    <h3 id="paymentMethodAmount">Rp. 0</h3>
+                                    <p id="payment-method-label">Pembayaran via QRIS</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- DIGICLO WALLET -->
+            </section>
+            <!-- PAYMENT METHOD -->
+
+            <!-- SECURE FEATURE -->
+            <section class="un-section-seller margin-y-20" hidden>
+               <div class="item-card-gradual bg-transparent item-card-gradual bg-transparent margin-x-20 margin-b-10">
+                    <div class="body-card text-start">
+                        <div class="title-card-iklan margin-0 align-items-start">
+                            <div class="side-one d-flex align-items-center justify-content-start">
+                                <div class="form-check">
+                                    <input class="form-check-input check-product" type="checkbox" value="" id="secure-transaction-check">
+                                </div>
+                                <div class="image-user margin-l-15">
+                                    <div class="secure-transaction-icon icon bg-snow color-gray">
+                                        <i class="ri-shield-star-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="digiclo-wallet">
+                                    <h3 class="fs-16">TRANSAKSI AMAN</h3>
+                                    <p>Rp. 1.500 Biaya Transaksi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="un-title-default">
+                    <div class="text">
+                        <p>Aktifkan fitur keamanan sebagai jaminan uang kembali 100% untuk transaksi Anda jika terjadi masalah dengan penjual</p>
+                    </div>
+                </div>
+            </section>
+            <!-- SECURE FEATURE -->
+
+            <!-- BORDER -->
+            <div class="border-sections-home"></div>
+            <!-- BORDER -->
+
+            <!-- PAYMENT METHOD -->
+            <section class="un-section-seller margin-y-20 padding-b-10">
+                <div class="un-title-default">
+                    <div class="text">
+                        <h2>Detail Pembayaran</h2>
+                        <p>Ringkasan pembayaran pesanan Anda</p>
+                    </div>
+                </div>
+                <div class="item-card-gradual bg-transparent margin-15">
+                    <div class="body-card payment-method header">
+                        <p>Metode pembayaran :</p>
+                        <h4 id="detailPaymentMethod">QRIS</h4>
+                    </div>
+                    <div class="payment-method margin-15">
+                        <p>Total pesanan :</p>
+                        <h4 id="detailTotalOrder">Rp. 0</h4>
+                    </div>
+                    <div class="payment-method margin-15">
+                        <p>Ongkos kirim :</p>
+                        <h4 id="detailShippingFee">Rp. 0</h4>
+                    </div>
+                    <div class="payment-method margin-15">
+                        <p>Biaya platform :</p>
+                        <h4 id="detailPlatformFee">Rp. 0</h4>
+                    </div>
+                    <div class="footer-card">
+                        <div class="starting-bad">
+                            <h4 class="fs-13">Total Payment</h4>
+                        </div>
+                        <div class="starting-bad">
+                            <h4 class="total-price text-red" id="detailTotalPayment">Rp. 0</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- PAYMENT METHOD -->
+
+        </div>
+
+        <!-- FOOTER MENU -->
+        <footer class="un-bottom-navigation filter-blur bottom-paynow">
+            <div class="em_body_navigation border-0 -active-links paynow">
+                <div class="sub-total">
+                    <p>Total pesanan : <span id="footerItemCount">0</span></p>
+                    <h1 id="footerTotalPayment">Rp. 0</h1>
+                </div>
+                <button type="button" class="btn btn-sm-arrow bg-grad rounded-pill" id="pay-now-btn">
+                    <p>BAYAR SEKARANG</p>
+                    <div class="ico">
+                        <i class="ri-arrow-right-line"></i>
+                    </div>
+                </button>
+            </div>
+        </footer>
+        <!-- FOOTER MENU -->
+
+    </div>
+
+    <!-- MODAL PAYMENT METHOD -->
+    <div class="modal transition-bottom screenFull defaultModal mdlladd__rate fade" id="mdllShareProfile" tabindex="-1"
+        aria-labelledby="modalShareProfile" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="item-shared">
+                        <div class="txt">
+                            <h1>Metode Pembayaran</h1>
+                            <p>Ringkasan pembayaran pesanan Anda</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="content-share-socials">
+                        <div class="un-navMenu-default p-0">
+
+                            <div class="accordion --active" id="accordionExample1">
+
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseOne" aria-expanded="true"
+                                            aria-controls="collapseOne">
+                                            Direct Payment
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse show"
+                                        aria-labelledby="headingFour" data-bs-parent="#accordionExample1">
+                                        <div class="accordion-body">
+
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/favicon.png" type="image/png">
+                                                        <img class="lazy img-payment-logo" data-src="images/favicon.png" alt="Dompet TamanSatwa">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>Dompet TamanSatwa</h3>
+                                                    <p class="fs-12">Biaya Admin 0% dari total pembelian</p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>                       
+
+                            </div>
+
+                            <div class="accordion --active" id="accordionExample2">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseTwo" aria-expanded="true"
+                                            aria-controls="collapseTwo">
+                                            Instant Payment
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse show"
+                                        aria-labelledby="headingTwo" data-bs-parent="#accordionExample2">
+                                        <div class="accordion-body">
+
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="radio" name="payment-method-modal" value="qris" checked>
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <div class="payment-method-qris-icon">
+                                                        <i class="ri-qr-code-line"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>QRIS</h3>
+                                                    <p class="fs-12">Scan & bayar — biaya admin 0%</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="border-sections-home"></div>
+
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-gopay.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-gopay.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>Gopay</h3>
+                                                    <p class="fs-12">Biaya Admin 1,3% dari total pembelian</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="border-sections-home"></div>
+
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-dana.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-dana.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>DANA Saldo</h3>
+                                                    <p class="fs-12">Biaya Admin 1,2% dari total pembelian</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="border-sections-home"></div>
+
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check"> 
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-ovo.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-ovo.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>OVO</h3>
+                                                    <p class="fs-12">Biaya Admin 1,12% dari total pembelian</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="border-sections-home"></div>
+
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-linkaja.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-linkaja.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>LinkAja</h3>
+                                                    <p class="fs-12">Biaya Admin Rp. 1.500</p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>                       
+                            </div>
+
+                            <div class="accordion --active" id="accordionExample">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingFive">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseFive" aria-expanded="false"
+                                            aria-controls="collapseFive">
+                                            Bank Transfer
+                                        </button>
+                                    </h2>
+                                    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                                        data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-bca.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-bca.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>Bank BCA</h3>
+                                                    <p class="fs-12">Biaya Admin Rp. 2.000</p>
+                                                </div>
+                                            </div>
+                                            <div class="border-sections-home"></div>
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-mandiri.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-mandiri.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>Bank Mandiri</h3>
+                                                    <p class="fs-12">Biaya Admin Rp. 3.000</p>
+                                                </div>
+                                            </div>
+                                            <div class="border-sections-home"></div>
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-bni.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-bni.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>Bank BNI</h3>
+                                                    <p class="fs-12">Biaya Admin Rp. 3.000</p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion --active" id="accordionExample">
+                                <div class="accordion-item margin-b-0">
+                                    <h2 class="accordion-header" id="headingSix">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseSix" aria-expanded="false"
+                                            aria-controls="collapseSix">
+                                            Credit Card
+                                        </button>
+                                    </h2>
+                                    <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix"
+                                        data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            
+                                            <div class="side-one payment-method margin-y-15 drop">
+                                                <div class="form-check">
+                                                    <input class="form-check-input check-product" type="checkbox" value="" id="flexCheckDefault">
+                                                </div>
+                                                <div class="image-user margin-l-15">
+                                                    <picture>
+                                                        <source data-srcset="images/payment-bca.png" type="image/webp">
+                                                        <img class="lazy img-payment-logo" data-src="images/payment-bca.png" alt="">
+                                                    </picture>
+                                                </div>
+                                                <div class="digiclo-wallet">
+                                                    <h3>Bank BCA</h3>
+                                                    <p class="fs-12">Biaya Admin Rp. 2.000</p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL PAYMENT METHOD -->
+
+    <!-- MODAL BOTTOM -->
+    <div aria-live="polite" aria-atomic="true" class="d-flex justify-content-center place__bottom w-100">
+        <div id="liveToastSix" class="toast --shadowfull" role="alert" aria-live="assertive" aria-atomic="true"
+            data-bs-autohide="true" data-bs-delay="3000">
+            <div class="toast-body">
+                <div class="icon color-red">
+                    <i class="ri-error-warning-fill"></i>
+                </div>
+                <div class="content">
+                    <div class="display__text">
+                        <p>The operation failed.
+                        </p>
+                        <a href="edit-profil.html" class="display-link color-red">Update Metode Pembayaran</a>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close">
+                    <i class="ri-close-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL BOTTOM -->
+
+    <!-- MODAL QRIS SCANNER -->
+    <div class="modal fade" id="mdllQrisScan" tabindex="-1" aria-labelledby="qrisScanModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content qris-scanner-modal">
+                <div class="qris-scanner-header">
+                    <div class="d-flex align-items-center w-100 gap-2">
+                        <div class="qris-scanner-header-side">
+                            <div class="payment-method-qris-icon">
+                                <i class="ri-qr-code-line"></i>
+                            </div>
+                        </div>
+                        <div class="qris-scanner-info">
+                            <h1 class="qris-scanner-title" id="qrisScanModalLabel">Scan QRIS</h1>
+                            <p class="qris-scanner-amount" id="qris-scan-amount">Rp. 0</p>
+                        </div>
+                        <div class="qris-scanner-header-side d-flex justify-content-end">
+                            <button type="button" class="btn-close-qris flex-shrink-0" data-bs-dismiss="modal" aria-label="Close">
+                                <i class="ri-close-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="qris-scanner-viewport">
+                    <video id="qris-camera-video" autoplay playsinline muted></video>
+                    <canvas id="qris-scanner-canvas" class="d-none" aria-hidden="true"></canvas>
+                    <div class="qris-scanner-overlay">
+                        <div class="qris-scanner-frame">
+                            <span aria-hidden="true"></span>
+                            <div class="qris-scanner-line"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="qris-scanner-footer">
+                    <p>Arahkan kamera ke kode QRIS</p>
+                    <p id="qris-scanner-message">Mengaktifkan kamera...</p>
+                    <div class="qris-scanner-badge">
+                        <i class="ri-shield-check-line"></i>
+                        Upload QR Dari Galeri
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL QRIS SCANNER -->
+
+    <!-- MODAL CONFIRM -->
+    <div class="modal transition-bottom screenFull defaultModal mdlladd__rate fade" id="mdllAddETH" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="title-modal">Konfirmasi Pembayaran</h1>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="content-upload-item text-center padding-y-10">
+                        <div class="empty-items">
+                            <!-- Animated Checkmark Success -->
+                            <div class="success-checkmark">
+                                <div class="check-icon">
+                                    <span class="icon-line line-tip"></span>
+                                    <span class="icon-line line-long"></span>
+                                    <div class="icon-circle"></div>
+                                    <div class="icon-fix"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <h1 class="margin-b-20 payment-success-title">Payment Successful!</h1>
+                        <p class="text-center">
+                            Thank you for purchasing. <br> Your payment was successful
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL CONFIRM -->
+
+
+
+    <!-- JS FILES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/vendors/zuck_stories/zuck.min.js"></script>
+    <script src="assets/vendors/smoothscroll/smoothscroll.min.js"></script>
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="assets/vendors/nouislider/wNumb.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/pelnigo-cart.js"></script>
+    <script>
+        (function () {
+            function initPaymentRestaurantLottie() {
+                if (typeof lottie === 'undefined') return;
+                var el = document.getElementById('payment-restaurant-logo');
+                if (!el || el.dataset.lottieLoaded || !el.dataset.lottie) return;
+                el.dataset.lottieLoaded = 'true';
+                lottie.loadAnimation({
+                    container: el,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: el.dataset.lottie
+                });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPaymentRestaurantLottie);
+            } else {
+                initPaymentRestaurantLottie();
+            }
+        })();
+    </script>
+    <div class="modal fade ts-filter-modal transition-bottom screenFull ep-map-modal" id="epMapModal" tabindex="-1" aria-labelledby="epMapTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable ts-filter-sheet-dialog">
+            <div class="modal-content ts-filter-sheet">
+                <div class="ts-filter-sheet-handle" aria-hidden="true"></div>
+                <div class="modal-header ts-filter-sheet-header ep-map-header">
+                    <h2 class="ts-filter-sheet-title" id="epMapTitle">Pilih Lokasi Pengiriman</h2>
+                    <button type="button" class="ep-map-locate" id="epMapLocate" aria-label="Gunakan lokasi saya">
+                        <i class="ri-focus-3-line" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="ts-filter-close" data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body ts-filter-sheet-body ep-map-body">
+                    <div class="ep-map-search">
+                        <label class="ep-map-search-label" for="epMapSearchInput">Cari Lokasi</label>
+                        <div class="ep-map-search-row">
+                            <div class="ep-map-search-field">
+                                <i class="ri-search-line" aria-hidden="true"></i>
+                                <input type="search" class="ep-map-search-input" id="epMapSearchInput" placeholder="Contoh: Jl. Nusantara, Pasir Gunung Selatan, Depok" autocomplete="off" enterkeyhint="search">
+                            </div>
+                            <button type="button" class="ep-map-search-btn" id="epMapSearchBtn" aria-label="Cari lokasi">
+                                <i class="ri-search-2-line" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <ul class="ep-map-results" id="epMapResults" hidden></ul>
+                    </div>
+                    <div class="ep-map-stage" id="epMapStage">
+                        <div class="ep-map-canvas" id="epMapCanvas" role="application" aria-label="Peta pemilih lokasi pengiriman"></div>
+                        <div class="ep-map-pin" aria-hidden="true">
+                            <i class="ri-map-pin-2-fill"></i>
+                            <span class="ep-map-pin-shadow"></span>
+                        </div>
+                    </div>
+                    <p class="ep-map-drag-hint"><i class="ri-drag-move-2-line" aria-hidden="true"></i> Geser peta untuk menyesuaikan titik lokasi</p>
+                    <div class="ep-map-preview" id="epMapPreview">
+                        <span class="ep-map-preview-label">Alamat terpilih</span>
+                        <p class="ep-map-preview-text" id="epMapPreviewText">Geser peta untuk memuat alamat...</p>
+                    </div>
+                </div>
+                <div class="modal-footer ts-filter-sheet-footer">
+                    <button type="button" class="ts-filter-apply is-active" id="epMapConfirm">Gunakan Lokasi Ini</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/toko-orders.js"></script>
+    <script src="assets/js/edit-profil-map.js"></script>
+    <script src="assets/js/qris-scanner.js"></script>
+    <!-- PWA APP SERVICE REGISTRATION AND WORKS JS -->
+    <script src="assets/js/pwa-services.js"></script>
+    <script src="assets/js/payment-settings.js"></script>
+
+
+</body>
+
+</html>

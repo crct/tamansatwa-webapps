@@ -1,0 +1,191 @@
+/* Single source of truth for design tokens (§10.1, §10.2, §10.3, §10.4, §10.6) */
+:root,
+[data-theme='dark'] {
+  /* Brand emerald palette (#2eb872 replacing reference orange) */
+  --palette-green-300: #86efac;
+  --palette-green-400: #4ade80;
+  --palette-green-500: #2eb872;
+  --palette-green-600: #23965c;
+  --palette-green-700: #186840;
+
+  /* Obsidian dark neutrals matching reference screenshot */
+  --palette-obsidian-950: #090a0c;
+  --palette-obsidian-900: #0f1114;
+  --palette-obsidian-850: #14161a;
+  --palette-obsidian-800: #1a1d22;
+  --palette-obsidian-750: #22262c;
+  --palette-obsidian-700: #2c313a;
+  --palette-text-white: #f8fafc;
+  --palette-text-muted: #8b929e;
+  --palette-text-dim: #5d6470;
+
+  /* Status primitives */
+  --palette-red-500: #ef4444;
+  --palette-amber-500: #eab308;
+  --palette-blue-500: #38bdf8;
+
+  /* Semantic layout & surface tokens */
+  --font-family-base: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg-canvas: var(--palette-obsidian-950);
+  --surface-sidebar: var(--palette-obsidian-900);
+  --surface: var(--palette-obsidian-850);
+  --surface-elevated: var(--palette-obsidian-800);
+  --surface-muted: var(--palette-obsidian-750);
+  --surface-table-head: #1c1f24;
+  --surface-overlay: rgba(5, 6, 8, 0.76);
+
+  /* Borders & tree connectors */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --tree-line-color: rgba(255, 255, 255, 0.12);
+
+  /* Typography */
+  --text-primary: var(--palette-text-white);
+  --text-secondary: var(--palette-text-muted);
+  --text-tertiary: var(--palette-text-dim);
+  --text-on-accent: #ffffff;
+
+  /* Accent (#2eb872) & glows */
+  --accent: var(--palette-green-500);
+  --accent-hover: var(--palette-green-600);
+  --accent-bright: var(--palette-green-300);
+  --accent-soft: rgba(46, 184, 114, 0.14);
+  --accent-border: rgba(46, 184, 114, 0.34);
+  --accent-glow-cta: 0 4px 18px rgba(46, 184, 114, 0.35);
+
+  /* Signature gradients matching reference px-by-px in emerald green */
+  --grad-nav-active: linear-gradient(90deg,
+      rgba(46, 184, 114, 0.04) 0%,
+      rgba(46, 184, 114, 0.22) 65%,
+      rgba(46, 184, 114, 0.34) 100%);
+  --grad-kpi-card: radial-gradient(120px 80px at 92% 90%,
+      rgba(46, 184, 114, 0.16),
+      transparent 75%),
+    linear-gradient(180deg, #15181c 0%, #101215 100%);
+  --grad-kpi-card-warning: radial-gradient(120px 80px at 92% 90%,
+      rgba(245, 158, 11, 0.16),
+      transparent 75%),
+    linear-gradient(180deg, #15181c 0%, #101215 100%);
+  --grad-kpi-card-danger: radial-gradient(120px 80px at 92% 90%,
+      rgba(239, 68, 68, 0.16),
+      transparent 75%),
+    linear-gradient(180deg, #15181c 0%, #101215 100%);
+  --grad-kpi-card-info: radial-gradient(120px 80px at 92% 90%,
+      rgba(59, 130, 246, 0.16),
+      transparent 75%),
+    linear-gradient(180deg, #15181c 0%, #101215 100%);
+  --grad-kpi-card-purple: radial-gradient(120px 80px at 92% 90%,
+      rgba(168, 85, 247, 0.16),
+      transparent 75%),
+    linear-gradient(180deg, #15181c 0%, #101215 100%);
+  --grad-kpi-card-teal: radial-gradient(120px 80px at 92% 90%,
+      rgba(20, 184, 166, 0.16),
+      transparent 75%),
+    linear-gradient(180deg, #15181c 0%, #101215 100%);
+  --grad-promo-card: radial-gradient(140px 110px at 14% 12%,
+      rgba(46, 184, 114, 0.28),
+      transparent 72%),
+    linear-gradient(180deg, #171a1f 0%, #101215 100%);
+  --grad-metallic-card: radial-gradient(180px 120px at 22% 18%,
+      rgba(255, 255, 255, 0),
+      transparent 70%),
+    linear-gradient(135deg, #272b31 0%, #15181c 52%, #0d0f12 100%);
+  --grad-bar-idle: linear-gradient(180deg, #282c33 0%, #16181d 100%);
+  --grad-bar-active: linear-gradient(180deg,
+      #d1fae5 0%,
+      #4ade80 18%,
+      #2eb872 52%,
+      rgba(46, 184, 114, 0.18) 100%);
+  --glow-bar-cap: 0 0 18px 5px rgba(74, 222, 128, 0.72);
+  --glow-bar-column: 0 0 28px rgba(46, 184, 114, 0.32);
+
+  /* Segmented progress bar shades */
+  --seg-1: #2eb872;
+  --seg-2: #6ee7b7;
+  --seg-3: #a7f3d0;
+  --seg-4: #e2e8f0;
+
+  /* Status tokens */
+  --danger: var(--palette-red-500);
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --danger-border: rgba(239, 68, 68, 0.32);
+  --warning: var(--palette-amber-500);
+  --warning-soft: rgba(234, 179, 8, 0.16);
+  --warning-border: rgba(234, 179, 8, 0.32);
+  --info: var(--palette-blue-500);
+  --info-soft: rgba(56, 189, 248, 0.16);
+  --info-border: rgba(56, 189, 248, 0.32);
+
+  /* Radii, spacing & motion */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.32);
+  --transition-fast: 150ms ease;
+}
+
+[data-theme='light'] {
+  --bg-canvas: #eef2f0;
+  --surface-sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-elevated: #f4f7f5;
+  --surface-muted: #e7ece9;
+  --surface-table-head: #f1f5f3;
+  --surface-overlay: rgba(15, 18, 21, 0.48);
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --tree-line-color: rgba(15, 23, 42, 0.16);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #94a3b8;
+
+  --grad-nav-active: linear-gradient(90deg,
+      rgba(46, 184, 114, 0.08) 0%,
+      rgba(46, 184, 114, 0.22) 100%);
+  --grad-kpi-card: radial-gradient(120px 80px at 92% 90%,
+      rgba(46, 184, 114, 0.14),
+      transparent 75%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+  --grad-kpi-card-warning: radial-gradient(120px 80px at 92% 90%,
+      rgba(245, 158, 11, 0.14),
+      transparent 75%),
+    linear-gradient(180deg, #ffffff 0%, #fffbf5 100%);
+  --grad-kpi-card-danger: radial-gradient(120px 80px at 92% 90%,
+      rgba(239, 68, 68, 0.14),
+      transparent 75%),
+    linear-gradient(180deg, #ffffff 0%, #fff8f8 100%);
+  --grad-kpi-card-info: radial-gradient(120px 80px at 92% 90%,
+      rgba(59, 130, 246, 0.14),
+      transparent 75%),
+    linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+  --grad-kpi-card-purple: radial-gradient(120px 80px at 92% 90%,
+      rgba(168, 85, 247, 0.14),
+      transparent 75%),
+    linear-gradient(180deg, #ffffff 0%, #fbf7ff 100%);
+  --grad-kpi-card-teal: radial-gradient(120px 80px at 92% 90%,
+      rgba(20, 184, 166, 0.14),
+      transparent 75%),
+    linear-gradient(180deg, #ffffff 0%, #f5fcfb 100%);
+  --grad-promo-card: radial-gradient(140px 110px at 14% 12%,
+      rgba(46, 184, 114, 0.2),
+      transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #f3faf6 100%);
+  --grad-bar-idle: linear-gradient(180deg, #dce4e0 0%, #edf2ef 100%);
+  --seg-4: #cbd5e1;
+  --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+}

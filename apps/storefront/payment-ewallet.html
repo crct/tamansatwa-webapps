@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Pembayaran E-Wallet | TAMANSATWA</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap"
+        rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <style>
+        [data-theme=dark] header.default.heade-sticky {
+            background: rgb(14 14 14 / 60%);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme=light] header.default.heade-sticky {
+            background: rgba(255, 255, 255, 0.8);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(46, 184, 114, 0.12);
+            box-shadow: 0 4px 12px rgba(12, 12, 12, 0.08);
+        }
+
+        .pe-container {
+            padding: 16px 16px calc(60px + env(safe-area-inset-bottom, 0px));
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .pe-card {
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+
+        [data-theme=light] .pe-card {
+            border-color: rgba(12, 12, 12, 0.08);
+            background: #ffffff;
+        }
+
+        .pe-card.pe-card--primary,
+        [data-theme=light] .pe-card.pe-card--primary {
+            border-color: var(--primary, #2eb872);
+        }
+
+        .pe-timer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(46, 184, 114, 0.1);
+            border: 1px solid rgba(46, 184, 114, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .pe-timer-label {
+            margin: 0;
+            font-size: 12px;
+            color: var(--dark, #ffffff);
+            font-weight: 500;
+        }
+
+        .pe-timer-countdown {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2eb872;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .pe-wallet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 14px;
+        }
+
+        [data-theme=light] .pe-wallet-head {
+            border-bottom-color: rgba(12, 12, 12, 0.06);
+        }
+
+        .pe-wallet-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pe-wallet-logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid rgba(12, 12, 12, 0.08);
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pe-wallet-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .pe-wallet-brand h2 {
+            margin: 0 0 2px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+        }
+
+        .pe-wallet-brand p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pe-instant-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(46, 184, 114, 0.14);
+            color: #2eb872;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pe-amount-box {
+            text-align: center;
+            padding: 4px 0 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 14px;
+        }
+
+        [data-theme=light] .pe-amount-box {
+            border-bottom-color: rgba(12, 12, 12, 0.06);
+        }
+
+        .pe-amount-label {
+            margin: 0 0 4px;
+            font-size: 13px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pe-amount-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pe-amount-value {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2eb872;
+            line-height: 1.2;
+        }
+
+        .pe-copy-btn {
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            background: rgba(46, 184, 114, 0.12);
+            color: #2eb872;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .pe-phone-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pe-phone-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--dark, #ffffff);
+            margin: 0;
+        }
+
+        .pe-phone-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 10px 12px;
+        }
+
+        [data-theme=light] .pe-phone-input-wrap {
+            border-color: rgba(12, 12, 12, 0.12);
+            background: #f8faf9;
+        }
+
+        .pe-phone-input-wrap i {
+            color: #2eb872;
+            font-size: 18px;
+        }
+
+        .pe-phone-input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--dark, #ffffff);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .pe-phone-hint {
+            margin: 0;
+            font-size: 11.5px;
+            color: var(--secondary, #9a9a9a);
+            line-height: 1.4;
+        }
+
+        .pe-status-banner {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(46, 184, 114, 0.1);
+            border: 1px dashed rgba(46, 184, 114, 0.45);
+            font-size: 12px;
+            color: var(--dark, #ffffff);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pe-status-banner[hidden] {
+            display: none !important;
+        }
+
+        .pe-status-banner i {
+            color: #2eb872;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .pe-detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+        }
+
+        [data-theme=light] .pe-detail-row {
+            border-bottom-color: rgba(12, 12, 12, 0.06);
+        }
+
+        .pe-detail-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .pe-detail-row span {
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pe-detail-row strong {
+            color: var(--dark, #ffffff);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .pe-detail-row.pe-detail-row--total {
+            font-size: 16px;
+        }
+
+        .pe-detail-row strong.is-green {
+            color: #2eb872;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .pe-section-title {
+            margin: 0 0 12px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pe-section-title i {
+            color: #2eb872;
+            font-size: 18px;
+        }
+
+        .pe-steps {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pe-steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--secondary, #b5b5b5);
+        }
+
+        [data-theme=light] .pe-steps li {
+            color: #4a4a4a;
+        }
+
+        .pe-step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(46, 184, 114, 0.16);
+            color: #2eb872;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pe-bottom-bar {
+            display: grid !important;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 10px;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+
+        .pe-bottom-bar .pe-btn-primary,
+        .pe-bottom-bar .pe-btn-outline {
+            padding: 11px 12px;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        .pe-btn-primary {
+            width: 100%;
+            padding: 13px 18px;
+            border: 0;
+            border-radius: 999px;
+            background: #2eb872;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .pe-btn-primary:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .pe-btn-outline {
+            width: 100%;
+            padding: 11px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            background: transparent;
+            color: #2eb872;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        #content {
+            padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        }
+    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="header-always-visible">
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky header-detail">
+                <div class="un-title-page go-back">
+                    <a href="mytransaction.html" class="icon visited" id="payment-back-link" aria-label="Kembali">
+                        <i class="ri-arrow-drop-left-line"></i>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="un-title-page">
+                        <h1 id="peHeaderTitle">Pembayaran E-Wallet</h1>
+                    </div>
+                </div>
+                <div class="un-block-right header-relative">
+                    <div class="btn-like-click shape-box">
+                        <div class="btnLike">
+                            <a href="mytransaction.html" class="visited" aria-label="Transaksi">
+                                <div class="icon-inside">
+                                    <i class="ri-shopping-bag-3-line"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <main class="pe-container">
+                <div class="pe-timer-bar">
+                    <p class="pe-timer-label">Selesaikan pembayaran dalam</p>
+                    <span class="pe-timer-countdown" id="peCountdown">14:59</span>
+                </div>
+
+                <section class="pe-card">
+                    <div class="pe-wallet-head">
+                        <div class="pe-wallet-brand">
+                            <div class="pe-wallet-logo-box">
+                                <img id="peWalletLogo" src="images/logo-gopay.svg" alt="GoPay">
+                            </div>
+                            <div>
+                                <h2 id="peWalletName">GoPay</h2>
+                                <p id="peWalletSubtitle">Pembayaran instan via aplikasi GoPay</p>
+                            </div>
+                        </div>
+                        <span class="pe-instant-badge">Instan</span>
+                    </div>
+
+                    <div class="pe-amount-box">
+                        <p class="pe-amount-label">Total Pembayaran</p>
+                        <div class="pe-amount-row">
+                            <p class="pe-amount-value" id="peTotalAmount">Rp. 0</p>
+                            <button type="button" class="pe-copy-btn" id="peCopyAmountBtn">
+                                <i class="ri-file-copy-line" aria-hidden="true"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pe-phone-group">
+                        <label class="pe-phone-label" for="pePhoneInput" id="pePhoneLabel">Nomor HP Akun GoPay</label>
+                        <div class="pe-phone-input-wrap">
+                            <i class="ri-smartphone-line" aria-hidden="true"></i>
+                            <input type="tel" class="pe-phone-input" id="pePhoneInput"
+                                placeholder="Contoh: 081234567890" inputmode="numeric" maxlength="16"
+                                autocomplete="tel">
+                        </div>
+                        <p class="pe-phone-hint" id="pePhoneHint">Notifikasi tagihan akan dikirim ke aplikasi GoPay yang terdaftar dengan nomor ini.</p>
+                    </div>
+
+                    <div class="pe-status-banner" id="peStatusBanner" hidden>
+                        <i class="ri-notification-badge-line" aria-hidden="true"></i>
+                        <span id="peStatusText">Permintaan pembayaran telah dikirim ke aplikasi Anda. Silakan konfirmasi dengan PIN.</span>
+                    </div>
+                </section>
+
+                <section class="pe-card pe-card--primary">
+                    <h3 class="pe-section-title"><i class="ri-file-list-3-line" aria-hidden="true"></i> Detail Transaksi
+                    </h3>
+                    <div class="pe-detail-row">
+                        <span>ID Pesanan</span>
+                        <strong id="peOrderId">-</strong>
+                    </div>
+                    <div class="pe-detail-row">
+                        <span>Metode Pembayaran</span>
+                        <strong id="peMethodValue">Gopay</strong>
+                    </div>
+                    <div class="pe-detail-row">
+                        <span>Pengiriman</span>
+                        <strong id="peShipping">-</strong>
+                    </div>
+                    <div class="pe-detail-row">
+                        <span>Total Produk (<span id="peItemCount">0</span> item)</span>
+                        <strong id="peSubtotal">Rp. 0</strong>
+                    </div>
+                    <div class="pe-detail-row">
+                        <span>Ongkos Kirim</span>
+                        <strong id="peShippingFee">Rp. 0</strong>
+                    </div>
+                    <div class="pe-detail-row pe-detail-row--total">
+                        <span>Total Bayar</span>
+                        <strong class="is-green" id="peGrandTotal">Rp. 0</strong>
+                    </div>
+                </section>
+
+                <section class="pe-card">
+                    <h3 class="pe-section-title"><i class="ri-information-line" aria-hidden="true"></i> <span
+                            id="peGuideTitle">Cara Bayar dengan GoPay</span></h3>
+                    <ol class="pe-steps" id="peStepsList"></ol>
+                </section>
+            </main>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur bottom-paynow">
+            <div class="em_body_navigation border-0 -active-links paynow pe-bottom-bar">
+                <button type="button" class="pe-btn-outline" id="peCheckStatusBtn">
+                    <i class="ri-refresh-line" aria-hidden="true"></i>
+                    <span>Cek Status</span>
+                </button>
+                <button type="button" class="pe-btn-primary" id="pePayAppBtn">
+                    <span id="pePayBtnLabel">Bayar via GoPay</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal transition-bottom screenFull defaultModal mdlladd__rate fade" id="peProofModal" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="title-modal">Upload Bukti Pembayaran</h1>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="padding-y-10">
+                        <p class="mb-3" style="font-size:13px;color:var(--text-secondary,#94a3b8);">
+                            Unggah screenshot bukti pembayaran e-wallet agar admin dapat memverifikasi pesanan Anda.
+                        </p>
+                        <input type="file" id="peProofInput" accept="image/jpeg,image/png,image/webp" hidden>
+                        <label for="peProofInput" id="peUploadZone" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 16px;border:1.5px dashed rgba(46,184,114,.5);border-radius:14px;background:rgba(46,184,114,.08);cursor:pointer;text-align:center;">
+                            <i class="ri-upload-cloud-2-line" style="font-size:28px;color:#2eb872;" aria-hidden="true"></i>
+                            <strong style="font-size:13.5px;">Pilih Screenshot Bukti Bayar</strong>
+                            <span style="font-size:11.5px;color:#94a3b8;">Format JPG, PNG, atau WebP (Maks. 5 MB)</span>
+                        </label>
+                        <div id="peProofPreviewWrap" hidden style="margin-top:12px;text-align:center;">
+                            <img id="peProofPreviewImg" alt="Preview bukti bayar" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0f1419;">
+                            <button type="button" id="peProofRemoveBtn" style="margin-top:8px;border:0;background:transparent;color:#f87171;font-size:12px;font-weight:600;cursor:pointer;">Ganti Foto</button>
+                        </div>
+                        <button type="button" id="peSubmitProofBtn" class="pq-btn-primary w-100 mt-3" style="width:100%;margin-top:14px;padding:12px;border-radius:12px;border:0;background:#2eb872;color:#fff;font-weight:700;" disabled>
+                            Kirim Bukti Pembayaran
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal transition-bottom screenFull defaultModal mdlladd__rate fade" id="peSuccessModal" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="title-modal">Pembayaran Berhasil</h1>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="content-upload-item text-center padding-y-10">
+                        <div class="empty-items">
+                            <div class="success-checkmark">
+                                <div class="check-icon">
+                                    <span class="icon-line line-tip"></span>
+                                    <span class="icon-line line-long"></span>
+                                    <div class="icon-circle"></div>
+                                    <div class="icon-fix"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <h1 class="margin-b-20 payment-success-title">Pembayaran Diterima!</h1>
+                        <p class="text-center mb-4" id="peSuccessDesc">
+                            Pembayaran e-wallet Anda telah berhasil diverifikasi.<br>Pesanan Anda sedang diproses oleh TAMANSATWA OFC.
+                        </p>
+                        <a href="mytransaction.html" class="pe-btn-primary d-inline-block text-decoration-none">Lihat
+                            Transaksi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/ts-toast.js?v=2"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/toko-orders.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script>
+        (function () {
+            var WALLET_CONFIG = {
+                gopay: {
+                    name: 'GoPay',
+                    label: 'Gopay',
+                    logo: 'images/logo-gopay.svg',
+                    subtitle: 'Pembayaran instan via aplikasi GoPay / Gojek',
+                    steps: [
+                        'Masukkan nomor HP yang terdaftar pada akun <strong>GoPay / Gojek</strong> Anda.',
+                        'Klik tombol <strong>Bayar via GoPay</strong> untuk mengirim notifikasi tagihan ke aplikasi.',
+                        'Buka notifikasi pembayaran di aplikasi Gojek/GoPay dan periksa nominal tagihan.',
+                        'Masukkan <strong>PIN GoPay</strong> Anda untuk menyelesaikan pembayaran.'
+                    ]
+                },
+                dana: {
+                    name: 'DANA',
+                    label: 'Dana',
+                    logo: 'images/logo-dana.svg',
+                    subtitle: 'Pembayaran instan via dompet digital DANA',
+                    steps: [
+                        'Masukkan nomor HP yang terdaftar pada akun <strong>DANA</strong> Anda.',
+                        'Klik tombol <strong>Bayar via DANA</strong> untuk membuka permintaan pembayaran.',
+                        'Periksa detail merchant <strong>TAMANSATWA OFC</strong> serta nominal pembayaran di aplikasi DANA.',
+                        'Konfirmasi transaksi menggunakan <strong>PIN DANA</strong> Anda hingga pembayaran berhasil.'
+                    ]
+                },
+                shopeepay: {
+                    name: 'ShopeePay',
+                    label: 'ShopeePay',
+                    logo: 'images/logo-shopeepay.svg',
+                    subtitle: 'Pembayaran instan via aplikasi Shopee / ShopeePay',
+                    steps: [
+                        'Masukkan nomor HP yang terhubung dengan akun <strong>Shopee / ShopeePay</strong> Anda.',
+                        'Klik tombol <strong>Bayar via ShopeePay</strong> untuk mengirim permintaan tagihan.',
+                        'Buka aplikasi Shopee dan konfirmasi pembayaran pada halaman <strong>ShopeePay</strong>.',
+                        'Masukkan <strong>PIN ShopeePay</strong> atau verifikasi biometrik untuk menyelesaikan transaksi.'
+                    ]
+                }
+            };
+
+            function formatRp(val) {
+                return 'Rp. ' + Number(val || 0).toLocaleString('id-ID');
+            }
+
+            function resolveWalletKey(cart) {
+                var params = new URLSearchParams(window.location.search);
+                var fromQuery = (params.get('method') || '').toLowerCase();
+                if (WALLET_CONFIG[fromQuery]) {
+                    return fromQuery;
+                }
+                var fromCart = (cart && cart.paymentMethod ? String(cart.paymentMethod) : '').toLowerCase();
+                if (fromCart === 'gopay') return 'gopay';
+                if (fromCart === 'dana') return 'dana';
+                if (fromCart === 'shopeepay') return 'shopeepay';
+                return 'gopay';
+            }
+
+            var orderParam = '';
+            try {
+                orderParam = new URLSearchParams(window.location.search).get('order') || '';
+            } catch (e) { }
+
+            var existingOrder = (orderParam && window.TokoOrders && typeof window.TokoOrders.getOrderById === 'function')
+                ? window.TokoOrders.getOrderById(orderParam)
+                : null;
+
+            var cart = null;
+            try {
+                cart = JSON.parse(localStorage.getItem('tamansatwaCart') || localStorage.getItem('pelnigoCart') || 'null');
+            } catch (e) {
+                cart = null;
+            }
+
+            function parseRpDigits(v) {
+                if (typeof v === 'number' && Number.isFinite(v)) return v;
+                return Number(String(v || '').replace(/[^0-9]/g, '')) || 0;
+            }
+
+            var walletKey = resolveWalletKey(cart);
+            var wallet = WALLET_CONFIG[walletKey];
+
+            document.title = 'Pembayaran ' + wallet.name + ' | TAMANSATWA';
+            document.getElementById('peHeaderTitle').textContent = 'Pembayaran ' + wallet.name;
+            var logoEl = document.getElementById('peWalletLogo');
+            logoEl.src = wallet.logo;
+            logoEl.alt = wallet.name;
+            document.getElementById('peWalletName').textContent = wallet.name;
+            document.getElementById('peWalletSubtitle').textContent = wallet.subtitle;
+            document.getElementById('pePhoneLabel').textContent = 'Nomor HP Akun ' + wallet.name;
+            document.getElementById('pePhoneHint').textContent = 'Notifikasi tagihan akan dikirim ke aplikasi ' + wallet.name + ' yang terdaftar dengan nomor ini.';
+            document.getElementById('peMethodValue').textContent = wallet.label;
+            document.getElementById('peGuideTitle').textContent = 'Cara Bayar dengan ' + wallet.name;
+            document.getElementById('pePayBtnLabel').textContent = 'Bayar via ' + wallet.name;
+            document.getElementById('peSuccessDesc').innerHTML = 'Pembayaran via <strong>' + wallet.name + '</strong> telah berhasil diverifikasi.<br>Pesanan Anda sedang diproses oleh TAMANSATWA OFC.';
+
+            var stepsListEl = document.getElementById('peStepsList');
+            stepsListEl.innerHTML = wallet.steps.map(function (stepHtml, idx) {
+                return '<li><span class="pe-step-num">' + (idx + 1) + '</span><span>' + stepHtml + '</span></li>';
+            }).join('');
+
+            var items = existingOrder && Array.isArray(existingOrder.items)
+                ? existingOrder.items
+                : ((cart && Array.isArray(cart.items)) ? cart.items : []);
+            var subtotal = 0;
+            var itemCount = 0;
+            items.forEach(function (it) {
+                var qty = Math.max(1, Number(it.qty) || 1);
+                var price = Number(it.price) || 0;
+                subtotal += price * qty;
+                itemCount += qty;
+            });
+
+            var shippingFee = existingOrder
+                ? parseRpDigits(existingOrder.shippingFee)
+                : ((cart && Number(cart.shippingFee)) ? Number(cart.shippingFee) : 0);
+            var shippingLabel = existingOrder
+                ? (existingOrder.courier || existingOrder.shippingLabel || 'Ambil di Toko')
+                : ((cart && cart.shippingLabel) ? cart.shippingLabel : 'Ambil di Toko');
+            var grandTotal = existingOrder ? (parseRpDigits(existingOrder.grandTotal) || (subtotal + shippingFee)) : (subtotal + shippingFee);
+            var orderId = existingOrder ? existingOrder.id : ((cart && cart.orderId) ? cart.orderId : (orderParam || ('TS-' + String(Date.now()).slice(-6))));
+
+            document.getElementById('peOrderId').textContent = orderId;
+            document.getElementById('peShipping').textContent = shippingLabel;
+            document.getElementById('peItemCount').textContent = itemCount;
+            document.getElementById('peSubtotal').textContent = formatRp(subtotal);
+            document.getElementById('peShippingFee').textContent = formatRp(shippingFee);
+            document.getElementById('peGrandTotal').textContent = formatRp(grandTotal);
+            document.getElementById('peTotalAmount').textContent = formatRp(grandTotal);
+
+            // Restore previously typed phone number if any
+            var phoneStorageKey = 'tamansatwa:ewalletPhone';
+            var phoneInput = document.getElementById('pePhoneInput');
+            var savedPhone = localStorage.getItem(phoneStorageKey);
+            if (savedPhone && phoneInput) {
+                phoneInput.value = savedPhone;
+            }
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function () {
+                    phoneInput.value = phoneInput.value.replace(/[^0-9+]/g, '');
+                });
+            }
+
+            // Copy nominal
+            var copyAmountBtn = document.getElementById('peCopyAmountBtn');
+            if (copyAmountBtn) {
+                copyAmountBtn.addEventListener('click', function () {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(String(grandTotal)).then(function () {
+                            if (window.TSToast) {
+                                window.TSToast.success('Berhasil disalin', 'Nominal pembayaran (' + formatRp(grandTotal) + ') disalin.');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // 15 minute countdown
+            var isEwalletLocked = false;
+            var remaining = 15 * 60 - 1;
+            var countdownEl = document.getElementById('peCountdown');
+
+            function applyEwalletStatusGuard(order) {
+                if (!order) return;
+                if (order.createdAtIso) {
+                    var createdMs = new Date(order.createdAtIso).getTime();
+                    if (Number.isFinite(createdMs)) {
+                        remaining = Math.max(0, Math.floor((createdMs + 15 * 60 * 1000 - Date.now()) / 1000));
+                    }
+                }
+                var rawSt = order.rawStatus || '';
+                if (rawSt && rawSt !== 'pending_payment') {
+                    isEwalletLocked = true;
+                    var payBtnEl = document.getElementById('pePayBtn');
+                    if (payBtnEl) payBtnEl.disabled = true;
+                    var payLbl = document.getElementById('pePayBtnLabel');
+                    if (payLbl) payLbl.textContent = order.status || 'Tidak Dapat Dibayar';
+                    if (countdownEl) countdownEl.textContent = order.status || 'Selesai';
+                    if (window.TSToast) {
+                        window.TSToast.warning('Status Pesanan: ' + (order.status || rawSt), 'Pesanan ini tidak lagi menunggu pembayaran.');
+                    }
+                }
+            }
+            applyEwalletStatusGuard(existingOrder);
+            if (orderParam && window.TokoOrders && typeof window.TokoOrders.fetchOrderFromApi === 'function') {
+                window.TokoOrders.fetchOrderFromApi(orderParam).then(function (fetched) {
+                    if (!fetched) return;
+                    existingOrder = fetched;
+                    applyEwalletStatusGuard(fetched);
+                }).catch(function () { });
+            }
+
+            window.setInterval(function () {
+                if (isEwalletLocked) return;
+                if (remaining <= 0) {
+                    if (countdownEl) countdownEl.textContent = '00:00';
+                    var payBtnEl = document.getElementById('pePayBtn');
+                    if (payBtnEl) payBtnEl.disabled = true;
+                    return;
+                }
+                remaining -= 1;
+                var m = String(Math.floor(remaining / 60)).padStart(2, '0');
+                var s = String(remaining % 60).padStart(2, '0');
+                if (countdownEl) countdownEl.textContent = m + ':' + s;
+            }, 1000);
+
+            var requestSent = false;
+            var statusBanner = document.getElementById('peStatusBanner');
+            var statusText = document.getElementById('peStatusText');
+            var payAppBtn = document.getElementById('pePayAppBtn');
+            var checkStatusBtn = document.getElementById('peCheckStatusBtn');
+
+            var peProofModalEl = document.getElementById('peProofModal');
+            var peProofInput = document.getElementById('peProofInput');
+            var peUploadZone = document.getElementById('peUploadZone');
+            var pePreviewWrap = document.getElementById('peProofPreviewWrap');
+            var pePreviewImg = document.getElementById('peProofPreviewImg');
+            var peRemoveProofBtn = document.getElementById('peProofRemoveBtn');
+            var peSubmitProofBtn = document.getElementById('peSubmitProofBtn');
+            var peSelectedFile = null;
+
+            if (peProofInput) {
+                peProofInput.addEventListener('change', function () {
+                    var file = peProofInput.files && peProofInput.files[0];
+                    if (!file) return;
+                    peSelectedFile = file;
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        if (pePreviewImg) pePreviewImg.src = ev.target.result;
+                        if (peUploadZone) peUploadZone.hidden = true;
+                        if (pePreviewWrap) pePreviewWrap.hidden = false;
+                        if (peSubmitProofBtn) peSubmitProofBtn.disabled = false;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (peRemoveProofBtn) {
+                peRemoveProofBtn.addEventListener('click', function () {
+                    peSelectedFile = null;
+                    if (peProofInput) peProofInput.value = '';
+                    if (pePreviewImg) pePreviewImg.removeAttribute('src');
+                    if (pePreviewWrap) pePreviewWrap.hidden = true;
+                    if (peUploadZone) peUploadZone.hidden = false;
+                    if (peSubmitProofBtn) peSubmitProofBtn.disabled = true;
+                });
+            }
+
+            if (peSubmitProofBtn) {
+                peSubmitProofBtn.addEventListener('click', function () {
+                    if (!peSelectedFile) return;
+                    peSubmitProofBtn.disabled = true;
+                    peSubmitProofBtn.textContent = 'Mengunggah...';
+                    var uploadPromise = (window.TS_API && typeof window.TS_API.uploadImage === 'function')
+                        ? window.TS_API.uploadImage(peSelectedFile).then(function (up) {
+                            if (!up || !up.url) throw new Error('Gagal mengunggah gambar bukti bayar.');
+                            return up.url;
+                        })
+                        : Promise.reject(new Error('Layanan unggah gambar tidak tersedia.'));
+
+                    uploadPromise.then(function (proofUrl) {
+                        var savedOrder = existingOrder && window.TokoOrders && typeof window.TokoOrders.submitPaymentProof === 'function'
+                            ? window.TokoOrders.submitPaymentProof(orderId, proofUrl)
+                            : ((window.TokoOrders && cart)
+                                ? window.TokoOrders.saveOrderFromCart(cart, {
+                                    orderId: orderId,
+                                    method: wallet.name,
+                                    status: 'Menunggu Verifikasi',
+                                    grandTotal: grandTotal,
+                                    proofImageUrl: proofUrl
+                                })
+                                : null);
+                        var syncPromise = (savedOrder && savedOrder._syncPromise) ? savedOrder._syncPromise : Promise.resolve();
+                        return syncPromise.then(function (remote) {
+                            if (remote && remote.order_code) {
+                                orderId = remote.order_code;
+                            }
+                            localStorage.removeItem('tamansatwa:tokoCart');
+                            localStorage.removeItem('tamansatwaCart');
+                            localStorage.removeItem('pelnigoCart');
+                            if (peProofModalEl && typeof bootstrap !== 'undefined') {
+                                bootstrap.Modal.getOrCreateInstance(peProofModalEl).hide();
+                            }
+                            var modalEl = document.getElementById('peSuccessModal');
+                            if (modalEl && typeof bootstrap !== 'undefined') {
+                                var txLink = modalEl.querySelector('a[href="mytransaction.html"]');
+                                if (txLink && !txLink.dataset.replaceBound) {
+                                    txLink.dataset.replaceBound = '1';
+                                    txLink.addEventListener('click', function (ev) {
+                                        ev.preventDefault();
+                                        window.location.replace('mytransaction.html');
+                                    });
+                                }
+                                modalEl.addEventListener('hidden.bs.modal', function () {
+                                    window.location.replace('mytransaction.html');
+                                }, { once: true });
+                                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                            } else {
+                                window.location.replace('mytransaction.html');
+                            }
+                        });
+                    }).catch(function (err) {
+                        if (window.TSToast) {
+                            window.TSToast.error('Gagal menyimpan pesanan', (err && err.message) || 'Silakan coba lagi.');
+                        }
+                    }).finally(function () {
+                        peSubmitProofBtn.disabled = false;
+                        peSubmitProofBtn.textContent = 'Kirim Bukti Pembayaran';
+                    });
+                });
+            }
+
+            function completePayment() {
+                if (peProofModalEl && typeof bootstrap !== 'undefined') {
+                    bootstrap.Modal.getOrCreateInstance(peProofModalEl).show();
+                }
+            }
+
+            if (payAppBtn) {
+                payAppBtn.addEventListener('click', function () {
+                    var phone = (phoneInput ? phoneInput.value : '').trim();
+                    var normalized = phone.replace(/^\+62/, '0');
+                    if (!/^08[0-9]{8,12}$/.test(normalized)) {
+                        if (window.TSToast) {
+                            window.TSToast.warning('Nomor HP belum valid', 'Masukkan nomor HP ' + wallet.name + ' yang valid (contoh: 081234567890).');
+                        }
+                        if (phoneInput) phoneInput.focus();
+                        return;
+                    }
+
+                    localStorage.setItem(phoneStorageKey, phone);
+
+                    if (!requestSent) {
+                        payAppBtn.disabled = true;
+                        document.getElementById('pePayBtnLabel').textContent = 'Menghubungkan ke ' + wallet.name + '...';
+
+                        window.setTimeout(function () {
+                            requestSent = true;
+                            payAppBtn.disabled = false;
+                            document.getElementById('pePayBtnLabel').textContent = 'Saya Sudah Bayar';
+                            if (statusText) {
+                                statusText.textContent = 'Permintaan bayar dikirim ke ' + wallet.name + ' (' + phone + '). Selesaikan dengan PIN di aplikasi, lalu klik Saya Sudah Bayar.';
+                            }
+                            if (statusBanner) {
+                                statusBanner.hidden = false;
+                            }
+                            if (window.TSToast) {
+                                window.TSToast.success('Permintaan Terkirim', 'Silakan cek notifikasi di aplikasi ' + wallet.name + ' Anda.');
+                            }
+                        }, 900);
+                        return;
+                    }
+
+                    completePayment();
+                });
+            }
+
+            if (checkStatusBtn) {
+                checkStatusBtn.addEventListener('click', function () {
+                    if (!requestSent) {
+                        if (window.TSToast) {
+                            window.TSToast.info('Menunggu Pembayaran', 'Klik "Bayar via ' + wallet.name + '" terlebih dahulu untuk mengirim tagihan.');
+                        }
+                        return;
+                    }
+                    completePayment();
+                });
+            }
+        })();
+    </script>
+    <script src="assets/js/payment-settings.js"></script>
+</body>
+
+</html>

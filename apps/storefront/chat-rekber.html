@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" translate="no" class="notranslate">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="google" content="notranslate">
+    <title>Chat Rekber | TAMANSATWA</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/chat-detail.css">
+    <style>
+        .cr-role-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 3px;
+            opacity: 0.78;
+        }
+        .cr-role-tag--admin {
+            color: #fbbf24;
+            opacity: 1;
+        }
+        .cd-msg-bubble--admin {
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            background: rgba(245, 158, 11, 0.12) !important;
+        }
+        .cr-quick-bar {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin-bottom: 10px;
+        }
+        .cr-quick-bar::-webkit-scrollbar {
+            display: none;
+        }
+        .cr-quick-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            border: 1px solid rgba(46, 184, 114, 0.32);
+            background: rgba(46, 184, 114, 0.12);
+            color: #34d382;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cr-quick-chip--admin {
+            border-color: rgba(245, 158, 11, 0.34);
+            background: rgba(245, 158, 11, 0.13);
+            color: #fbbf24;
+        }
+        .cr-toko-avatar-wrap {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #323232;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .cr-toko-avatar-wrap--sm {
+            width: 28px;
+            height: 28px;
+            align-self: flex-end;
+        }
+        .cr-toko-avatar {
+            width: 22px !important;
+            height: 22px !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            object-fit: contain !important;
+            display: block;
+        }
+        .cr-toko-avatar-wrap--sm .cr-toko-avatar {
+            width: 16px !important;
+            height: 16px !important;
+        }
+    </style>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="chat-detail-page">
+    <div class="cd-app">
+        <header class="cd-header">
+            <a href="transaksi-rekber.html" class="cd-back" id="crBackLink" aria-label="Kembali ke transaksi rekber">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <div class="cd-header-user">
+                <span class="cr-toko-avatar-wrap">
+                    <img class="cr-toko-avatar" id="crHeaderAvatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="Rekber TAMANSATWA">
+                </span>
+                <div class="cd-header-info">
+                    <h1 class="cd-header-name" id="crHeaderName">Chat Rekber</h1>
+                    <p class="cd-header-status" id="crHeaderStatus">Pembeli · Penjual · Admin Rekber</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="cd-body" id="cdBody">
+            <article class="cd-ad-card" id="cdAdCard">
+                <div class="cd-ad-cover">
+                    <img class="cd-ad-image" id="crEscrowImage" src="images/iklan/iklan-bsh-1.jpg" alt="">
+                </div>
+                <h2 class="cd-ad-title" id="crEscrowTitle">Transaksi Rekber TAMANSATWA</h2>
+                <div class="cd-ad-meta">
+                    <span class="cd-ad-location"><i class="ri-shield-check-line" aria-hidden="true"></i><span id="crEscrowCode">-</span></span>
+                    <span class="cd-ad-meta-sep">·</span>
+                    <span class="cd-ad-price" id="crEscrowTotal">-</span>
+                </div>
+                <a href="transaksi-rekber.html" class="cd-ad-btn" id="crEscrowCard">
+                    <i class="ri-shield-check-line" aria-hidden="true"></i>
+                    <span>Lihat Transaksi Rekber</span>
+                </a>
+            </article>
+
+            <div class="cd-messages" id="cdMessages"></div>
+        </main>
+
+        <footer class="cd-composer">
+            <div class="cr-quick-bar">
+                <button type="button" class="cr-quick-chip" data-msg="Halo, mohon update kondisi terbaru & jadwal kirimnya ya.">
+                    <i class="ri-camera-line" aria-hidden="true"></i><span>Update kondisi</span>
+                </button>
+                <button type="button" class="cr-quick-chip" data-msg="Apakah nomor resi pengiriman sudah tersedia?">
+                    <i class="ri-truck-line" aria-hidden="true"></i><span>Tanya resi</span>
+                </button>
+                <button type="button" class="cr-quick-chip cr-quick-chip--admin" data-msg="Mohon bantuan Admin Rekber untuk cek transaksi ini.">
+                    <i class="ri-shield-user-line" aria-hidden="true"></i><span>Panggil Admin</span>
+                </button>
+            </div>
+            <div class="cd-composer-inner">
+                <input type="file" id="crAttachInput" accept="image/*" hidden>
+                <button type="button" class="cd-attach" id="crAttachBtn" aria-label="Lampirkan gambar">
+                    <i class="ri-attachment-2"></i>
+                </button>
+                <textarea class="cd-input" id="cdInput" rows="1" placeholder="Ketik pesan..." aria-label="Ketik pesan"></textarea>
+                <button type="button" class="cd-send" id="cdSend" aria-label="Kirim pesan" disabled>
+                    <i class="ri-send-ins-line"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            function getMyRekberAvatarInfo() {
+                var session = null;
+                var profile = null;
+                try { session = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null'); } catch (e) { }
+                try { profile = JSON.parse(localStorage.getItem('ts-profile-data') || 'null'); } catch (e) { }
+                var email = String((session && session.user && session.user.email) || (profile && profile.email) || '').trim().toLowerCase();
+                var savedForEmail = '';
+                if (email) {
+                    try { savedForEmail = localStorage.getItem('ts-avatar:' + email) || ''; } catch (e) { }
+                }
+                var raw = (session && session.user && session.user.avatar_url) || savedForEmail || (profile && profile.avatar) || '';
+                if (raw === 'images/avatar/11.jpg' || raw === 'images/avatar/avatar-default.png' || raw.indexOf('data:image/svg+xml') === 0) {
+                    raw = '';
+                }
+                if (raw) {
+                    if (window.location.pathname.indexOf('/apps/storefront/') !== -1) {
+                        if (raw.indexOf('/v1/') === 0) raw = raw;
+                    } else {
+                        raw = raw.replace(/^https?:\/\/(?:127\.0\.0\.1|localhost):3001(?=\/v1\/)/i, '');
+                    }
+                }
+                var name = String((session && session.user && session.user.full_name) || (profile && profile.fullName) || 'Member').trim();
+                var parts = name.split(/\s+/).filter(Boolean);
+                var initials = parts.length >= 2
+                    ? (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase()
+                    : name.slice(0, 2).toUpperCase();
+                return { url: raw, initials: initials || 'TS' };
+            }
+
+            var MY_AVATAR_INFO = getMyRekberAvatarInfo();
+            var SELLER_AVATAR = 'images/avatar/1.webp';
+            var ADMIN_AVATAR = 'images/avatar/avatar-tamansatwa.svg?v=2';
+
+            function buildMyAvatarHtml() {
+                return MY_AVATAR_INFO.url
+                    ? '<img class="cd-msg-avatar" src="' + escapeHtml(MY_AVATAR_INFO.url) + '" alt="">'
+                    : '<span class="cd-msg-avatar" style="display:inline-flex;align-items:center;justify-content:center;background:#2eb872;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:0.03em;">' + escapeHtml(MY_AVATAR_INFO.initials) + '</span>';
+            }
+
+            var params = new URLSearchParams(window.location.search);
+            var escrowCode = params.get('code') || '';
+            var chatId = params.get('id') || 'robert';
+            var fromParam = params.get('from') || '';
+
+            var backParams = new URLSearchParams();
+            if (escrowCode) backParams.set('code', escrowCode);
+            else backParams.set('id', chatId);
+            if (fromParam) backParams.set('from', fromParam);
+            var backHref = 'transaksi-rekber.html?' + backParams.toString();
+
+            var backLink = document.getElementById('crBackLink');
+            var escrowCard = document.getElementById('crEscrowCard');
+            if (backLink) backLink.href = backHref;
+            if (escrowCard) escrowCard.href = backHref;
+
+            var headerName = document.getElementById('crHeaderName');
+            var headerStatus = document.getElementById('crHeaderStatus');
+            var escrowTitleEl = document.getElementById('crEscrowTitle');
+            var escrowCodeEl = document.getElementById('crEscrowCode');
+            var escrowTotalEl = document.getElementById('crEscrowTotal');
+            var escrowImgEl = document.getElementById('crEscrowImage');
+            var messagesEl = document.getElementById('cdMessages');
+            var bodyEl = document.getElementById('cdBody');
+            var inputEl = document.getElementById('cdInput');
+            var sendBtn = document.getElementById('cdSend');
+            var attachBtn = document.getElementById('crAttachBtn');
+            var attachInput = document.getElementById('crAttachInput');
+
+            var threadStorageKey = 'tamansatwa:rekberChat:' + (escrowCode || chatId || 'default');
+            var activeThreadId = null;
+            var escrowMeta = {
+                title: 'Transaksi Rekber TAMANSATWA',
+                sellerName: 'Penjual TAMANSATWA',
+                sellerPhone: '081290001122'
+            };
+
+            try {
+                activeThreadId = localStorage.getItem(threadStorageKey) || null;
+            } catch (e) { }
+
+            function escapeHtml(text) {
+                return String(text || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatClock(iso) {
+                var d = iso ? new Date(iso) : new Date();
+                if (isNaN(d.getTime())) d = new Date();
+                return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            }
+
+            function getBuyerIdentity() {
+                var session = null;
+                var profile = null;
+                try { session = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null'); } catch (e) { }
+                try { profile = JSON.parse(localStorage.getItem('ts-profile-data') || 'null'); } catch (e) { }
+                var name = (session && session.user && session.user.full_name) || (profile && profile.fullName) || 'Member TAMANSATWA';
+                var phone = (session && session.user && session.user.phone) || (profile && profile.phone) || '081200000000';
+                if (String(phone).length < 8) phone = '081200000000';
+                return { name: name, phone: phone };
+            }
+
+            function renderMessages(list) {
+                if (!list || !list.length) {
+                    messagesEl.innerHTML = '<div class="cd-empty" data-cr-empty="1">Belum ada pesan untuk transaksi Rekber ini. Mulai diskusi dengan penjual atau Admin Rekber.</div>';
+                    return;
+                }
+                messagesEl.innerHTML = list.map(function (m) {
+                    var isOut = m.sender_role === 'buyer';
+                    var isAdmin = m.sender_role === 'admin';
+                    var roleLabel = isAdmin ? 'Admin Rekber' : (m.sender_role === 'seller' ? 'Penjual' : 'Pembeli');
+                    var bubbleCls = 'cd-msg-bubble' + (isAdmin ? ' cd-msg-bubble--admin' : '');
+                    var roleCls = 'cr-role-tag' + (isAdmin ? ' cr-role-tag--admin' : '');
+                    var avatarHtml = isAdmin
+                        ? '<span class="cr-toko-avatar-wrap cr-toko-avatar-wrap--sm"><img class="cr-toko-avatar" src="' + ADMIN_AVATAR + '" alt=""></span>'
+                        : (isOut ? buildMyAvatarHtml() : '<img class="cd-msg-avatar" src="' + SELLER_AVATAR + '" alt="">');
+                    return '<div class="cd-msg cd-msg--' + (isOut ? 'out' : 'in') + '">' +
+                        avatarHtml +
+                        '<div class="' + bubbleCls + '">' +
+                            '<span class="' + roleCls + '">' + escapeHtml(m.sender_name || roleLabel) + ' · ' + roleLabel + '</span>' +
+                            '<p class="cd-msg-text">' + escapeHtml(m.body) + '</p>' +
+                            '<span class="cd-msg-time">' + formatClock(m.created_at) + '</span>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+                bodyEl.scrollTop = bodyEl.scrollHeight;
+            }
+
+            function appendOptimistic(text, buyerName) {
+                var emptyEl = messagesEl.querySelector('[data-cr-empty]');
+                if (emptyEl) messagesEl.innerHTML = '';
+                var html = '<div class="cd-msg cd-msg--out">' +
+                    buildMyAvatarHtml() +
+                    '<div class="cd-msg-bubble">' +
+                        '<span class="cr-role-tag">' + escapeHtml(buyerName) + ' · Pembeli</span>' +
+                        '<p class="cd-msg-text">' + escapeHtml(text) + '</p>' +
+                        '<span class="cd-msg-time">' + formatClock() + '</span>' +
+                    '</div>' +
+                '</div>';
+                messagesEl.insertAdjacentHTML('beforeend', html);
+                bodyEl.scrollTop = bodyEl.scrollHeight;
+            }
+
+            function loadEscrowMeta() {
+                if (!escrowCode || !window.TS_API) {
+                    if (escrowCodeEl) escrowCodeEl.textContent = escrowCode || chatId;
+                    return Promise.resolve();
+                }
+                return window.TS_API.getEscrow(escrowCode).then(function (esc) {
+                    if (!esc) return;
+                    escrowMeta.title = esc.ad_title || escrowMeta.title;
+                    escrowMeta.sellerName = esc.seller_name || escrowMeta.sellerName;
+                    escrowMeta.sellerPhone = esc.seller_phone || escrowMeta.sellerPhone;
+                    if (headerName) headerName.textContent = 'Chat Rekber · ' + esc.escrow_code;
+                    if (headerStatus) headerStatus.textContent = esc.seller_name + ' · Admin Rekber';
+                    if (escrowTitleEl) escrowTitleEl.textContent = esc.ad_title;
+                    if (escrowCodeEl) escrowCodeEl.textContent = esc.escrow_code + ' · ' + esc.status.replace(/_/g, ' ');
+                    if (escrowTotalEl) escrowTotalEl.textContent = 'Rp. ' + Number(esc.total_transfer || esc.deal_amount || 0).toLocaleString('id-ID');
+                    if (escrowImgEl && esc.ad_image_url) escrowImgEl.src = esc.ad_image_url;
+                }).catch(function () { });
+            }
+
+            function loadMessages() {
+                if (!window.TS_API) {
+                    renderMessages([]);
+                    return Promise.resolve();
+                }
+                if (activeThreadId) {
+                    return window.TS_API.getChatDetail(activeThreadId)
+                        .then(function (t) { renderMessages((t && t.messages) || []); })
+                        .catch(function () { renderMessages([]); });
+                }
+                return window.TS_API.getChatThreads()
+                    .then(function (res) {
+                        var items = Array.isArray(res && res.items) ? res.items : [];
+                        var matchKey = escrowCode ? ('REKBER ' + escrowCode) : '';
+                        var found = matchKey ? items.find(function (t) {
+                            return String(t.listing_title || '').indexOf(matchKey) !== -1;
+                        }) : null;
+                        if (found && found.id) {
+                            activeThreadId = found.id;
+                            try { localStorage.setItem(threadStorageKey, found.id); } catch (e) { }
+                            return window.TS_API.getChatDetail(found.id).then(function (t) {
+                                renderMessages((t && t.messages) || []);
+                            });
+                        }
+                        renderMessages([]);
+                    })
+                    .catch(function () { renderMessages([]); });
+            }
+
+            function sendMessageText(text) {
+                var body = String(text || '').trim();
+                if (!body) return;
+                var buyer = getBuyerIdentity();
+                appendOptimistic(body, buyer.name);
+
+                if (!window.TS_API) return;
+
+                if (activeThreadId) {
+                    window.TS_API.sendChatMessage(activeThreadId, {
+                        sender_role: 'buyer',
+                        sender_name: buyer.name,
+                        body: body
+                    }).then(loadMessages).catch(function () { });
+                    return;
+                }
+
+                var titlePrefix = escrowCode ? ('[REKBER ' + escrowCode + '] ') : '[REKBER] ';
+                window.TS_API.createChatThread({
+                    listing_id: chatId || null,
+                    listing_title: (titlePrefix + escrowMeta.title).slice(0, 160),
+                    buyer_name: buyer.name,
+                    buyer_phone: buyer.phone,
+                    seller_name: escrowMeta.sellerName,
+                    seller_phone: escrowMeta.sellerPhone,
+                    initial_message: body
+                }).then(function (created) {
+                    if (created && created.id) {
+                        activeThreadId = created.id;
+                        try { localStorage.setItem(threadStorageKey, created.id); } catch (e) { }
+                        renderMessages(created.messages || []);
+                    }
+                }).catch(function () { });
+            }
+
+            function submitInput() {
+                var text = inputEl.value.trim();
+                if (!text) return;
+                inputEl.value = '';
+                inputEl.style.height = 'auto';
+                sendBtn.disabled = true;
+                sendMessageText(text);
+            }
+
+            inputEl.addEventListener('input', function () {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+                sendBtn.disabled = !this.value.trim();
+            });
+
+            inputEl.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    submitInput();
+                }
+            });
+
+            sendBtn.addEventListener('click', submitInput);
+
+            document.querySelectorAll('.cr-quick-chip').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var msg = btn.getAttribute('data-msg') || '';
+                    if (!msg) return;
+                    inputEl.value = msg;
+                    inputEl.style.height = 'auto';
+                    inputEl.style.height = Math.min(inputEl.scrollHeight, 100) + 'px';
+                    sendBtn.disabled = false;
+                    inputEl.focus();
+                });
+            });
+
+            if (attachBtn && attachInput) {
+                attachBtn.addEventListener('click', function () { attachInput.click(); });
+                attachInput.addEventListener('change', function () {
+                    var file = attachInput.files && attachInput.files[0];
+                    if (!file || !window.TS_API || !window.TS_API.uploadImage) return;
+                    window.TS_API.uploadImage(file).then(function (up) {
+                        if (up && up.url) {
+                            sendMessageText('Lampiran foto: ' + up.url);
+                        }
+                    }).catch(function () {
+                        if (window.TSToast) window.TSToast.error('Gagal upload', 'Tidak dapat mengunggah lampiran.');
+                    });
+                });
+            }
+
+            loadEscrowMeta().then(loadMessages);
+            setInterval(loadMessages, 8000);
+        })();
+    </script>
+</body>
+
+</html>

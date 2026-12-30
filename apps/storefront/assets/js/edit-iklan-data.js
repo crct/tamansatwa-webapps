@@ -1,0 +1,207 @@
+(function () {
+	'use strict';
+
+	var BASE_LISTINGS = {
+		'bsh-silver-tabby': {
+			slug: 'bsh-silver-tabby',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'BSH',
+			title: 'BSH Silver Tabby Calon Queen',
+			price: 2800000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['cod', 'courier'],
+			gender: 'Betina',
+			age: '8 bulan',
+			certificate: 'Ada Sertifikat',
+			description: 'Kucing BSH silver tabby sehat, aktif, dan sudah vaksin lengkap. Cocok untuk calon queen atau companion. Pemeliharaan indoor, litter trained, dan tidak agresif.',
+			photos: ['images/iklan/iklan-bsh-1.jpg', 'images/iklan/iklan-bsh-2.jpg', 'images/iklan/iklan-bsh-3.jpg']
+		},
+		'kitten-persia-white': {
+			slug: 'kitten-persia-white',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'Persia',
+			title: 'Kitten Persia Solid White',
+			price: 1800000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['cod', 'pickup'],
+			gender: 'Jantan',
+			age: '3 bulan',
+			certificate: 'Tidak Ada Sertifikat',
+			description: 'Kitten Persia putih bersih, sehat, dan sudah mulai litter trained. Makan wet food dan dry food premium. Siap pindah ke rumah baru.',
+			photos: ['images/iklan/iklan-kucing-persia.jpg']
+		},
+		'maine-coon-cfa': {
+			slug: 'maine-coon-cfa',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'Maine Coon',
+			title: 'Maine Coon Pedigree CFA',
+			price: 5000000,
+			negotiable: false,
+			location: 'Jakarta Selatan',
+			delivery: ['courier', 'pickup'],
+			gender: 'Jantan',
+			age: '1 tahun',
+			certificate: 'Ada Sertifikat',
+			description: 'Maine Coon pedigree CFA dengan bulu lebat dan tubuh besar. Karakter jinak, cocok untuk keluarga. Sudah vaksin dan rutin grooming.',
+			photos: ['images/iklan/iklan-kucing-mainecoon.jpg']
+		},
+		'bengal-aktif': {
+			slug: 'bengal-aktif',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'Bengal',
+			title: 'Bengal Aktif & Sehat',
+			price: 0,
+			negotiable: false,
+			location: 'Jakarta Selatan',
+			delivery: ['pickup'],
+			gender: 'Betina',
+			age: '5 bulan',
+			certificate: 'Tidak Ada Sertifikat',
+			description: 'Kucing Bengal aktif dan sehat, siap adopsi ke pemilik yang bertanggung jawab. Sudah vaksin dasar dan de-worming.',
+			photos: ['images/iklan/iklan-kucing-bengal.jpg']
+		},
+		'bsh-british-blue': {
+			slug: 'bsh-british-blue',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'BSH',
+			title: 'BSH British Blue Bulu Tebal',
+			price: 3200000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['cod', 'courier', 'pickup'],
+			gender: 'Jantan',
+			age: '10 bulan',
+			certificate: 'Ada Sertifikat',
+			description: 'British Shorthair blue dengan bulu tebal dan wajah menggemaskan. Sehat, sudah steril, dan terbiasa indoor.',
+			photos: ['images/iklan/iklan-bsh-2.jpg']
+		},
+		'bsh-golden-shaded': {
+			slug: 'bsh-golden-shaded',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'BSH',
+			title: 'BSH Golden Shaded Pedigree',
+			price: 3500000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['cod', 'courier'],
+			gender: 'Betina',
+			age: '9 bulan',
+			certificate: 'Ada Sertifikat',
+			description: 'BSH golden shaded dengan warna bulu cantik dan mata besar. Pedigree lengkap, cocok untuk breeding atau companion.',
+			photos: ['images/iklan/iklan-bsh-3.jpg']
+		},
+		'bsh-cinnamon': {
+			slug: 'bsh-cinnamon',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'BSH',
+			title: 'BSH Cinnamon Bulu Lembut',
+			price: 3000000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['cod', 'pickup'],
+			gender: 'Jantan',
+			age: '7 bulan',
+			certificate: 'Ada Sertifikat',
+			description: 'BSH cinnamon dengan bulu lembut dan karakter tenang. Sudah vaksin lengkap dan terbiasa interaksi dengan manusia.',
+			photos: ['images/iklan/iklan-kucing-bsh-cinnamon.jpg']
+		},
+		'golden-retriever': {
+			slug: 'golden-retriever',
+			itemType: 'satwa',
+			type: 'anjing',
+			jenis: 'Golden Retriever',
+			title: 'Golden Retriever Sehat Aktif',
+			price: 4500000,
+			negotiable: false,
+			location: 'Jakarta Selatan',
+			delivery: ['pickup'],
+			gender: 'Jantan',
+			age: '1 tahun',
+			certificate: 'Ada Sertifikat',
+			description: 'Golden Retriever sehat, aktif, dan ramah. Sudah vaksin lengkap, cocok untuk keluarga dengan halaman.',
+			photos: ['images/iklan/iklan-anjing-golden.jpg']
+		},
+		'bsh-light-blue': {
+			slug: 'bsh-light-blue',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'BSH',
+			title: 'BSH Light Blue Gemesin',
+			price: 3500000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['cod', 'courier'],
+			gender: 'Betina',
+			age: '6 bulan',
+			certificate: 'Ada Sertifikat',
+			description: 'BSH light blue dengan ekspresi wajah menggemaskan. Sehat, aktif, dan sudah terbiasa grooming rutin.',
+			photos: ['images/iklan/iklan-kucing-bsh-lightblue.jpg']
+		},
+		'persia-flat-face': {
+			slug: 'persia-flat-face',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'Persia',
+			title: 'Persia Flat Face Bulu Panjang',
+			price: 2200000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['cod', 'pickup'],
+			gender: 'Betina',
+			age: '1 tahun',
+			certificate: 'Tidak Ada Sertifikat',
+			description: 'Kucing Persia flat face dengan bulu panjang lebat. Perlu perawatan grooming rutin. Karakter tenang dan penyayang.',
+			photos: ['images/iklan/iklan-kucing-persia.jpg']
+		},
+		'maine-coon-jantan': {
+			slug: 'maine-coon-jantan',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'Maine Coon',
+			title: 'Maine Coon Jantan Bulu Lebat',
+			price: 4200000,
+			negotiable: true,
+			location: 'Jakarta Selatan',
+			delivery: ['courier', 'pickup'],
+			gender: 'Jantan',
+			age: '14 bulan',
+			certificate: 'Ada Sertifikat',
+			description: 'Maine Coon jantan dengan bulu sangat lebat dan tubuh besar. Sehat, sudah vaksin, dan cocok untuk pecinta kucing besar.',
+			photos: ['images/iklan/iklan-kucing-mainecoon.jpg']
+		},
+		'bengal-adopsi': {
+			slug: 'bengal-adopsi',
+			itemType: 'satwa',
+			type: 'kucing',
+			jenis: 'Bengal',
+			title: 'Bengal Playful Siap Adopsi',
+			price: 0,
+			negotiable: false,
+			location: 'Jakarta Selatan',
+			delivery: ['pickup'],
+			gender: 'Jantan',
+			age: '4 bulan',
+			certificate: 'Tidak Ada Sertifikat',
+			description: 'Kucing Bengal playful dan sehat, siap adopsi. Sudah vaksin dasar. Cocok untuk pemilik yang aktif dan menyayangi hewan.',
+			photos: ['images/iklan/iklan-kucing-bengal.jpg']
+		}
+	};
+
+	window.TSEditIklanData = {
+		getBySlug: function (slug) {
+			if (!slug || !BASE_LISTINGS[slug]) {
+				return null;
+			}
+			return JSON.parse(JSON.stringify(BASE_LISTINGS[slug]));
+		}
+	};
+})();

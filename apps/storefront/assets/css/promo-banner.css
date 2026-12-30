@@ -1,0 +1,781 @@
+.ts-promo-banner-modal .ts-promo-banner-header {
+    grid-template-columns: 1fr auto;
+    padding-top: 0;
+}
+
+.ts-promo-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ts-primary, #2eb872);
+}
+
+.ts-promo-banner-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ts-primary, #2eb872);
+    box-shadow: 0 0 0 3px rgba(46, 184, 114, 0.2);
+}
+
+.ts-promo-banner-body {
+    padding-top: 4px;
+}
+
+.ts-promo-banner-image-wrap {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    aspect-ratio: 4 / 3;
+}
+
+.ts-promo-banner-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ts-promo-banner-title {
+    margin: 0 0 15px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.ts-promo-banner-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.ts-promo-banner-modal .ts-filter-sheet-footer {
+    padding-top: 8px;
+}
+
+.ts-promo-banner-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    text-decoration: none;
+    text-align: center;
+}
+
+.ts-promo-banner-cta i {
+    font-size: 18px;
+}
+
+.ts-detail-footer-banner-wrap {
+    width: 100%;
+    padding: 15px 16px 0px;
+}
+
+.ts-detail-footer-banner-wrap .ts-promo-banner-trigger {
+    display: block;
+    width: 100%;
+}
+
+.ts-detail-footer-banner-wrap .bnr-footer {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* Transparent Floating Welcome Promo Popup (Shopee / Tokopedia style) */
+.ts-welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    background: rgba(0, 0, 0, 0.66);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+}
+
+.ts-welcome-overlay.is-visible {
+    opacity: 1;
+}
+
+.ts-welcome-stage {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: transparent;
+    font-family: 'Quicksand', sans-serif;
+    transform: scale(0.88) translateY(14px);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+}
+
+.ts-welcome-stage * {
+    font-family: 'Quicksand', sans-serif;
+}
+
+.ts-welcome-overlay.is-visible .ts-welcome-stage {
+    transform: scale(1) translateY(0);
+}
+
+.ts-welcome-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2eb872 0%, #15803d 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(46, 184, 114, 0.42);
+    margin-bottom: 8px;
+}
+
+.ts-welcome-headline {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow:
+        0 3px 0 #0f5132,
+        0 6px 18px rgba(0, 0, 0, 0.72);
+}
+
+.ts-welcome-subline {
+    margin: 4px 0 12px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fde047;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.ts-welcome-visual {
+    position: relative;
+    width: 280px;
+    height: 170px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: -14px;
+    z-index: 2;
+}
+
+.ts-welcome-pedestal {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 248px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #34d399 0%, #059669 62%, #065f46 100%);
+    box-shadow:
+        0 10px 26px rgba(16, 185, 129, 0.55),
+        inset 0 3px 6px rgba(255, 255, 255, 0.45);
+    z-index: 1;
+}
+
+.ts-welcome-pack {
+    position: absolute;
+    bottom: 18px;
+    width: 108px;
+    height: 126px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.52);
+    background: #ffffff;
+}
+
+.ts-welcome-pack.is-left {
+    left: 14px;
+    transform: rotate(-11deg) scale(0.9);
+    z-index: 2;
+}
+
+.ts-welcome-pack.is-right {
+    right: 14px;
+    transform: rotate(11deg) scale(0.9);
+    z-index: 2;
+}
+
+.ts-welcome-pack.is-center {
+    left: 50%;
+    bottom: 22px;
+    width: 120px;
+    height: 140px;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.ts-welcome-sparkle {
+    position: absolute;
+    font-size: 16px;
+    line-height: 1;
+    color: #fde047;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    z-index: 4;
+    animation: tsWelcomeFloat 2.4s ease-in-out infinite;
+}
+
+.ts-welcome-sparkle.is-1 {
+    top: 8px;
+    left: 10px;
+    animation-delay: 0s;
+}
+
+.ts-welcome-sparkle.is-2 {
+    top: 14px;
+    right: 12px;
+    animation-delay: 0.6s;
+}
+
+.ts-welcome-sparkle.is-3 {
+    bottom: 32px;
+    left: 0;
+    font-size: 13px;
+    animation-delay: 1.1s;
+}
+
+.ts-welcome-sparkle.is-4 {
+    bottom: 36px;
+    right: 2px;
+    font-size: 13px;
+    animation-delay: 1.5s;
+}
+
+@keyframes tsWelcomeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-5px) scale(1.12);
+    }
+}
+
+.ts-welcome-badge-box {
+    position: relative;
+    z-index: 3;
+    width: 248px;
+    padding: 18px 16px 16px;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #10b981 0%, #059669 55%, #047857 100%);
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.52),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.ts-welcome-discount-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ts-welcome-discount-label {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.05;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.ts-welcome-discount-value {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: #fde047;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ts-welcome-period {
+    margin: 8px 0 12px;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.24);
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.ts-welcome-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fde047 0%, #facc15 60%, #eab308 100%);
+    color: #111827 !important;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.36);
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.ts-welcome-cta:active {
+    transform: scale(0.97);
+}
+
+.ts-welcome-close {
+    margin-top: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    background: rgba(15, 23, 42, 0.55);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.ts-welcome-close:hover {
+    background: rgba(15, 23, 42, 0.8);
+    transform: scale(1.06);
+}
+
+/* ── Theme 2: Dog Food (Stacked Poster Typography Behind Cutout Puppy + TAMANSATWA Theme) ── */
+.ts-welcome-stage.is-dog,
+.ts-welcome-stage.is-artwork {
+    max-width: 316px;
+}
+
+.ts-welcome-artwork-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    transition: transform 0.16s ease;
+}
+
+.ts-welcome-artwork-link:active {
+    transform: scale(0.98);
+}
+
+.ts-welcome-artwork-img {
+    display: block;
+    width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    height: auto;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+}
+
+.ts-welcome-stage.is-video-artwork .ts-welcome-artwork-link {
+    position: relative;
+}
+
+.ts-welcome-artwork-video-src {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ts-welcome-artwork-canvas {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    background: transparent !important;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.ts-welcome-artwork-canvas.is-ready {
+    opacity: 1;
+}
+
+.ts-welcome-stage.is-video-artwork .ts-welcome-artwork-poster {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ts-welcome-stage.is-video-artwork:has(.ts-welcome-artwork-canvas.is-ready) .ts-welcome-artwork-poster {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ts-welcome-dog-kicker3d svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.ts-welcome-dog-kicker3d text {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.ts-welcome-dog-poster {
+    position: relative;
+    width: 312px;
+    height: 276px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: -14px;
+    z-index: 3;
+}
+
+.ts-welcome-dog-typo {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ts-welcome-dog-tilt-top {
+    align-self: flex-start;
+    margin-left: 34px;
+    margin-bottom: -2px;
+    transform: rotate(-12deg);
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #1f2937;
+    border: 1px solid rgba(253, 224, 71, 0.6);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fde047;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.ts-welcome-dog-big {
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 8px #ffffff;
+    text-shadow: none;
+}
+
+.ts-welcome-dog-big.is-line1 {
+    font-size: 40px;
+    color: #fde047;
+}
+
+.ts-welcome-dog-big.is-line2 {
+    font-size: 48px;
+    color: #2eb872;
+}
+
+.ts-welcome-dog-tilt-side {
+    position: absolute;
+    right: 6px;
+    top: 64px;
+    transform: rotate(10deg);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #2eb872;
+    border: 1.5px solid #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.ts-welcome-dog-offer {
+    position: absolute;
+    left: -4px;
+    bottom: 20px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+.ts-welcome-dog-offer-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #e5e7eb;
+    margin-bottom: 1px;
+}
+
+.ts-welcome-dog-offer-pct {
+    font-size: 28px;
+    line-height: 0.9;
+    font-weight: 700;
+    color: #fde047;
+}
+
+.ts-welcome-dog-offer-word {
+    font-size: 21px;
+    line-height: 0.95;
+    font-weight: 700;
+    color: #fde047;
+    margin-bottom: 3px;
+}
+
+.ts-welcome-dog-offer-brush {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+}
+
+.ts-welcome-dog-offer-brush svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.ts-welcome-dog-offer-brush span {
+    position: relative;
+    z-index: 1;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.ts-welcome-dog-heart {
+    position: absolute;
+    right: 16px;
+    bottom: 92px;
+    z-index: 4;
+    font-size: 22px;
+    color: #2eb872;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+    transform: rotate(12deg);
+    animation: tsWelcomeFloat 2.6s ease-in-out infinite;
+}
+
+.ts-welcome-dog-portrait {
+    position: relative;
+    width: 194px;
+    height: auto;
+    max-height: 186px;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.62));
+    z-index: 3;
+    pointer-events: none;
+}
+
+.ts-welcome-dog-treat {
+    position: absolute;
+    bottom: 6px;
+    right: 0;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    z-index: 4;
+    pointer-events: none;
+}
+
+.ts-welcome-stage.is-dog .ts-welcome-badge-box {
+    width: 268px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ts-welcome-stage.is-dog .ts-welcome-period {
+    position: relative;
+    z-index: 2;
+    margin: 0 0 -10px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #fde047;
+    border: 2px solid #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #111827;
+}
+
+.ts-welcome-stage.is-dog .ts-welcome-cta {
+    position: relative;
+    z-index: 1;
+    padding: 16px 18px 12px;
+    border-radius: 24px;
+    background: #2eb872;
+    border: 2px solid #ffffff;
+    color: #ffffff !important;
+    box-shadow: none;
+}
+
+/* ── Theme 3: PetSpot Register (Map Pin & Directory Showcase, TAMANSATWA Theme) ── */
+.ts-welcome-stage.is-petspot .ts-welcome-kicker {
+    background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
+    color: #111827;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+}
+
+.ts-welcome-petspot-visual {
+    position: relative;
+    width: 284px;
+    height: 174px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -12px;
+    z-index: 2;
+}
+
+.ts-welcome-radar {
+    position: absolute;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    border: 2px dashed rgba(46, 184, 114, 0.65);
+    background: radial-gradient(circle, rgba(46, 184, 114, 0.28) 0%, rgba(46, 184, 114, 0) 72%);
+}
+
+.ts-welcome-spot-card {
+    position: absolute;
+    width: 96px;
+    height: 112px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+    background: #111827;
+}
+
+.ts-welcome-spot-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ts-welcome-spot-card span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4px 6px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ts-welcome-spot-card.is-left {
+    left: 10px;
+    bottom: 18px;
+    transform: rotate(-9deg);
+    z-index: 2;
+}
+
+.ts-welcome-spot-card.is-right {
+    right: 10px;
+    bottom: 18px;
+    transform: rotate(9deg);
+    z-index: 2;
+}
+
+.ts-welcome-spot-card.is-center {
+    width: 112px;
+    height: 128px;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.ts-welcome-pin-badge {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2eb872 0%, #059669 100%);
+    border: 2.5px solid #ffffff;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.ts-welcome-stage.is-petspot .ts-welcome-badge-box {
+    background: linear-gradient(155deg, #111827 0%, #064e3b 65%, #065f46 100%);
+    border: 1.5px solid rgba(250, 204, 21, 0.45);
+}
+
+.ts-welcome-stage.is-petspot .ts-welcome-discount-value {
+    font-size: 38px;
+}
+
+.ts-welcome-stage.is-petspot .ts-welcome-cta {
+    background: linear-gradient(135deg, #fde047 0%, #facc15 60%, #eab308 100%);
+    color: #111827 !important;
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.35);
+}

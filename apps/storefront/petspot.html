@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34">
+    <title>Pet Spot | TAMANSATWA</title>
+    <meta name="description" content="Temukan pet shop, grooming, play park, pet cafe, klinik, dan rumah sakit hewan terpercaya di sekitarmu melalui TAMANSATWA Pet Spot.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=36">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=25">
+    <link rel="stylesheet" href="assets/css/petspot.css?v=37">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="TamanSatwa AI Discovery">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky">
+                <div class="un-block-left">
+                    <div class="un-user-profile">
+                        <a href="user.html" aria-label="profile">
+                            <picture>
+                                <source data-srcset="images/avatar/11.webp" type="image/webp">
+                                <img class="lazy img-avatar" data-src="images/avatar/11.jpg" alt="">
+                            </picture>
+                        </a>
+                    </div>
+                </div>
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <section class="main-search-header">
+                <div class="content-search">
+                    <div class="form-group with_icon">
+                        <div class="input_group ps-search-input-group">
+                            <input type="search" class="form-control rounded-pill" id="psSearch" placeholder="Cari pet spot ...">
+                            <div class="icon">
+                                <i class="ri-search-2-line"></i>
+                            </div>
+                            <button type="button" class="ps-search-location" id="psUserLocation" aria-label="Lokasi kamu">
+                                <i class="ri-map-pin-line" aria-hidden="true"></i>
+                                <span id="psUserLocationLabel">Jakarta</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-box-filter" data-bs-toggle="modal" data-bs-target="#mdllFilter">
+                        <span class="btn-box-filter-lottie" data-lottie="images/icon-setting.json" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="un-section-seller ps-subcategory-section category-menu-sticky">
+                <div class="un-block-horizontal">
+                    <div class="swiper ps-subcategory-swiper" id="ps-subcategory-menu">
+                        <div class="swiper-wrapper" id="psSubcategoryWrapper">
+                            <div class="swiper-slide">
+                                <button type="button" class="ps-sub-pill is-active" data-ps-sub="all" aria-pressed="true">Semua Tipe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="unSwiper-cards ps-banner-section">
+                <div class="ps-banner-swiper-wrap">
+                    <div class="swiper ps-banner-swiper" id="psBannerSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-kategori-1.jpg"
+                                    data-promo-title="Pet Spot Baru Hadir di Kotamu — Voucher Rp50.000 Menanti!"
+                                    data-promo-desc="Rayakan pembukaan mitra Pet Spot baru di TAMANSATWA. Dapatkan voucher layanan senilai Rp50.000 untuk kunjungan pertama."
+                                    data-promo-url="https://tamansatwa.id/promo/petspot-grand-opening"
+                                    data-promo-cta="Klaim Voucher">
+                                    <picture>
+                                        <source data-srcset="images/banner-kategori-1.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-kategori-1.jpg" alt="Grand Opening Pet Spot Partner">
+                                    </picture>
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-kategori-2.jpg"
+                                    data-promo-title="Grooming Mewah, Harga Biasa — Diskon 30% untuk 100 Booking Pertama!"
+                                    data-promo-desc="Promo grooming dan spa hewan di Pet Spot pilihan. Booking melalui TAMANSATWA dan nikmati diskon 30% untuk 100 pelanggan pertama."
+                                    data-promo-url="https://tamansatwa.id/promo/grooming-30"
+                                    data-promo-cta="Booking Grooming">
+                                    <picture>
+                                        <source data-srcset="images/banner-kategori-2.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-kategori-2.jpg" alt="Diskon Grooming 30 Persen">
+                                    </picture>
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                    data-promo-image="images/banner-kategori-3.jpg"
+                                    data-promo-title="Minggu Seru Bareng Anabul! Akses Playground Gratis Tiap Hari Minggu"
+                                    data-promo-desc="Ajak hewan peliharaanmu bermain di play park mitra TAMANSATWA. Gratis akses playground setiap hari Minggu bulan ini."
+                                    data-promo-url="https://tamansatwa.id/promo/playground-gratis"
+                                    data-promo-cta="Cari Play Park">
+                                    <picture>
+                                        <source data-srcset="images/banner-kategori-3.jpg" type="image/jpeg">
+                                        <img class="lazy big-image" data-src="images/banner-kategori-3.jpg" alt="Playground Gratis Setiap Minggu">
+                                    </picture>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination ps-banner-pagination"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PET SPOT REKOMENDASI -->
+            <section class="unSwiper-cards ps-recommended-section margin-b-20" id="psRecommendedSection" aria-label="Pet Spot Rekomendasi" hidden>
+                <div class="un-title-default">
+                    <div class="text">
+                        <h2>Pet Spot Rekomendasi</h2>
+                    </div>
+                </div>
+                <div class="content-cards-iklan margin-t-10">
+                    <div class="swiper ps-recommended-slider" id="psRecommendedSwiper">
+                        <div class="swiper-wrapper" id="psRecommendedWrapper"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="discover-iklan-section ps-listing-section" id="psListingSection" aria-label="Daftar semua pet spot">
+                <div class="un-title-default margin-y-15">
+                    <div class="text">
+                        <h2>Semua Pet Spot</h2>
+                    </div>
+                    <div class="un-block-right">
+                        <div class="pi-select-wrap">
+                            <select class="form-select pi-select ps-sort-select" id="psSort" aria-label="Urutkan pet spot">
+                                <option value="nearest" selected>Terdekat</option>
+                                <option value="newest">Terbaru</option>
+                                <option value="rating-desc">Rating Tertinggi</option>
+                                <option value="popular">Paling Populer</option>
+                                <option value="name-asc">Nama A–Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="ps-listing-grid" id="psListingGrid"></div>
+            </section>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current"><i class="ri-home-5-line"></i></div>
+                        <div class="icon_active"><i class="ri-home-5-fill"></i></div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink" aria-label="Toko">
+                        <div class="icon_current"><i class="ri-store-line"></i></div>
+                        <div class="icon_active"><i class="ri-store-fill"></i></div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan" aria-expanded="false" aria-controls="footer-post-submenu" class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json" aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+                    <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current"><i class="ri-calendar-schedule-line"></i></div>
+                        <div class="icon_active"><i class="ri-calendar-schedule-fill"></i></div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current"><i class="ri-user-4-line"></i></div>
+                        <div class="icon_active"><i class="ri-user-4-fill"></i></div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        window.PS_SUBCATEGORIES = [
+            { key: 'pet-shop', label: 'Pet Shop' },
+            { key: 'pet-care', label: 'Pet Care' },
+            { key: 'play-park', label: 'Play Park' },
+            { key: 'pet-cafe', label: 'Pet Cafe' },
+            { key: 'klinik-vet', label: 'Klinik & Vet' },
+            { key: 'rumah-sakit', label: 'Rumah Sakit Hewan' }
+        ];
+
+        window.TS_FILTER_CONFIG = {
+            mode: 'subcategory-only',
+            jenisLabel: 'Tipe Pet Spot',
+            subs: window.PS_SUBCATEGORIES
+        };
+    </script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/filter-modal.js?v=13"></script>
+    <script src="assets/js/promo-banner.js?v=25"></script>
+    <script src="assets/js/add.js?v=26"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/petspot-brand-cover.js?v=36"></script></script>
+    <script src="assets/js/petspot.js?v=40"></script>
+    <script src="assets/js/ts-seo.js?v=25"></script>
+</body>
+
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <base href="/">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34">
+    <title>Profil Penjual | TAMANSATWA</title>
+    <meta name="description" content="Lihat profil penjual dan semua iklan hewan serta tanaman dari penjual terpercaya di TAMANSATWA.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=27">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@5.1.0/fonts/remixicon.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/seller-detail.css?v=3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>
+        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky">
+                <div class="un-block-left">
+                    <div class="un-user-profile">
+                        <a href="user.html" aria-label="profile">
+                            <picture>
+                                <source data-srcset="images/avatar/11.webp" type="image/webp">
+                                <img class="lazy img-avatar" data-src="images/avatar/11.jpg" alt="">
+                            </picture>
+                        </a>
+                    </div>
+                </div>
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <div id="sdPageContent">
+                <section class="main-search-header">
+                    <div class="content-search">
+                        <div class="form-group with_icon">
+                            <div class="input_group sd-search-input-group">
+                                <input type="search" class="form-control rounded-pill" id="sdSearch" placeholder="Cari iklan penjual...">
+                                <div class="icon">
+                                    <i class="ri-search-2-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="unSwiper-cards sd-banner-section">
+                    <div class="sd-banner-swiper-wrap">
+                        <div class="swiper sd-banner-swiper" id="sdBannerSwiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                        data-promo-image="images/banner-kategori-1.jpg"
+                                        data-promo-title="Eksklusif dari Seller Favoritmu — Diskon 10% Khusus Pembeli Baru!"
+                                        data-promo-desc="Nikmati diskon 10% untuk semua iklan aktif dari penjual ini. Berlaku untuk pembeli baru yang checkout melalui TAMANSATWA."
+                                        data-promo-url="https://tamansatwa.id/promo/seller-spesial"
+                                        data-promo-cta="Lihat Promo Penjual">
+                                        <picture>
+                                            <source data-srcset="images/banner-kategori-1.jpg" type="image/jpeg">
+                                            <img class="lazy big-image" data-src="images/banner-kategori-1.jpg" alt="Promo Spesial dari Penjual">
+                                        </picture>
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                        data-promo-image="images/banner-kategori-2.jpg"
+                                        data-promo-title="Satu Klik, Siap Rawat! Paket Hewan + Pakan 1 Bulan Super Hemat"
+                                        data-promo-desc="Paket bundling hewan dan pakan starter 1 bulan untuk transaksi minimal Rp500.000. Hemat lebih banyak saat belanja dari seller terverifikasi."
+                                        data-promo-url="https://tamansatwa.id/promo/bundle-pakan"
+                                        data-promo-cta="Pilih Paket Bundle">
+                                        <picture>
+                                            <source data-srcset="images/banner-kategori-2.jpg" type="image/jpeg">
+                                            <img class="lazy big-image" data-src="images/banner-kategori-2.jpg" alt="Bundle Hewan dan Pakan Starter">
+                                        </picture>
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="#" class="item-card-iklan ts-promo-banner-trigger"
+                                        data-promo-image="images/banner-kategori-3.jpg"
+                                        data-promo-title="Tenang 7 Hari Penuh — Garansi Kesehatan + Dukungan Dokter Hewan"
+                                        data-promo-desc="Setiap hewan dari penjual ini dilengkapi garansi kesehatan 7 hari dengan dukungan konsultasi dokter hewan mitra TAMANSATWA."
+                                        data-promo-url="https://tamansatwa.id/promo/garansi-kesehatan"
+                                        data-promo-cta="Pelajari Garansi">
+                                        <picture>
+                                            <source data-srcset="images/banner-kategori-3.jpg" type="image/jpeg">
+                                            <img class="lazy big-image" data-src="images/banner-kategori-3.jpg" alt="Garansi Kesehatan 7 Hari">
+                                        </picture>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination sd-banner-pagination"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sd-seller-card" id="sdSellerProfile" aria-label="Penjual Terverifikasi"></section>
+
+                <section class="discover-iklan-section sd-listing-section" aria-label="Daftar iklan penjual">
+                    <div class="un-title-default margin-y-15 sd-listing-toolbar">
+                        <div class="sd-toolbar-col">
+                            <div class="pi-select-wrap">
+                                <select class="form-select pi-select sd-cat-select" id="sdCategory" aria-label="Pilih kategori">
+                                    <option value="all" selected>Semua Kategori</option>
+                                    <option value="kucing">Kucing</option>
+                                    <option value="anjing">Anjing</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="sd-toolbar-col">
+                            <div class="pi-select-wrap">
+                                <select class="form-select pi-select sd-sort-select" id="sdSort" aria-label="Urutkan iklan">
+                                    <option value="newest" selected>Iklan Terbaru</option>
+                                    <option value="price-asc">Harga Terendah</option>
+                                    <option value="price-desc">Harga Tertinggi</option>
+                                    <option value="popular">Paling Populer</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sd-listing-grid" id="sdListingGrid"></div>
+                </section>
+            </div>
+
+            <div class="sd-not-found sd-page-hidden" id="sdNotFound">
+                Penjual tidak ditemukan. <a href="index.html">Kembali ke beranda</a>
+            </div>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current"><i class="ri-home-5-line"></i></div>
+                        <div class="icon_active"><i class="ri-home-5-fill"></i></div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink" aria-label="Toko">
+                        <div class="icon_current"><i class="ri-store-line"></i></div>
+                        <div class="icon_active"><i class="ri-store-fill"></i></div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan" aria-expanded="false" aria-controls="footer-post-submenu" class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json" aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+                    <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current"><i class="ri-calendar-schedule-line"></i></div>
+                        <div class="icon_active"><i class="ri-calendar-schedule-fill"></i></div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current"><i class="ri-user-4-line"></i></div>
+                        <div class="icon_active"><i class="ri-user-4-fill"></i></div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/filter-modal.js?v=13"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/promo-banner.js?v=30"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script>
+        (function () {
+            var catLabels = {
+                kucing: 'Kucing',
+                anjing: 'Anjing',
+                ikan: 'Ikan',
+                burung: 'Burung',
+                reptil: 'Reptil',
+                mamalia: 'Mamalia',
+                ayam: 'Ayam'
+            };
+
+            var sellers = {
+                robert: { name: 'Robert Mainecoon', avatar: 'images/avatar/1.webp', rating: '4.9', sold: 24, memberSince: '2023', location: 'Jakarta' },
+                siti: { name: 'Siti Cattery', avatar: 'images/avatar/3.webp', rating: '4.8', sold: 18, memberSince: '2022', location: 'Bandung' },
+                budi: { name: 'Budi Shorthair', avatar: 'images/avatar/13.webp', rating: '4.7', sold: 11, memberSince: '2024', location: 'Surabaya' },
+                andi: { name: 'Andi Retriever', avatar: 'images/avatar/7.webp', rating: '4.9', sold: 9, memberSince: '2023', location: 'Yogyakarta' },
+                rina: { name: 'Rina Pomworld', avatar: 'images/avatar/11.jpg', rating: '4.8', sold: 15, memberSince: '2022', location: 'Medan' },
+                dewi: { name: 'Dewi Shihtzu', avatar: 'images/avatar/8.webp', rating: '4.6', sold: 7, memberSince: '2024', location: 'Bali' },
+                joko: { name: 'Joko Koifarm', avatar: 'images/avatar/9.webp', rating: '4.9', sold: 31, memberSince: '2021', location: 'Bandung' },
+                maya: { name: 'Maya Koipond', avatar: 'images/avatar/10.webp', rating: '4.7', sold: 12, memberSince: '2023', location: 'Malang' },
+                fajar: { name: 'Fajar Birdnest', avatar: 'images/avatar/14.webp', rating: '4.5', sold: 8, memberSince: '2024', location: 'Bekasi' },
+                nina: { name: 'Nina Aviary', avatar: 'images/avatar/11.webp', rating: '4.8', sold: 14, memberSince: '2023', location: 'Depok' },
+                'kura-sulcata': { name: 'Hendra Sulcata', avatar: 'images/avatar/13.webp', rating: '4.6', sold: 6, memberSince: '2024', location: 'Tangerang' },
+                'capybara-juvenile': { name: 'Arif Capybara', avatar: 'images/avatar/14.webp', rating: '4.9', sold: 3, memberSince: '2022', location: 'Solo' },
+                'ayam-silkie': { name: 'Rudi Silkie', avatar: 'images/avatar/7.webp', rating: '4.7', sold: 19, memberSince: '2023', location: 'Makassar' }
+            };
+
+            var allListings = [
+                { id: 'robert', sellerId: 'robert', cat: 'kucing', title: 'BSH Silver Tabby Calon Queen Impian', image: 'images/iklan/iklan-bsh-1.jpg', location: 'Jakarta', price: 2800000, likes: 128, posted: 2 },
+                { id: 'siti', sellerId: 'siti', cat: 'kucing', title: 'BSH British Blue Bulu Tebal & Empuk', image: 'images/iklan/iklan-bsh-2.jpg', location: 'Bandung', price: 3200000, likes: 94, posted: 5 },
+                { id: 'budi', sellerId: 'budi', cat: 'kucing', title: 'BSH Golden Shaded Pedigree Lengkap', image: 'images/iklan/iklan-bsh-3.jpg', location: 'Surabaya', price: 3500000, likes: 76, posted: 7 },
+                { id: 'kk-bsh-cinnamon', sellerId: 'siti', cat: 'kucing', title: 'BSH Cinnamon Bulu Lembut & Manja', image: 'images/iklan/iklan-kucing-bsh-cinnamon.jpg', location: 'Bandung', price: 3000000, likes: 64, posted: 3 },
+                { id: 'kk-bsh-lightblue', sellerId: 'budi', cat: 'kucing', title: 'BSH Light Blue Gemesin & Lucu', image: 'images/iklan/iklan-kucing-bsh-lightblue.jpg', location: 'Surabaya', price: 3500000, likes: 112, posted: 4 },
+                { id: 'kk-mainecoon', sellerId: 'robert', cat: 'kucing', title: 'Maine Coon Pedigree CFA', image: 'images/iklan/iklan-kucing-mainecoon.jpg', location: 'Yogyakarta', price: 5000000, likes: 47, posted: 6 },
+                { id: 'kk-persia', sellerId: 'siti', cat: 'kucing', title: 'Kitten Persia Solid White Betina 4bln', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Depok', price: 0, likes: 93, posted: 0 },
+                { id: 'kk-bengal', sellerId: 'robert', cat: 'kucing', title: 'Bengal Aktif & Sehat Siap Adopsi', image: 'images/iklan/iklan-kucing-bengal.jpg', location: 'Jakarta', price: 0, likes: 86, posted: 8 },
+                { id: 'kk-serval', sellerId: 'budi', cat: 'kucing', title: 'Kucing Domestik Sehat Siap Adopsi', image: 'images/iklan/iklan-kucing-serval.jpg', location: 'Bali', price: 8000000, likes: 58, posted: 9 },
+                { id: 'kk-bsh-calico', sellerId: 'robert', cat: 'kucing', title: 'BSH Calico Betina Sehat Aktif', image: 'images/iklan/iklan-bsh-1.jpg', location: 'Tangerang', price: 2600000, likes: 71, posted: 10 },
+                { id: 'kk-persia-2', sellerId: 'siti', cat: 'kucing', title: 'Persia Flat Face Bulu Panjang', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Bekasi', price: 1800000, likes: 52, posted: 11 },
+                { id: 'kk-mainecoon-2', sellerId: 'robert', cat: 'kucing', title: 'Maine Coon Jantan Bulu Lebat', image: 'images/iklan/iklan-kucing-mainecoon.jpg', location: 'Semarang', price: 4200000, likes: 39, posted: 12 },
+                { id: 'kk-ragdoll', sellerId: 'siti', cat: 'kucing', title: 'Ragdoll Blue Point Jinak & Tenang', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Malang', price: 4500000, likes: 61, posted: 4 },
+                { id: 'kk-sphynx', sellerId: 'budi', cat: 'kucing', title: 'Sphynx Kitten Sehat Bulu Halus', image: 'images/iklan/iklan-bsh-2.jpg', location: 'Surabaya', price: 12000000, likes: 44, posted: 6 },
+                { id: 'kk-scottish', sellerId: 'robert', cat: 'kucing', title: 'Scottish Fold Telinga Lipat Imut', image: 'images/iklan/iklan-bsh-3.jpg', location: 'Jakarta', price: 3800000, likes: 73, posted: 3 },
+                { id: 'kk-abyssinian', sellerId: 'siti', cat: 'kucing', title: 'Abyssinian Aktif Warna Golden', image: 'images/iklan/iklan-kucing-bengal.jpg', location: 'Bandung', price: 2900000, likes: 55, posted: 7 },
+                { id: 'kk-norwegian', sellerId: 'budi', cat: 'kucing', title: 'Norwegian Forest Cat Bulu Lebat', image: 'images/iklan/iklan-kucing-mainecoon.jpg', location: 'Medan', price: 5500000, likes: 48, posted: 5 },
+                { id: 'kk-munchkin', sellerId: 'robert', cat: 'kucing', title: 'Munchkin Short Leg Playful', image: 'images/iklan/iklan-kucing-bsh-cinnamon.jpg', location: 'Solo', price: 3100000, likes: 67, posted: 2 },
+                { id: 'kk-himalayan', sellerId: 'siti', cat: 'kucing', title: 'Himalayan Colourpoint Bulu Panjang', image: 'images/iklan/iklan-kucing-persia.jpg', location: 'Denpasar', price: 2700000, likes: 59, posted: 9 },
+                { id: 'andi', sellerId: 'andi', cat: 'anjing', title: 'Golden Retriever Puppy Sahabat Setia Keluarga', image: 'images/iklan/iklan-anjing-golden.jpg', location: 'Yogyakarta', price: 4200000, likes: 142, posted: 3 },
+                { id: 'rina', sellerId: 'rina', cat: 'anjing', title: 'Pomeranian Mini Lucu Seukuran Telapak Tangan', image: 'images/iklan/iklan-anjing-pom.jpg', location: 'Medan', price: 2950000, likes: 88, posted: 4 },
+                { id: 'dewi', sellerId: 'dewi', cat: 'anjing', title: 'Shih Tzu Imperial Bulu Panjang Mewah', image: 'images/iklan/iklan-anjing-shihtzu.jpg', location: 'Bali', price: 2400000, likes: 61, posted: 6 },
+                { id: 'joko', sellerId: 'joko', cat: 'ikan', title: 'Koi Kohaku Warna Merah Putih Cerah', image: 'images/iklan/iklan-ikan-koi.jpg', location: 'Bandung', price: 450000, likes: 67, posted: 1 },
+                { id: 'maya', sellerId: 'maya', cat: 'ikan', title: 'Koi Sanke Show Grade Ekor Sempurna', image: 'images/iklan/iklan-koi-sanke.jpg', location: 'Malang', price: 850000, likes: 53, posted: 3 },
+                { id: 'fajar', sellerId: 'fajar', cat: 'burung', title: 'Lovebird Green Orange Aktif & Sehat', image: 'images/iklan/iklan-burung-lovebird.jpg', location: 'Bekasi', price: 320000, likes: 45, posted: 2 },
+                { id: 'nina', sellerId: 'nina', cat: 'burung', title: 'Lovebird Pastel DF Gacor Sehari-hari', image: 'images/iklan/iklan-burung-lovebird-2.jpg', location: 'Depok', price: 380000, likes: 52, posted: 4 },
+                { id: 'kura-sulcata', sellerId: 'kura-sulcata', cat: 'reptil', title: 'Kura Sulcata Baby DOC Stabil & Makan Rajin', image: 'images/iklan/iklan-kura.jpg', location: 'Tangerang', price: 650000, likes: 39, posted: 7 },
+                { id: 'capybara-juvenile', sellerId: 'capybara-juvenile', cat: 'mamalia', title: 'Capybara Juvenile Eksotis & Jinak', image: 'images/iklan/iklan-capybara.jpg', location: 'Solo', price: 12500000, likes: 213, posted: 14 },
+                { id: 'ayam-silkie', sellerId: 'ayam-silkie', cat: 'ayam', title: 'Ayam Silkie Putih Bulu Halus Seperti Kapas', image: 'images/iklan/iklan-ayam-silky.jpg', location: 'Makassar', price: 275000, likes: 34, posted: 5 }
+            ];
+
+            var SD_MID_BANNERS = ['images/banner-kategori-2.jpg'];
+            var SD_ITEMS_PER_BANNER = 8;
+
+            var params = new URLSearchParams(window.location.search);
+            var pathSellerSlug = (window.location.pathname.match(/^\/seller\/([^/?#]+)/i) || [])[1];
+            var rawSellerId = params.get('id') || (pathSellerSlug ? decodeURIComponent(pathSellerSlug) : '') || '';
+            var sellerId = rawSellerId.toLowerCase();
+            var seller = sellers[sellerId] || null;
+            var sellerListings = allListings.filter(function (item) {
+                return item.sellerId === sellerId;
+            });
+
+            var pageContentEl = document.getElementById('sdPageContent');
+            var notFoundEl = document.getElementById('sdNotFound');
+            var profileEl = document.getElementById('sdSellerProfile');
+            var gridEl = document.getElementById('sdListingGrid');
+            var sortEl = document.getElementById('sdSort');
+            var categoryEl = document.getElementById('sdCategory');
+            var searchEl = document.getElementById('sdSearch');
+
+            function showNotFoundState(show) {
+                if (pageContentEl) pageContentEl.classList.toggle('sd-page-hidden', show);
+                if (notFoundEl) notFoundEl.classList.toggle('sd-page-hidden', !show);
+            }
+
+            if (!seller || !sellerListings.length) {
+                showNotFoundState(true);
+            } else {
+                document.title = seller.name + ' | Profil Penjual TAMANSATWA';
+            }
+
+            var activeCat = 'all';
+            var activeSort = 'newest';
+            var searchQuery = '';
+            var PRICE_FILTER_DEFAULT = [500000, 10000000];
+            var activeFilter = {
+                locationLabel: '',
+                locationType: '',
+                priceMin: null,
+                priceMax: null
+            };
+
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatPrice(value) {
+                if (!value) {
+                    return 'Rp. 0';
+                }
+                return 'Rp. ' + value.toLocaleString('id-ID');
+            }
+
+            var monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            function formatPostedDate(daysAgo) {
+                var days = Number(daysAgo);
+                if (!days) {
+                    return 'hari ini';
+                }
+
+                var date = new Date();
+                date.setHours(0, 0, 0, 0);
+                date.setDate(date.getDate() - days);
+
+                return date.getDate() + ' ' + monthLabels[date.getMonth()] + ' ' + String(date.getFullYear()).slice(-2);
+            }
+
+            function initSellerVerifiedLottie() {
+                var el = document.querySelector('.sd-seller-verified-lottie[data-lottie]');
+                if (!el || typeof lottie === 'undefined' || el.dataset.lottieLoaded === 'true') {
+                    return;
+                }
+
+                el.dataset.lottieLoaded = 'true';
+                lottie.loadAnimation({
+                    container: el,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: el.dataset.lottie
+                });
+            }
+
+            function resolveSellerAvatar(rawAvatar, name) {
+                var val = String(rawAvatar || '').trim();
+                if (val && val.indexOf('images/avatar/11.') === -1 && val !== 'images/avatar/1.webp') {
+                    if (window.location.pathname.indexOf('/apps/storefront/') !== -1 && val.indexOf('/v1/') === 0) {
+                        return 'http://' + (window.location.hostname || '127.0.0.1') + ':3001' + val;
+                    }
+                    return val;
+                }
+                var parts = String(name || 'TS').trim().split(/\s+/).filter(Boolean);
+                var initials = parts.length >= 2
+                    ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+                    : String(parts[0] || 'TS').slice(0, 2).toUpperCase();
+                var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+                    '<rect width="80" height="80" rx="40" fill="#2eb872"/>' +
+                    '<text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="700">' +
+                    escapeHtml(initials) + '</text></svg>';
+                return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+            }
+
+            function renderSellerProfile() {
+                if (!profileEl) {
+                    return;
+                }
+
+                var avatarSrc = resolveSellerAvatar(seller.avatar, seller.name);
+                var isSellerVerified = Boolean(seller.isVerified);
+                var cardTitle = isSellerVerified ? 'Penjual Terverifikasi' : 'Informasi Penjual';
+                var verifiedBadgeHtml = isSellerVerified
+                    ? '<span class="sd-seller-verified-lottie" data-lottie="images/icon-verified.json" aria-label="Penjual terverifikasi" role="img"></span>'
+                    : '';
+                profileEl.setAttribute('aria-label', cardTitle);
+                profileEl.innerHTML =
+                    '<div class="sd-card-title-row">' +
+                        '<h3 class="sd-card-title">' + cardTitle + '</h3>' +
+                        '<span class="sd-seller-member">Member sejak ' + escapeHtml(seller.memberSince) + '</span>' +
+                    '</div>' +
+                    '<div class="sd-seller">' +
+                        '<span class="sd-seller-avatar-link">' +
+                            '<span class="sd-seller-avatar-wrap">' +
+                                '<img class="sd-seller-avatar" src="' + escapeHtml(avatarSrc) + '" alt="' + escapeHtml(seller.name) + '">' +
+                                verifiedBadgeHtml +
+                            '</span>' +
+                        '</span>' +
+                        '<div class="sd-seller-info">' +
+                            '<div class="sd-seller-name-row">' +
+                                '<p class="sd-seller-name">' + escapeHtml(seller.name) + '</p>' +
+                                '<span class="sd-seller-location"><i class="ri-map-pin-line" aria-hidden="true"></i>' + escapeHtml(seller.location) + '</span>' +
+                            '</div>' +
+                            '<p class="sd-seller-stats">' +
+                                '<span><strong><i class="ri-star-fill"></i> ' + escapeHtml(seller.rating) + '</strong></span>' +
+                                '<span class="sd-seller-stat-item"><span class="sd-seller-sold-count">' + sellerListings.length + '</span> Iklan Aktif</span>' +
+                            '</p>' +
+                        '</div>' +
+                    '</div>';
+            }
+
+            function isPriceFilterActive() {
+                return activeFilter.priceMin !== null && activeFilter.priceMax !== null;
+            }
+
+            function matchesLocation(item) {
+                if (!activeFilter.locationLabel) {
+                    return true;
+                }
+                if (activeFilter.locationType === 'nearby') {
+                    return true;
+                }
+
+                var city = item.location.toLowerCase();
+                var label = activeFilter.locationLabel.toLowerCase();
+                return label.indexOf(city) !== -1 || city.indexOf(label) !== -1;
+            }
+
+            function getFilteredListings() {
+                var result = sellerListings.filter(function (item) {
+                    if (activeCat !== 'all' && item.cat !== activeCat) {
+                        return false;
+                    }
+                    if (!matchesLocation(item)) {
+                        return false;
+                    }
+                    if (isPriceFilterActive()) {
+                        var price = item.price || 0;
+                        if (price < activeFilter.priceMin || price > activeFilter.priceMax) {
+                            return false;
+                        }
+                    }
+                    if (!searchQuery) {
+                        return true;
+                    }
+                    var haystack = (item.title + ' ' + item.location + ' ' + (catLabels[item.cat] || item.cat)).toLowerCase();
+                    return haystack.indexOf(searchQuery) !== -1;
+                });
+
+                result.sort(function (a, b) {
+                    if (activeSort === 'price-asc') {
+                        return a.price - b.price;
+                    }
+                    if (activeSort === 'price-desc') {
+                        return b.price - a.price;
+                    }
+                    if (activeSort === 'popular') {
+                        return b.likes - a.likes;
+                    }
+                    return a.posted - b.posted;
+                });
+
+                return result;
+            }
+
+            function buildCard(item) {
+                var href = '/iklan/' + encodeURIComponent(item.slug || item.id);
+                var catBadge = catLabels[item.cat] || item.cat;
+                return '<div class="item-card-gradual bg-transparent" data-sd-cat="' + escapeHtml(item.cat) + '">' +
+                    '<a href="' + href + '" class="body-card">' +
+                        '<div class="cover-iklan">' +
+                            '<span class="card-category-badge">' + escapeHtml(catBadge) + '</span>' +
+                            '<picture>' +
+                                '<source data-srcset="' + escapeHtml(item.image) + '" type="image/jpeg">' +
+                                '<img class="lazy img-cover" data-src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '">' +
+                            '</picture>' +
+                        '</div>' +
+                        '<div class="title-card-iklan">' +
+                            '<div class="side-one">' +
+                                '<h2>' + escapeHtml(item.title) + '</h2>' +
+                                '<div class="card-price">' +
+                                    '<p class="card-location"><i class="ri-map-pin-line" aria-hidden="true"></i>' + escapeHtml(item.location) + '</p>' +
+                                    '<p class="card-posted">' + escapeHtml(formatPostedDate(item.posted)) + '</p>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</a>' +
+                    '<div class="footer-card">' +
+                        '<div class="starting-bad">' +
+                            '<h4>' + formatPrice(item.price) + '</h4>' +
+                        '</div>' +
+                        '<div class="btn-like-click">' +
+                            '<div class="btnLike">' +
+                                '<input type="checkbox">' +
+                                '<span class="count-likes">' + item.likes + '</span>' +
+                                '<i class="ri-heart-3-line"></i>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            function buildMidBanner(bannerIndex) {
+                var image = SD_MID_BANNERS[bannerIndex % SD_MID_BANNERS.length];
+                var featured = sellerListings[0];
+                var href = featured ? 'iklan-detail.html?id=' + encodeURIComponent(featured.id) : '#';
+                return '<a href="' + href + '" class="sd-mid-banner">' +
+                    '<img class="lazy" data-src="' + image + '" alt="Promo iklan ' + escapeHtml(seller.name) + '">' +
+                '</a>';
+            }
+
+            function renderListings() {
+                var items = getFilteredListings();
+                if (!items.length) {
+                    gridEl.innerHTML = '<p class="sd-listing-empty">Tidak ada iklan untuk filter ini.</p>';
+                    return;
+                }
+
+                var html = [];
+                var bannerCount = 0;
+
+                items.forEach(function (item, index) {
+                    html.push(buildCard(item));
+
+                    if ((index + 1) % SD_ITEMS_PER_BANNER === 0 && index + 1 < items.length) {
+                        html.push(buildMidBanner(bannerCount));
+                        bannerCount += 1;
+                    }
+                });
+
+                gridEl.innerHTML = html.join('');
+                if (window.TSLazyLoad) {
+                    window.TSLazyLoad.update();
+                }
+            }
+
+            function initSdBannerSwiper() {
+                var bannerEl = document.getElementById('sdBannerSwiper');
+                if (!bannerEl || typeof Swiper === 'undefined') {
+                    return;
+                }
+
+                var sdBannerSwiper = new Swiper('#sdBannerSwiper', Object.assign({
+                    slidesPerView: 1,
+                    spaceBetween: 0,
+                    loop: true,
+                    speed: 500,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true
+                    },
+                    pagination: {
+                        el: '#sdBannerSwiper .sd-banner-pagination',
+                        clickable: true
+                    }
+                }, window.TamansatwaSwiper ? window.TamansatwaSwiper.getTapFixDefaults() : {}));
+
+                if (window.TamansatwaSwiper) {
+                    window.TamansatwaSwiper.bindDirectLinkNavigation(bannerEl, sdBannerSwiper, {
+                        linkSelector: 'a.ts-promo-banner-trigger',
+                        promoBanner: true
+                    });
+                }
+            }
+
+            document.addEventListener('tamansatwa:filterapply', function (event) {
+                var detail = event.detail || {};
+
+                activeFilter.locationLabel = detail.locationLabel || '';
+                activeFilter.locationType = detail.locationType || '';
+
+                if (detail.locationLabel) {
+                    localStorage.setItem('tamansatwa:userLocation', detail.locationLabel);
+                }
+
+                if (detail.priceMin !== PRICE_FILTER_DEFAULT[0] || detail.priceMax !== PRICE_FILTER_DEFAULT[1]) {
+                    activeFilter.priceMin = detail.priceMin;
+                    activeFilter.priceMax = detail.priceMax;
+                } else {
+                    activeFilter.priceMin = null;
+                    activeFilter.priceMax = null;
+                }
+
+                renderListings();
+            });
+
+            if (categoryEl) {
+                categoryEl.addEventListener('change', function () {
+                    activeCat = categoryEl.value;
+                    renderListings();
+                });
+            }
+
+            if (sortEl) {
+                sortEl.addEventListener('change', function () {
+                    activeSort = sortEl.value;
+                    renderListings();
+                });
+            }
+
+            if (searchEl) {
+                searchEl.addEventListener('input', function () {
+                    searchQuery = searchEl.value.trim().toLowerCase();
+                    renderListings();
+                });
+            }
+
+            if (seller && sellerListings.length) {
+                renderSellerProfile();
+                initSellerVerifiedLottie();
+                initSdBannerSwiper();
+                renderListings();
+            }
+
+            if (window.TS_API && typeof window.TS_API.getListings === 'function' && sellerId) {
+                var apiBase = (window.location.pathname.indexOf('/apps/storefront/') !== -1)
+                    ? ('http://' + (window.location.hostname || '127.0.0.1') + ':3001/v1')
+                    : '/v1';
+                var sellerProfileReq = fetch(apiBase + '/users/seller/' + encodeURIComponent(sellerId))
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .catch(function () { return null; });
+
+                Promise.all([window.TS_API.getListings(), sellerProfileReq]).then(function (results) {
+                    var res = results[0];
+                    var apiSeller = results[1];
+                    var items = (res && Array.isArray(res.items)) ? res.items : [];
+                    var slugify = function (s) {
+                        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                    };
+                    var matched = items.filter(function (item) {
+                        if (item.status && item.status !== 'active') return false;
+                        var sName = String(item.seller_name || '').toLowerCase();
+                        var sId = String(item.seller_id || '').toLowerCase();
+                        return sId === sellerId ||
+                            sName === sellerId ||
+                            slugify(sName) === sellerId ||
+                            String(item.id || '').toLowerCase() === sellerId ||
+                            (seller && sName === String(seller.name || '').toLowerCase());
+                    });
+                    if (!matched.length && !apiSeller) return;
+
+                    var first = matched[0] || {};
+                    var apiMemberYear = (apiSeller && apiSeller.created_at)
+                        ? String(new Date(apiSeller.created_at).getFullYear())
+                        : (first.created_at ? String(new Date(first.created_at).getFullYear()) : String(new Date().getFullYear()));
+                    if (!seller) {
+                        seller = {
+                            name: (apiSeller && apiSeller.full_name) || first.seller_name || rawSellerId,
+                            avatar: (apiSeller && apiSeller.avatar_url) || first.seller_avatar_url || '',
+                            rating: '4.9',
+                            sold: 0,
+                            memberSince: apiMemberYear,
+                            location: (apiSeller && apiSeller.city) || first.city || first.location || 'Jakarta',
+                            isVerified: apiSeller ? Boolean(apiSeller.is_verified) : false
+                        };
+                    } else if (apiSeller) {
+                        if (apiSeller.avatar_url) seller.avatar = apiSeller.avatar_url;
+                        if (apiSeller.created_at) seller.memberSince = apiMemberYear;
+                        if (apiSeller.city) seller.location = apiSeller.city;
+                        seller.isVerified = Boolean(apiSeller.is_verified);
+                    }
+                    var apiMapped = matched.map(function (item) {
+                        return {
+                            id: item.id,
+                            slug: item.slug || item.id,
+                            sellerId: sellerId,
+                            cat: String(item.category || 'kucing').toLowerCase(),
+                            title: item.title,
+                            image: item.image_url || 'images/iklan/iklan-bsh-1.jpg',
+                            location: item.city || item.location || 'Jakarta',
+                            price: typeof item.price === 'number' ? item.price : 0,
+                            likes: item.likes_count || 0,
+                            posted: 0
+                        };
+                    });
+                    var apiIds = {};
+                    apiMapped.forEach(function (m) { apiIds[m.id] = true; });
+                    sellerListings = apiMapped.concat((sellerListings || []).filter(function (s) { return !apiIds[s.id]; }));
+                    document.title = seller.name + ' | Profil Penjual TAMANSATWA';
+                    showNotFoundState(false);
+                    renderSellerProfile();
+                    initSellerVerifiedLottie();
+                    initSdBannerSwiper();
+                    renderListings();
+                    if (window.TSLazyLoad) window.TSLazyLoad.update();
+                }).catch(function () {});
+            }
+
+            if (window.TSLazyLoad) {
+                window.TSLazyLoad.update();
+            }
+        })();
+    </script>
+</body>
+
+</html>

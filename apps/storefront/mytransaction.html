@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <!-- <meta name="theme-color" content="#ffffff"> -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Riwayat Transaksi | TAMANSATWA - Marketplace Hewan dan Tanaman</title>
+    <meta name="description" content="Pantau status pesanan, pembayaran, dan riwayat transaksi beli-jual hewan serta tanaman Anda di TAMANSATWA. Semua aktivitas marketplace dalam satu tempat.">
+    <meta name="keywords" content="riwayat transaksi, status pesanan, pesanan hewan, pesanan tanaman, tracking order, TAMANSATWA marketplace" />
+    <meta name="author" content="TAMANSATWA">
+    <meta name="publisher" content="TAMANSATWA">
+    <meta name="copyright" content="TAMANSATWA">
+    <meta name="language" content="Indonesian">
+    <meta name="geo.region" content="ID">
+    <meta name="robots" content="noindex, follow">
+    <meta name="abstract" content="Halaman riwayat dan status transaksi pengguna TAMANSATWA.">
+    <meta name="topic" content="Riwayat transaksi marketplace hewan dan tanaman">
+    <meta name="summary" content="Lacak semua pesanan hewan dan tanaman yang pernah Anda beli atau jual.">
+    <meta name="classification" content="E-commerce, Transaksi, Pesanan">
+    <meta name="apple-mobile-web-app-title" content="TAMANSATWA">
+    <meta name="application-name" content="TAMANSATWA">
+    <link rel="canonical" href="https://tamansatwa.com/mytransaction.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TAMANSATWA">
+    <meta property="og:title" content="Riwayat Transaksi | TAMANSATWA">
+    <meta property="og:description" content="Pantau pesanan dan transaksi hewan serta tanaman Anda di TAMANSATWA.">
+    <meta property="og:image" content="https://tamansatwa.com/images/favicon.png">
+    <meta property="og:url" content="https://tamansatwa.com/mytransaction.html">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Riwayat Transaksi | TAMANSATWA">
+    <meta name="twitter:description" content="Kelola dan pantau transaksi marketplace hewan & tanaman.">
+    <meta name="twitter:image" content="https://tamansatwa.com/images/favicon.png">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <!-- IOS SUPPORT -->
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/vendors/zuck_stories/zuck.min.css">
+    <style>
+        .mt-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100dvh - 300px);
+            padding: 32px 20px;
+            text-align: center;
+            gap: 12px;
+        }
+        .mt-empty-state[hidden] {
+            display: none !important;
+        }
+        .mt-empty-lottie {
+            width: 84px;
+            height: 84px;
+        }
+        [data-theme="dark"] .mt-empty-lottie svg [stroke="rgb(0,0,0)"],
+        [data-theme="dark"] .mt-empty-lottie svg [stroke="rgb(0, 0, 0)"],
+        [data-theme="dark"] .mt-empty-lottie svg [stroke="#000000"],
+        [data-theme="dark"] .mt-empty-lottie svg [stroke="#000"] {
+            stroke: #ffffff !important;
+        }
+        .mt-empty-text {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--ts-text-secondary, #9ca3af);
+        }
+    </style>
+    <!-- Font -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/mytransaction.css">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="header-always-visible">
+    <!-- ===================================
+      START LOADER PAGE
+    ==================================== -->
+    <section class="loader-page" id="loaderPage">
+        <div class="loader-page-content">
+            <div class="loader-page-lottie" data-lottie="images/icon-rusa.json" aria-hidden="true"></div>        </div>
+    </section>
+    <script src="assets/js/page-loader.js"></script>
+
+    <!-- START WRAPPER -->
+    <div id="wrapper">
+        <!-- START CONTENT -->
+        <div id="content">
+
+            <!-- HEADER -->
+            <header class="default heade-sticky">
+                <div class="un-block-left">
+                    <div class="un-user-profile">
+                        <a href="user.html" aria-label="profile">
+                            <picture>
+                                <source data-srcset="images/avatar/11.webp" type="image/webp">
+                                <img class="lazy img-avatar" data-src="images/avatar/11.jpg" alt="">
+                            </picture>
+                        </a>
+                    </div>
+                </div>
+                <div class="un-item-logo">
+                    <a href="index.html">
+                        <img class="logo-img light-mode" src="images/logo-tamansatwa-fill.svg" alt="TAMANSATWA">
+                        <img class="logo-img dark-mode" src="images/logo-tamansatwa.svg" alt="TAMANSATWA">
+                    </a>
+                </div>
+                <div class="un-block-right">
+                    <div class="un-notification">
+                        <a href="chat.html" aria-label="Pesan">
+                            <i class="ri-message-3-line"></i>
+                        </a>
+                        <span class="bull-activity"></span>
+                    </div>
+                </div>
+            </header>
+            <!-- HEADER -->
+
+            <!-- SPACE STICKY -->
+            <div class="space-sticky"></div>
+            <!-- SPACE STICKY -->
+
+            <!-- SEARCH -->
+            <section class="main-search-header">
+                <div class="content-search">
+                    <div class="form-group with_icon">
+                        <div class="input_group">
+                            <input type="search" class="form-control rounded-pill" placeholder="Cari transaksi kamu disini...">
+                            <div class="icon">
+                                <i class="ri-search-2-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- SEARCH -->
+
+            <!-- TAB JENIS ORDER -->
+            <div class="tabs-order padding-x-20 padding-t-15">
+                <ul class="nav nav-tabs nav-tabs-order">
+                    <li class="nav-item">
+                        <button class="nav-link active" type="button" data-order-tab="all">
+                            Semua
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" type="button" data-order-tab="ongoing">
+                            Berlangsung
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" type="button" data-order-tab="done">
+                            Selesai
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <!-- TAB JENIS ORDER -->
+
+            <!-- ORDER TOKO DINAMIS (HASIL CHECKOUT) -->
+            <section class="un-section-seller" id="mtTokoOrdersSection" hidden></section>
+            <section class="un-section-seller" id="mtRekberApiSection" hidden></section>
+            <!-- ORDER TOKO DINAMIS (HASIL CHECKOUT) -->
+
+            <!-- TRANSAKSI PRODUK TOKO -->
+            <section class="un-section-seller">
+
+                <div class="item-card-gradual bg-transparent margin-15" data-order-status="done" data-tx-id="TRX-TOKO-260705" data-mt-detail-mode="href" data-mt-detail-href="transaksi-toko.html?id=TRX-TOKO-260705">
+                    <div class="body-card text-start">
+                        <div class="title-card-iklan margin-0 align-items-start">
+                            <div class="side-one d-flex align-items-center justify-content-start">
+                                <div class="image-user">
+                                    <span class="mt-toko-avatar-wrap">
+                                        <img class="mt-toko-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="TAMANSATWA OFC">
+                                    </span>
+                                </div>
+                                <div class="margin-l-15">
+                                    <h3>TAMANSATWA OFC</h3>
+                                    <span class="mt-status-pill mt-status-pill--done">Produk Toko · Selesai</span>
+                                </div>
+                            </div>
+                            <div class="mt-card-menu">
+                                <button type="button" class="mt-card-menu-toggle btn-like-click fave-product" aria-label="Menu transaksi" aria-expanded="false" aria-haspopup="true">
+                                    <span class="btnLike" aria-hidden="true">
+                                        <i class="ri-more-2-line"></i>
+                                    </span>
+                                </button>
+                                <div class="up-menu-panel mt-card-menu-panel" hidden>
+                                    <button type="button" data-mt-menu-action="detail">
+                                        <i class="ri-file-list-3-line" aria-hidden="true"></i> Lihat detail
+                                    </button>
+                                    <button type="button" class="is-danger" data-mt-menu-action="delete">
+                                        <i class="ri-delete-bin-6-line" aria-hidden="true"></i> Hapus transaksi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-cart mt-transaction-meta margin-t-20 margin-b-10">
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>ID Transaksi</p>
+                                    <h4>TRX-TOKO-260705</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Tanggal</p>
+                                    <h4>5 Jul 2026</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Pengiriman</p>
+                                    <h4>Kurir Toko</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Status</p>
+                                    <h4 class="mt-transaction-status">Selesai</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-toko-cart-list">
+                            <div class="mt-toko-cart-item">
+                                <a href="produk-detail.html?id=toko-mk-6">
+                                    <img class="mt-toko-cart-thumb" src="images/toko/makanan-kucing-6.webp?v=2" alt="Equilibrio Adult Cat Food 1.5kg">
+                                </a>
+                                <div class="mt-toko-cart-info">
+                                    <a href="produk-detail.html?id=toko-mk-6" class="mt-toko-cart-title">Equilibrio Adult Cat Food 1.5kg</a>
+                                    <div class="mt-toko-cart-bottom">
+                                        <div class="mt-toko-cart-prices">
+                                            <p class="mt-toko-cart-unit-price">Rp. 143.000 &times; 1</p>
+                                            <p class="mt-toko-cart-subtotal">Rp. 143.000</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="transaksi-toko.html?id=TRX-TOKO-260705" class="mt-toko-more-btn">
+                                <span>Selengkapnya (+4 produk lainnya)</span>
+                                <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer-card mt-toko-cart-footer">
+                        <div>
+                            <p class="mt-toko-cart-total-label">Total Pembayaran (5 Produk · 6 pcs)</p>
+                            <p class="mt-toko-cart-total-val">Rp. 321.000</p>
+                        </div>
+                    </div>
+
+                    <a href="transaksi-toko.html?id=TRX-TOKO-260705" class="footer-card footer-card-detail text-decoration-none">
+                        <h4 class="fs-13 mb-0">Lihat Detail</h4>
+                        <span class="detail-arrow" aria-hidden="true">
+                            <i class="ri-arrow-right-line"></i>
+                        </span>
+                    </a>
+                </div>
+
+            </section>
+            <!-- TRANSAKSI PRODUK TOKO -->
+
+            <!-- TRANSAKSI REKBER -->
+            <section class="un-section-seller" hidden>
+
+                <div class="item-card-gradual bg-transparent margin-15" data-order-status="ongoing" data-tx-id="RKB-240703-001" data-mt-detail-mode="href" data-mt-detail-href="transaksi-rekber.html?id=robert&amp;step=pengiriman&amp;from=mytransaction">
+                    <div class="body-card text-start">
+                        <div class="title-card-iklan margin-0 align-items-start">
+                            <div class="side-one d-flex align-items-center justify-content-start">
+                                <div class="image-user">
+                                    <picture>
+                                        <source data-srcset="images/avatar/1.webp" type="image/webp">
+                                        <img class="lazy img-cart-list" data-src="images/avatar/1.webp" alt="Robert">
+                                    </picture>
+                                </div>
+                                <div class="margin-l-15">
+                                    <h3>Robert</h3>
+                                    <span class="mt-status-pill">Berlangsung · Rekber</span>
+                                </div>
+                            </div>
+                            <div class="mt-card-menu">
+                                <button type="button" class="mt-card-menu-toggle btn-like-click fave-product" aria-label="Menu transaksi" aria-expanded="false" aria-haspopup="true">
+                                    <span class="btnLike" aria-hidden="true">
+                                        <i class="ri-more-2-line"></i>
+                                    </span>
+                                </button>
+                                <div class="up-menu-panel mt-card-menu-panel" hidden>
+                                    <button type="button" data-mt-menu-action="detail">
+                                        <i class="ri-file-list-3-line" aria-hidden="true"></i> Lihat detail
+                                    </button>
+                                    <button type="button" class="is-danger" data-mt-menu-action="delete">
+                                        <i class="ri-delete-bin-6-line" aria-hidden="true"></i> Hapus transaksi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-cart mt-transaction-meta margin-t-20 margin-b-10">
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>ID Transaksi</p>
+                                    <h4>RKB-240703-001</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Tanggal</p>
+                                    <h4>3 Jul 2026</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Lokasi</p>
+                                    <h4>Jakarta</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Status Rekber</p>
+                                    <h4 class="mt-transaction-status">Proses Pengiriman</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="iklan-detail.html?id=robert" class="footer-card d-flex flex-column justify-content-start align-items-start margin-x-5 text-decoration-none">
+                        <div class="d-flex align-items-center">
+                            <div class="image-user">
+                                <picture>
+                                    <source data-srcset="images/iklan/iklan-bsh-1.jpg" type="image/jpeg">
+                                    <img class="lazy img-menu-list" data-src="images/iklan/iklan-bsh-1.jpg" alt="BSH Silver Tabby Calon Queen Impian">
+                                </picture>
+                            </div>
+                            <div class="margin-l-15 w-100 mt-transaction-item-info">
+                                <h4 class="fs-14">BSH Silver Tabby Calon Queen Impian</h4>
+                                <h4 class="fs-14 mt-transaction-item-price margin-b-0"><span class="mt-transaction-item-price-label margin-r-10">Harga Deal :</span> Rp. 2.700.000</h4>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="transaksi-rekber.html?id=robert&amp;step=pengiriman&amp;from=mytransaction" class="footer-card footer-card-detail text-decoration-none">
+                        <h4 class="fs-13 mb-0">Lihat Detail Rekber</h4>
+                        <span class="detail-arrow" aria-hidden="true">
+                            <i class="ri-arrow-right-line"></i>
+                        </span>
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- TRANSAKSI REKBER -->
+
+            <!-- TRANSAKSI HEWAN -->
+            <section class="un-section-seller">
+
+                <div class="item-card-gradual bg-transparent margin-15" data-order-status="done" data-tx-id="TRX-240628-014" data-mt-detail-mode="href" data-mt-detail-href="transaksi-rekber.html?id=joko&amp;step=pencairan&amp;from=mytransaction">
+                    <div class="body-card text-start">
+                        <div class="title-card-iklan margin-0 align-items-start">
+                            <div class="side-one d-flex align-items-center justify-content-start">
+                                <div class="image-user">
+                                    <picture>
+                                        <source data-srcset="images/avatar/9.webp" type="image/webp">
+                                        <img class="lazy img-cart-list" data-src="images/avatar/9.webp" alt="Joko">
+                                    </picture>
+                                </div>
+                                <div class="margin-l-15">
+                                    <h3>Joko</h3>
+                                    <span class="mt-status-pill mt-status-pill--done">Transaksi Selesai</span>
+                                </div>
+                            </div>
+                            <div class="mt-card-menu">
+                                <button type="button" class="mt-card-menu-toggle btn-like-click fave-product" aria-label="Menu transaksi" aria-expanded="false" aria-haspopup="true">
+                                    <span class="btnLike" aria-hidden="true">
+                                        <i class="ri-more-2-line"></i>
+                                    </span>
+                                </button>
+                                <div class="up-menu-panel mt-card-menu-panel" hidden>
+                                    <button type="button" data-mt-menu-action="detail">
+                                        <i class="ri-file-list-3-line" aria-hidden="true"></i> Lihat detail
+                                    </button>
+                                    <button type="button" class="is-danger" data-mt-menu-action="delete">
+                                        <i class="ri-delete-bin-6-line" aria-hidden="true"></i> Hapus transaksi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-cart mt-transaction-meta margin-t-20 margin-b-10">
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>ID Transaksi</p>
+                                    <h4>TRX-240628-014</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Tanggal</p>
+                                    <h4>28 Jun 2026</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Lokasi</p>
+                                    <h4>Bandung</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Status</p>
+                                    <h4 class="mt-transaction-status">Selesai</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="iklan-detail.html?id=joko" class="footer-card d-flex flex-column justify-content-start align-items-start margin-x-5 text-decoration-none">
+                        <div class="d-flex align-items-center">
+                            <div class="image-user">
+                                <picture>
+                                    <source data-srcset="images/iklan/iklan-ikan-koi.jpg" type="image/jpeg">
+                                    <img class="lazy img-menu-list" data-src="images/iklan/iklan-ikan-koi.jpg" alt="Koi Kohaku Warna Merah Putih Cerah">
+                                </picture>
+                            </div>
+                            <div class="margin-l-15 w-100 mt-transaction-item-info">
+                                <h4 class="fs-14">Koi Kohaku Warna Merah Putih Cerah</h4>
+                                <h4 class="fs-14 mt-transaction-item-price margin-b-0"><span class="mt-transaction-item-price-label margin-r-10">Total :</span> Rp. 450.000</h4>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="transaksi-rekber.html?id=joko&amp;step=pencairan&amp;from=mytransaction" class="footer-card footer-card-detail text-decoration-none">
+                        <h4 class="fs-13 mb-0">Lihat Detail</h4>
+                        <span class="detail-arrow" aria-hidden="true">
+                            <i class="ri-arrow-right-line"></i>
+                        </span>
+                    </a>
+                </div>
+
+            </section>
+            <!-- TRANSAKSI HEWAN -->
+
+            <!-- TRANSAKSI HEWAN SELESAI 2 -->
+            <section class="un-section-seller">
+
+                <div class="item-card-gradual bg-transparent margin-15" data-order-status="done" data-tx-id="TRX-240615-003" data-mt-detail-mode="href" data-mt-detail-href="transaksi-rekber.html?id=siti&amp;step=pencairan&amp;from=mytransaction">
+                    <div class="body-card text-start">
+                        <div class="title-card-iklan margin-0 align-items-start">
+                            <div class="side-one d-flex align-items-center justify-content-start">
+                                <div class="image-user">
+                                    <picture>
+                                        <source data-srcset="images/avatar/3.webp" type="image/webp">
+                                        <img class="lazy img-cart-list" data-src="images/avatar/3.webp" alt="Siti">
+                                    </picture>
+                                </div>
+                                <div class="margin-l-15">
+                                    <h3>Siti</h3>
+                                    <span class="mt-status-pill mt-status-pill--done">Transaksi Selesai</span>
+                                </div>
+                            </div>
+                            <div class="mt-card-menu">
+                                <button type="button" class="mt-card-menu-toggle btn-like-click fave-product" aria-label="Menu transaksi" aria-expanded="false" aria-haspopup="true">
+                                    <span class="btnLike" aria-hidden="true">
+                                        <i class="ri-more-2-line"></i>
+                                    </span>
+                                </button>
+                                <div class="up-menu-panel mt-card-menu-panel" hidden>
+                                    <button type="button" data-mt-menu-action="detail">
+                                        <i class="ri-file-list-3-line" aria-hidden="true"></i> Lihat detail
+                                    </button>
+                                    <button type="button" class="is-danger" data-mt-menu-action="delete">
+                                        <i class="ri-delete-bin-6-line" aria-hidden="true"></i> Hapus transaksi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-cart mt-transaction-meta margin-t-20 margin-b-10">
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>ID Transaksi</p>
+                                    <h4>TRX-240615-003</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Tanggal</p>
+                                    <h4>15 Jun 2026</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Lokasi</p>
+                                    <h4>Bandung</h4>
+                                </div>
+                            </div>
+                            <div class="info-cart-list">
+                                <div>
+                                    <p>Status</p>
+                                    <h4 class="mt-transaction-status">Selesai</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="iklan-detail.html?id=siti" class="footer-card d-flex flex-column justify-content-start align-items-start margin-x-5 text-decoration-none">
+                        <div class="d-flex align-items-center">
+                            <div class="image-user">
+                                <picture>
+                                    <source data-srcset="images/iklan/iklan-bsh-2.jpg" type="image/jpeg">
+                                    <img class="lazy img-menu-list" data-src="images/iklan/iklan-bsh-2.jpg" alt="BSH British Blue Bulu Tebal &amp; Empuk">
+                                </picture>
+                            </div>
+                            <div class="margin-l-15 w-100 mt-transaction-item-info">
+                                <h4 class="fs-14">BSH British Blue Bulu Tebal &amp; Empuk</h4>
+                                <h4 class="fs-14 mt-transaction-item-price margin-b-0"><span class="mt-transaction-item-price-label margin-r-10">Total :</span> Rp. 3.200.000</h4>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="transaksi-rekber.html?id=siti&amp;step=pencairan&amp;from=mytransaction" class="footer-card footer-card-detail text-decoration-none">
+                        <h4 class="fs-13 mb-0">Lihat Detail</h4>
+                        <span class="detail-arrow" aria-hidden="true">
+                            <i class="ri-arrow-right-line"></i>
+                        </span>
+                    </a>
+                </div>
+
+            </section>
+            <!-- TRANSAKSI HEWAN SELESAI 2 -->
+
+            <div id="mtEmptyState" class="mt-empty-state" hidden>
+                <div class="category-menu-lottie mt-empty-lottie" data-lottie="images/icon-animal/icon-anjing-B.json" aria-hidden="true"></div>
+                <p class="mt-empty-text">Belum ada transaksi</p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER PASANG IKLAN SUBMENU -->
+        <div id="footer-post-submenu" class="footer-post-submenu" aria-hidden="true">
+            <nav class="footer-post-submenu-inner" aria-label="Menu Pasang Iklan dan Pet Spot"></nav>
+        </div>
+        <!-- FOOTER PASANG IKLAN SUBMENU -->
+
+        <!-- FOOTER MENU -->
+        <footer class="un-bottom-navigation filter-blur">
+            <div class="em_body_navigation border-0 -active-links">
+                <div class="item_link">
+                    <a href="index.html" class="btn btn_navLink" aria-label="Home">
+                        <div class="icon_current">
+                            <i class="ri-home-5-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-home-5-fill"></i>
+                        </div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </div>  
+                <div class="item_link">
+                    <a href="toko.html" class="btn btn_navLink" aria-label="Toko">
+                        <div class="icon_current">
+                            <i class="ri-store-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-store-fill"></i>
+                        </div>
+                        <span class="nav-label">Toko</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <button type="button" id="footer-post-toggle" name="pasangIklanMenu" aria-label="Menu Pasang Iklan" aria-expanded="false" aria-controls="footer-post-submenu"
+                        class="btn btn_navLink without_active">
+                        <div class="footer-post-wrap">
+                            <div class="category-menu-lottie footer-post-lottie" data-lottie="images/icon-add.json" aria-hidden="true"></div>
+                        </div>
+                    </button>
+                </div>
+                <div class="item_link">
+                    <a href="mytransaction.html" class="btn btn_navLink" aria-label="Transaksi">
+                        <div class="icon_current">
+                            <i class="ri-calendar-schedule-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-calendar-schedule-fill"></i>
+                        </div>
+                        <span class="nav-label">Transaksi</span>
+                    </a>
+                </div>
+                <div class="item_link">
+                    <a href="user.html" class="btn btn_navLink" aria-label="Profile">
+                        <div class="icon_current">
+                            <i class="ri-user-4-line"></i>
+                        </div>
+                        <div class="icon_active">
+                            <i class="ri-user-4-fill"></i>
+                        </div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+
+            </div>
+        </footer>
+        <!-- FOOTER MENU -->
+
+    </div>
+
+    <!-- MODAL DETAIL TRANSAKSI -->
+    <div class="mt-detail-sheet" id="mtDetailSheet" aria-hidden="true">
+        <div class="mt-detail-sheet-backdrop" data-mt-detail-close></div>
+        <div class="mt-detail-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="mtDetailSheetTitle">
+            <button type="button" class="mt-detail-sheet-close" data-mt-detail-close aria-label="Tutup">
+                <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
+            <h2 class="mt-detail-sheet-title" id="mtDetailSheetTitle">Detail Transaksi</h2>
+            <div id="mtDetailContent"></div>
+        </div>
+    </div>
+    <!-- MODAL DETAIL TRANSAKSI -->
+
+    <!-- MODAL FILTER -->
+    <div class="modal sidebarMenu -right --fullScreen modal-filter fade" id="mdllFilter" tabindex="-1"
+        aria-labelledby="sidebarMenuLabel3" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="title-modal">Filter</h1>
+                    <button type="button" class="btn btn-clear">Atur Ulang Filter</button>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="border-gray"></div>
+
+                    <div class="form-filter-checkbox">
+                        <h2 class="title-form margin-t-10">Kategori</h2>
+                        <ul class="nav flex-column nav-checkbox">
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            Semua Kategori
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item" hidden>
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckRekber">
+                                        <label class="form-check-label" for="flexCheckRekber">
+                                            REKBER TAMANSATWA
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" checked type="checkbox" value="" id="flexCheckResto">
+                                        <label class="form-check-label" for="flexCheckResto">
+                                            HEWAN PELIHARAAN
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" checked type="checkbox" value="" id="flexCheckMart">
+                                        <label class="form-check-label" for="flexCheckMart">
+                                            PERLENGKAPAN PET
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckWifi">
+                                        <label class="form-check-label" for="flexCheckWifi">
+                                            AKUARIUM & IKAN
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" checked type="checkbox" value="" id="flexCheckRoom">
+                                        <label class="form-check-label" for="flexCheckRoom">
+                                            KANDANG & AVIARY
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckCinema">
+                                        <label class="form-check-label" for="flexCheckCinema">
+                                            BIBIT TANAMAN
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" checked type="checkbox" value="" id="flexCheckHotel">
+                                        <label class="form-check-label" for="flexCheckHotel">
+                                            TANAMAN HIAS
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckEvent">
+                                        <label class="form-check-label" for="flexCheckEvent">
+                                            EVENT LOKAL
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckTherapy">
+                                        <label class="form-check-label" for="flexCheckTherapy">
+                                            JASA GROOMING
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckPorter">
+                                        <label class="form-check-label" for="flexCheckPorter">
+                                            JASA KURIR
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="item-checkbox-filter">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckOther">
+                                        <label class="form-check-label" for="flexCheckOther">
+                                            LIHAT LAINNYA
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center border-0 pt-2">
+                    <a href="#" class="btn btn-apply-filter bg-grad" data-bs-toggle="modal" data-bs-dismiss="modal" data-bs-target="">
+                        <p>Terapkan Filter</p>
+                        <div class="ico">
+                            <i class="ri-arrow-right-line"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL FILTER -->
+
+    <!-- JS FILES -->
+    <script src="assets/vendors/zuck_stories/zuck.min.js"></script>
+    <script src="assets/vendors/smoothscroll/smoothscroll.min.js"></script>
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="assets/vendors/nouislider/wNumb.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-toast.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/pi-select.js"></script>
+    <script src="assets/js/filter-modal.js?v=13"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/toko-orders.js?v=2"></script>
+    <!-- PWA APP SERVICE REGISTRATION AND WORKS JS -->
+    <script src="assets/js/pwa-services.js"></script>
+    <script>
+        // Tab filter: Semua / Berlangsung / Selesai
+        document.addEventListener('DOMContentLoaded', function () {
+            try {
+                var authRaw = localStorage.getItem('tamansatwa:authSession');
+                var authSess = authRaw ? JSON.parse(authRaw) : null;
+                if (authSess && authSess.user && authSess.user.id) {
+                    ['TRX-TOKO-260705', 'RKB-240703-001', 'TRX-240628-014', 'TRX-240615-003'].forEach(function (demoId) {
+                        var el = document.querySelector('.un-section-seller .item-card-gradual[data-tx-id="' + demoId + '"]');
+                        if (el) el.remove();
+                    });
+                }
+            } catch (e) { }
+            var tabButtons = document.querySelectorAll('[data-order-tab]');
+            var cards = document.querySelectorAll('.un-section-seller .item-card-gradual[data-order-status]');
+            var detailSheet = document.getElementById('mtDetailSheet');
+            var detailContent = document.getElementById('mtDetailContent');
+            var scrollLockY = 0;
+            var scrollLockActive = false;
+            var openMenuPanel = null;
+            var openMenuToggle = null;
+
+            var transactionDetails = {
+                'TRX-TOKO-260705': {
+                    id: 'TRX-TOKO-260705',
+                    date: '5 Jul 2026',
+                    location: 'Jakarta',
+                    status: 'Selesai',
+                    method: 'QRIS TAMANSATWA',
+                    total: 'Rp. 321.000',
+                    feeLabel: 'Ongkos Kirim',
+                    fee: 'Rp. 10.000',
+                    paidAt: '5 Jul 2026, 11:20 WIB',
+                    receivedAt: '5 Jul 2026, 14:45 WIB',
+                    payoutLabel: 'Pesanan Selesai',
+                    disbursedAt: '5 Jul 2026, 14:50 WIB',
+                    productTitle: '5 Produk Toko (6 pcs)',
+                    productImage: 'images/toko/makanan-kucing-6.webp?v=2',
+                    productHref: 'produk-detail.html?id=toko-mk-6',
+                    sellerId: 'tamansatwa-ofc',
+                    sellerName: 'TAMANSATWA OFC',
+                    sellerAvatar: 'images/avatar/avatar-tamansatwa.svg?v=2',
+                    sellerLocation: 'Jakarta',
+                    sellerMemberSince: 'Official Store',
+                    sellerHref: 'toko.html',
+                    sellerLinkLabel: 'Kunjungi Toko',
+                    items: [
+                        {
+                            title: 'Equilibrio Adult Cat Food 1.5kg',
+                            image: 'images/toko/makanan-kucing-6.webp?v=2',
+                            href: 'produk-detail.html?id=toko-mk-6',
+                            unitPrice: 'Rp. 143.000 × 1',
+                            subtotal: 'Rp. 143.000'
+                        },
+                        {
+                            title: 'WHISKAS Creamy Chicken & Liver 48G',
+                            image: 'images/toko/makanan-kucing-1.webp?v=2',
+                            href: 'produk-detail.html?id=toko-mk-1',
+                            unitPrice: 'Rp. 26.000 × 2',
+                            subtotal: 'Rp. 52.000'
+                        },
+                        {
+                            title: 'Aatas Cat Kofu Clump Tofu Peach 6L',
+                            image: 'images/toko/pasir-kucing-4.webp?v=2',
+                            href: 'produk-detail.html?id=toko-pk-4',
+                            unitPrice: 'Rp. 40.000 × 1',
+                            subtotal: 'Rp. 40.000'
+                        },
+                        {
+                            title: 'Sebacare Gentle Shield Pure Aromatic 250ml',
+                            image: 'images/toko/shampoo-1.webp?v=2',
+                            href: 'produk-detail.html?id=toko-sh-1',
+                            unitPrice: 'Rp. 21.000 × 1',
+                            subtotal: 'Rp. 21.000'
+                        },
+                        {
+                            title: 'Pedigree Dentastix Large 261g',
+                            image: 'images/toko/makanan-anjing-1.webp?v=2',
+                            href: 'produk-detail.html?id=toko-ma-1',
+                            unitPrice: 'Rp. 55.000 × 1',
+                            subtotal: 'Rp. 55.000'
+                        }
+                    ]
+                },
+                'TRX-240628-014': {
+                    id: 'TRX-240628-014',
+                    date: '28 Jun 2026',
+                    location: 'Bandung',
+                    status: 'Selesai',
+                    method: 'Rekber TAMANSATWA',
+                    total: 'Rp. 450.000',
+                    fee: 'Rp. 15.000',
+                    paidAt: '28 Jun 2026, 10:15 WIB',
+                    receivedAt: '29 Jun 2026, 16:40 WIB',
+                    disbursedAt: '30 Jun 2026, 14:32 WIB',
+                    productTitle: 'Koi Kohaku Warna Merah Putih Cerah',
+                    productImage: 'images/iklan/iklan-ikan-koi.jpg',
+                    productHref: 'iklan-detail.html?id=joko',
+                    sellerId: 'joko',
+                    sellerName: 'Joko',
+                    sellerAvatar: 'images/avatar/9.webp',
+                    sellerLocation: 'Bandung',
+                    sellerMemberSince: 'Jan 2024'
+                },
+                'TRX-240615-003': {
+                    id: 'TRX-240615-003',
+                    date: '15 Jun 2026',
+                    location: 'Bandung',
+                    status: 'Selesai',
+                    method: 'Rekber TAMANSATWA',
+                    total: 'Rp. 3.200.000',
+                    fee: 'Rp. 45.000',
+                    paidAt: '15 Jun 2026, 09:20 WIB',
+                    receivedAt: '17 Jun 2026, 11:05 WIB',
+                    disbursedAt: '18 Jun 2026, 09:48 WIB',
+                    productTitle: 'BSH British Blue Bulu Tebal & Empuk',
+                    productImage: 'images/iklan/iklan-bsh-2.jpg',
+                    productHref: 'iklan-detail.html?id=siti',
+                    sellerId: 'siti',
+                    sellerName: 'Siti',
+                    sellerAvatar: 'images/avatar/3.webp',
+                    sellerLocation: 'Bandung',
+                    sellerMemberSince: 'Mar 2023'
+                }
+            };
+
+            function escapeHtml(value) {
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function lockBackgroundScroll() {
+                if (scrollLockActive) {
+                    return;
+                }
+
+                scrollLockActive = true;
+                scrollLockY = window.scrollY || document.documentElement.scrollTop || 0;
+                document.documentElement.classList.add('ts-filter-scroll-lock');
+                document.body.classList.add('ts-filter-scroll-lock');
+                document.body.style.position = 'fixed';
+                document.body.style.top = '-' + scrollLockY + 'px';
+                document.body.style.left = '0';
+                document.body.style.right = '0';
+                document.body.style.width = '100%';
+            }
+
+            function unlockBackgroundScroll() {
+                if (!scrollLockActive) {
+                    return;
+                }
+
+                scrollLockActive = false;
+                document.documentElement.classList.remove('ts-filter-scroll-lock');
+                document.body.classList.remove('ts-filter-scroll-lock');
+                document.body.style.position = '';
+                document.body.style.top = '';
+                document.body.style.left = '';
+                document.body.style.right = '';
+                document.body.style.width = '';
+                window.scrollTo(0, scrollLockY);
+            }
+
+            function renderDetailContent(tx) {
+                var productHeaderHtml = '';
+                if (Array.isArray(tx.items) && tx.items.length) {
+                    var listHtml = tx.items.map(function (it) {
+                        return '' +
+                            '<div class="mt-toko-cart-item">' +
+                                '<a href="' + escapeHtml(it.href) + '">' +
+                                    '<img class="mt-toko-cart-thumb" src="' + escapeHtml(it.image) + '" alt="' + escapeHtml(it.title) + '">' +
+                                '</a>' +
+                                '<div class="mt-toko-cart-info">' +
+                                    '<a href="' + escapeHtml(it.href) + '" class="mt-toko-cart-title">' + escapeHtml(it.title) + '</a>' +
+                                    '<div class="mt-toko-cart-bottom">' +
+                                        '<div class="mt-toko-cart-prices">' +
+                                            '<p class="mt-toko-cart-unit-price">' + escapeHtml(it.unitPrice) + '</p>' +
+                                            '<p class="mt-toko-cart-subtotal">' + escapeHtml(it.subtotal) + '</p>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                    }).join('');
+                    productHeaderHtml =
+                        '<div class="mt-detail-section">' +
+                            '<h3 class="mt-detail-section-title">Daftar Produk (' + tx.items.length + ' Item)</h3>' +
+                            '<div class="mt-toko-cart-list mt-0">' + listHtml + '</div>' +
+                        '</div>';
+                } else {
+                    productHeaderHtml =
+                        '<a href="' + escapeHtml(tx.productHref) + '" class="mt-detail-product text-decoration-none">' +
+                            '<img src="' + escapeHtml(tx.productImage) + '" alt="' + escapeHtml(tx.productTitle) + '">' +
+                            '<div>' +
+                                '<h3>' + escapeHtml(tx.productTitle) + '</h3>' +
+                                '<p>' + escapeHtml(tx.total) + '</p>' +
+                            '</div>' +
+                        '</a>';
+                }
+
+                var sellerHref = tx.sellerHref ? tx.sellerHref : ('seller-detail.html?id=' + encodeURIComponent(tx.sellerId));
+                var sellerLinkLabel = tx.sellerLinkLabel || 'Profil Penjual';
+                var feeLabel = tx.feeLabel || 'Biaya Rekber';
+                var payoutLabel = tx.payoutLabel || 'Dana Transaksi Dicairkan';
+
+                return '' +
+                    productHeaderHtml +
+                    '<div class="mt-detail-section">' +
+                        '<h3 class="mt-detail-section-title">Ringkasan Transaksi</h3>' +
+                        '<div class="mt-detail-grid">' +
+                            '<div><p>ID Transaksi</p><h4>' + escapeHtml(tx.id) + '</h4></div>' +
+                            '<div><p>Tanggal</p><h4>' + escapeHtml(tx.date) + '</h4></div>' +
+                            '<div><p>Lokasi</p><h4>' + escapeHtml(tx.location) + '</h4></div>' +
+                            '<div><p>Status</p><h4>' + escapeHtml(tx.status) + '</h4></div>' +
+                            '<div><p>Metode</p><h4>' + escapeHtml(tx.method) + '</h4></div>' +
+                            '<div><p>Total Bayar</p><h4>' + escapeHtml(tx.total) + '</h4></div>' +
+                            '<div><p>' + escapeHtml(feeLabel) + '</p><h4>' + escapeHtml(tx.fee) + '</h4></div>' +
+                            '<div><p>Pembayaran</p><h4>' + escapeHtml(tx.paidAt) + '</h4></div>' +
+                            '<div><p>Barang Diterima</p><h4>' + escapeHtml(tx.receivedAt) + '</h4></div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="mt-detail-payout">' +
+                        '<p class="mt-detail-payout-label">' + escapeHtml(payoutLabel) + '</p>' +
+                        '<p>' + escapeHtml(tx.disbursedAt) + '</p>' +
+                    '</div>' +
+                    '<div class="mt-detail-section">' +
+                        '<h3 class="mt-detail-section-title">Informasi Penjual</h3>' +
+                        '<div class="mt-detail-seller">' +
+                            '<img src="' + escapeHtml(tx.sellerAvatar) + '" alt="' + escapeHtml(tx.sellerName) + '">' +
+                            '<div class="mt-detail-seller-info">' +
+                                '<div class="mt-detail-seller-name-row">' +
+                                    '<h4 class="mt-detail-seller-name">' + escapeHtml(tx.sellerName) + '</h4>' +
+                                    '<p class="mt-detail-seller-meta">Member sejak ' + escapeHtml(tx.sellerMemberSince) + '</p>' +
+                                '</div>' +
+                                '<div class="mt-detail-seller-location-row">' +
+                                    '<p class="mt-detail-seller-location"><i class="ri-map-pin-line" aria-hidden="true"></i>' + escapeHtml(tx.sellerLocation) + '</p>' +
+                                    '<a href="' + escapeHtml(sellerHref) + '" class="mt-detail-seller-link">' +
+                                        escapeHtml(sellerLinkLabel) + ' <i class="ri-arrow-right-s-line" aria-hidden="true"></i>' +
+                                    '</a>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+            }
+
+            function openDetailSheet(txId) {
+                var tx = transactionDetails[txId];
+                if (!tx || !detailSheet || !detailContent) {
+                    return;
+                }
+
+                detailContent.innerHTML = renderDetailContent(tx);
+                detailSheet.classList.add('is-open');
+                detailSheet.setAttribute('aria-hidden', 'false');
+                lockBackgroundScroll();
+            }
+
+            function closeDetailSheet() {
+                if (!detailSheet) {
+                    return;
+                }
+
+                detailSheet.classList.remove('is-open');
+                detailSheet.setAttribute('aria-hidden', 'true');
+                unlockBackgroundScroll();
+            }
+
+            document.querySelectorAll('[data-mt-detail-trigger]').forEach(function (btn) {
+                btn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    openDetailSheet(btn.getAttribute('data-tx-id'));
+                });
+            });
+
+            if (detailSheet) {
+                detailSheet.querySelectorAll('[data-mt-detail-close]').forEach(function (el) {
+                    el.addEventListener('click', closeDetailSheet);
+                });
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeCardMenu();
+                }
+
+                if (event.key === 'Escape' && detailSheet && detailSheet.classList.contains('is-open')) {
+                    closeDetailSheet();
+                }
+            });
+
+            function closeCardMenu() {
+                if (!openMenuPanel) {
+                    return;
+                }
+
+                openMenuPanel.hidden = true;
+
+                if (openMenuToggle) {
+                    openMenuToggle.setAttribute('aria-expanded', 'false');
+                }
+
+                openMenuPanel = null;
+                openMenuToggle = null;
+            }
+
+            function toggleCardMenu(toggle, panel) {
+                if (openMenuPanel && openMenuPanel !== panel) {
+                    closeCardMenu();
+                }
+
+                var willOpen = panel.hidden;
+                panel.hidden = !willOpen;
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+
+                if (willOpen) {
+                    openMenuPanel = panel;
+                    openMenuToggle = toggle;
+                } else {
+                    openMenuPanel = null;
+                    openMenuToggle = null;
+                }
+            }
+
+            function handleMenuDetail(card) {
+                var mode = card.getAttribute('data-mt-detail-mode');
+
+                if (mode === 'href') {
+                    var href = card.getAttribute('data-mt-detail-href');
+                    if (href) {
+                        window.location.href = href;
+                    }
+                    return;
+                }
+
+                var txId = card.getAttribute('data-tx-id');
+                if (txId) {
+                    openDetailSheet(txId);
+                }
+            }
+
+            function handleMenuCancel(card) {
+                var txId = card.getAttribute('data-tx-id') || '';
+                if (!txId) return;
+                var ask = window.TSConfirm
+                    ? window.TSConfirm({
+                        title: 'Batalkan Pesanan?',
+                        message: 'Yakin ingin membatalkan pesanan ' + txId + '? Pesanan yang dibatalkan tidak dapat dipulihkan.',
+                        confirmLabel: 'Ya, Batalkan',
+                        cancelLabel: 'Kembali',
+                        danger: true
+                    })
+                    : Promise.resolve(true);
+                ask.then(function (confirmed) {
+                    if (!confirmed) return;
+                    if (window.TokoOrders && typeof window.TokoOrders.cancelOrderById === 'function') {
+                        window.TokoOrders.cancelOrderById(txId, 'Dibatalkan oleh pembeli dari halaman Transaksi.')
+                            .then(function () {
+                                renderSavedTokoOrders();
+                                cards = document.querySelectorAll('.un-section-seller .item-card-gradual[data-order-status]');
+                                initCardMenus();
+                                var activeTab = document.querySelector('[data-order-tab].active');
+                                applyFilter(activeTab ? activeTab.getAttribute('data-order-tab') : 'all');
+                                if (window.TSToast) {
+                                    window.TSToast.success('Pesanan dibatalkan', 'Pesanan ' + txId + ' berhasil dibatalkan.');
+                                }
+                            })
+                            .catch(function (err) {
+                                if (window.TSToast) {
+                                    window.TSToast.error('Gagal membatalkan', (err && err.message) || 'Pesanan tidak dapat dibatalkan.');
+                                }
+                            });
+                    }
+                });
+            }
+
+            function handleMenuDelete(card) {
+                var section = card.closest('.un-section-seller');
+                var txId = card.getAttribute('data-tx-id') || '';
+
+                if (!section) {
+                    return;
+                }
+
+                var ask = window.TSConfirm
+                    ? window.TSConfirm({
+                        title: 'Hapus dari Riwayat?',
+                        message: 'Riwayat transaksi ' + (txId || 'ini') + ' akan disembunyikan dari daftar Anda.',
+                        confirmLabel: 'Hapus',
+                        cancelLabel: 'Batal',
+                        danger: true
+                    })
+                    : Promise.resolve(true);
+
+                ask.then(function (confirmed) {
+                    if (!confirmed) return;
+
+                    var cardsInSection = section.querySelectorAll('.item-card-gradual[data-order-status]');
+                    var removeWholeSection = cardsInSection.length <= 1 && section.id !== 'mtSavedTokoSection';
+                    var animTarget = removeWholeSection ? section : card;
+
+                    animTarget.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+                    animTarget.style.opacity = '0';
+                    animTarget.style.transform = 'translateY(-6px)';
+
+                    if (txId && window.TokoOrders && typeof window.TokoOrders.hideOrderFromHistory === 'function') {
+                        window.TokoOrders.hideOrderFromHistory(txId);
+                    } else if (txId) {
+                        try {
+                            var dismissed = JSON.parse(localStorage.getItem('tamansatwa:dismissedOrders') || '[]');
+                            if (Array.isArray(dismissed) && dismissed.indexOf(txId) === -1) {
+                                dismissed.push(txId);
+                                localStorage.setItem('tamansatwa:dismissedOrders', JSON.stringify(dismissed));
+                            }
+                        } catch (e) { }
+                    }
+
+                    window.setTimeout(function () {
+                        if (removeWholeSection) {
+                            section.remove();
+                        } else {
+                            card.remove();
+                            if (section.querySelectorAll('.item-card-gradual[data-order-status]').length === 0) {
+                                section.innerHTML = '';
+                                section.hidden = true;
+                            }
+                        }
+                        cards = document.querySelectorAll('.un-section-seller .item-card-gradual[data-order-status]');
+
+                        var activeTab = document.querySelector('[data-order-tab].active');
+                        applyFilter(activeTab ? activeTab.getAttribute('data-order-tab') : 'all');
+
+                        if (window.TSToast) {
+                            window.TSToast.success(
+                                'Transaksi dihapus',
+                                txId ? 'Riwayat ' + txId + ' telah dihapus.' : 'Riwayat transaksi telah dihapus.'
+                            );
+                        }
+                    }, 200);
+                });
+            }
+
+            function initCardMenus() {
+                document.querySelectorAll('.mt-card-menu').forEach(function (menu) {
+                    var toggle = menu.querySelector('.mt-card-menu-toggle');
+                    var panel = menu.querySelector('.mt-card-menu-panel');
+
+                    if (!toggle || !panel) {
+                        return;
+                    }
+
+                    toggle.addEventListener('click', function (event) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        toggleCardMenu(toggle, panel);
+                    });
+
+                    panel.querySelectorAll('[data-mt-menu-action]').forEach(function (btn) {
+                        btn.addEventListener('click', function (event) {
+                            event.preventDefault();
+                            event.stopPropagation();
+
+                            var card = menu.closest('.item-card-gradual');
+                            var action = btn.getAttribute('data-mt-menu-action');
+                            closeCardMenu();
+
+                            if (!card) {
+                                return;
+                            }
+
+                            if (action === 'detail') {
+                                handleMenuDetail(card);
+                            } else if (action === 'cancel') {
+                                handleMenuCancel(card);
+                            } else if (action === 'delete') {
+                                handleMenuDelete(card);
+                            }
+                        });
+                    });
+                });
+
+                document.addEventListener('click', function (event) {
+                    if (!event.target.closest('.mt-card-menu')) {
+                        closeCardMenu();
+                    }
+                });
+            }
+
+            function applyFilter(filter) {
+                var visibleSections = [];
+
+                cards.forEach(function (card) {
+                    var status = card.getAttribute('data-order-status');
+                    var section = card.closest('.un-section-seller');
+                    if (!section) return;
+
+                    if (filter === 'all' || status === filter) {
+                        section.style.display = '';
+                        if (visibleSections.indexOf(section) === -1) {
+                            visibleSections.push(section);
+                        }
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+
+                document.querySelectorAll('.un-section-seller').forEach(function (section) {
+                    section.classList.remove('margin-y-20');
+                    section.style.marginTop = '';
+                });
+
+                visibleSections.forEach(function (section, index) {
+                    if (index > 0) {
+                        section.style.marginTop = '20px';
+                    }
+                });
+
+                var emptyEl = document.getElementById('mtEmptyState');
+                if (emptyEl) {
+                    var hasVisible = visibleSections.some(function (s) { return !s.hidden; });
+                    emptyEl.hidden = hasVisible;
+                    if (!hasVisible) {
+                        var lottieEl = emptyEl.querySelector('.mt-empty-lottie[data-lottie]');
+                        if (lottieEl && typeof lottie !== 'undefined' && lottieEl.dataset.lottieLoaded !== 'true') {
+                            lottieEl.dataset.lottieLoaded = 'true';
+                            lottie.loadAnimation({
+                                container: lottieEl,
+                                renderer: 'svg',
+                                loop: true,
+                                autoplay: true,
+                                path: lottieEl.getAttribute('data-lottie')
+                            });
+                        }
+                    }
+                }
+            }
+
+            tabButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var filter = this.getAttribute('data-order-tab');
+
+                    tabButtons.forEach(function (b) {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    applyFilter(filter);
+                });
+            });
+
+            function escapeHtml(text) {
+                return String(text || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatRp(value) {
+                return 'Rp. ' + Number(value || 0).toLocaleString('id-ID');
+            }
+
+            function getTokoCart() {
+                try {
+                    var sessRaw = localStorage.getItem('tamansatwa:authSession');
+                    var sess = sessRaw ? JSON.parse(sessRaw) : null;
+                    if (sess && sess.user) {
+                        var expectedOwner = String(sess.user.id || sess.user.email || '');
+                        var cartOwner = localStorage.getItem('tamansatwa:cartOwner') || '';
+                        if (expectedOwner && cartOwner !== expectedOwner) {
+                            return [];
+                        }
+                    }
+                    var raw = JSON.parse(localStorage.getItem('tamansatwa:tokoCart') || '[]');
+                    return Array.isArray(raw) ? raw : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveTokoCart(cart) {
+                try {
+                    var sess = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null');
+                    if (sess && sess.user) {
+                        localStorage.setItem('tamansatwa:cartOwner', String(sess.user.id || sess.user.email || ''));
+                    }
+                } catch (e) { }
+                localStorage.setItem('tamansatwa:tokoCart', JSON.stringify(cart));
+                if (window.TamansatwaCart && typeof window.TamansatwaCart.syncBadge === 'function') {
+                    window.TamansatwaCart.syncBadge();
+                }
+            }
+
+            function renderSavedTokoOrders() {
+                var section = document.getElementById('mtTokoOrdersSection');
+                if (!section || !window.TokoOrders) return;
+
+                var orders = window.TokoOrders.getOrders();
+                if (!orders.length) {
+                    section.innerHTML = '';
+                    section.hidden = true;
+                    return;
+                }
+
+                section.innerHTML = orders.map(function (order) {
+                    var items = Array.isArray(order.items) ? order.items : [];
+                    var firstItem = items[0] || {
+                        id: 'toko-mk-1',
+                        title: 'Produk Toko',
+                        image: 'images/toko/makanan-kucing-1.webp?v=2',
+                        unitPrice: order.subtotal,
+                        subtotal: order.subtotal
+                    };
+                    var extraCount = Math.max(0, items.length - 1);
+                    var detailHref = 'transaksi-toko.html?id=' + encodeURIComponent(order.id);
+                    var moreBtnHtml = extraCount > 0
+                        ? '<a href="' + detailHref + '" class="mt-toko-more-btn"><span>Selengkapnya (+' + extraCount + ' produk lainnya)</span><i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>'
+                        : '';
+                    var isDone = order.orderStatusType === 'done';
+                    var rawStatus = order.rawStatus || (
+                        order.status === 'Menunggu Pembayaran' ? 'pending_payment' :
+                        order.status === 'Menunggu Verifikasi' ? 'waiting_verification' :
+                        order.status === 'Diproses' ? 'processing' :
+                        order.status === 'Sedang Dikirim' ? 'shipped' :
+                        order.status === 'Selesai' ? 'completed' :
+                        order.status === 'Dibatalkan' ? 'cancelled' : 'ongoing'
+                    );
+                    var canCancel = rawStatus === 'pending_payment' || rawStatus === 'waiting_verification';
+                    var canHideHistory = rawStatus === 'completed' || rawStatus === 'cancelled';
+                    var menuExtraActionHtml = canCancel
+                        ? '<button type="button" class="is-danger" data-mt-menu-action="cancel"><i class="ri-close-circle-line" aria-hidden="true"></i> Batalkan pesanan</button>'
+                        : (canHideHistory
+                            ? '<button type="button" class="is-danger" data-mt-menu-action="delete"><i class="ri-delete-bin-6-line" aria-hidden="true"></i> Hapus dari riwayat</button>'
+                            : '');
+
+                    return '<div class="item-card-gradual bg-transparent margin-15" data-order-status="' + escapeHtml(order.orderStatusType || 'ongoing') + '" data-tx-id="' + escapeHtml(order.id) + '" data-mt-detail-mode="href" data-mt-detail-href="' + detailHref + '">' +
+                        '<div class="body-card text-start">' +
+                            '<div class="title-card-iklan margin-0 align-items-start">' +
+                                '<div class="side-one d-flex align-items-center justify-content-start">' +
+                                    '<div class="image-user">' +
+                                        '<span class="mt-toko-avatar-wrap"><img class="mt-toko-avatar" src="images/avatar/avatar-tamansatwa.svg?v=2" alt="TAMANSATWA OFC"></span>' +
+                                    '</div>' +
+                                    '<div class="margin-l-15">' +
+                                        '<h3>TAMANSATWA OFC</h3>' +
+                                        '<span class="mt-status-pill ' + (isDone ? 'mt-status-pill--done' : '') + '">Produk Toko · ' + escapeHtml(order.status) + '</span>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="mt-card-menu">' +
+                                    '<button type="button" class="mt-card-menu-toggle btn-like-click fave-product" aria-label="Menu transaksi" aria-expanded="false" aria-haspopup="true">' +
+                                        '<span class="btnLike" aria-hidden="true"><i class="ri-more-2-line"></i></span>' +
+                                    '</button>' +
+                                    '<div class="up-menu-panel mt-card-menu-panel" hidden>' +
+                                        '<button type="button" data-mt-menu-action="detail"><i class="ri-file-list-3-line" aria-hidden="true"></i> Lihat detail</button>' +
+                                        menuExtraActionHtml +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="info-cart mt-transaction-meta margin-t-20 margin-b-10">' +
+                                '<div class="info-cart-list"><div><p>ID Transaksi</p><h4>' + escapeHtml(order.id) + '</h4></div></div>' +
+                                '<div class="info-cart-list"><div><p>Tanggal</p><h4>' + escapeHtml(order.dateShort || '-') + '</h4></div></div>' +
+                                '<div class="info-cart-list"><div><p>Pengiriman</p><h4>' + escapeHtml(order.courier || '-') + '</h4></div></div>' +
+                                '<div class="info-cart-list"><div><p>Status</p><h4 class="mt-transaction-status">' + escapeHtml(order.status) + '</h4></div></div>' +
+                            '</div>' +
+                            '<div class="mt-toko-cart-list">' +
+                                '<div class="mt-toko-cart-item">' +
+                                    '<a href="produk-detail.html?id=' + encodeURIComponent(firstItem.id) + '">' +
+                                        '<img class="mt-toko-cart-thumb" src="' + escapeHtml(firstItem.image) + '" alt="' + escapeHtml(firstItem.title) + '">' +
+                                    '</a>' +
+                                    '<div class="mt-toko-cart-info">' +
+                                        '<a href="produk-detail.html?id=' + encodeURIComponent(firstItem.id) + '" class="mt-toko-cart-title">' + escapeHtml(firstItem.title) + '</a>' +
+                                        '<div class="mt-toko-cart-bottom">' +
+                                            '<div class="mt-toko-cart-prices">' +
+                                                '<p class="mt-toko-cart-unit-price">' + escapeHtml(firstItem.unitPrice) + '</p>' +
+                                                '<p class="mt-toko-cart-subtotal">' + escapeHtml(firstItem.subtotal) + '</p>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                                moreBtnHtml +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="footer-card mt-toko-cart-footer">' +
+                            '<div>' +
+                                '<p class="mt-toko-cart-total-label">Total Pembayaran (' + items.length + ' Produk · ' + (order.totalQty || items.length) + ' pcs)</p>' +
+                                '<p class="mt-toko-cart-total-val">' + escapeHtml(order.grandTotal) + '</p>' +
+                            '</div>' +
+                        '</div>' +
+                        '<a href="' + detailHref + '" class="footer-card footer-card-detail text-decoration-none">' +
+                            '<h4 class="fs-13 mb-0">Lihat Detail</h4>' +
+                            '<span class="detail-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>' +
+                        '</a>' +
+                    '</div>';
+                }).join('');
+
+                section.hidden = false;
+                cards = document.querySelectorAll('.un-section-seller .item-card-gradual[data-order-status]');
+            }
+
+            function mapEscrowStatusLabel(status) {
+                var map = {
+                    pengajuan: 'Pengajuan',
+                    menunggu_pembayaran: 'Menunggu Bayar',
+                    verifikasi_pembayaran: 'Verifikasi Bayar',
+                    pengiriman: 'Dikirim',
+                    penerimaan: 'Konfirmasi Terima',
+                    pencairan_selesai: 'Selesai',
+                    komplain: 'Komplain',
+                    dibatalkan: 'Dibatalkan'
+                };
+                return map[status] || status;
+            }
+
+            function renderApiRekberOrders() {
+                var section = document.getElementById('mtRekberApiSection');
+                if (!section || !window.TS_API || typeof window.TS_API.getEscrow !== 'function') {
+                    return Promise.resolve();
+                }
+
+                var loggedUser = null;
+                try {
+                    var s = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null');
+                    if (s && s.user) loggedUser = s.user;
+                } catch (e) { }
+
+                var codes = [];
+                try {
+                    var rawCodes = localStorage.getItem('tamansatwa:escrowCodes');
+                    if (rawCodes === null) {
+                        if (!loggedUser) {
+                            codes = ['TRX-RKB-260711', 'TRX-RKB-260712'];
+                            localStorage.setItem('tamansatwa:escrowCodes', JSON.stringify(codes));
+                        }
+                    } else {
+                        codes = JSON.parse(rawCodes || '[]');
+                    }
+                } catch (e) { }
+                if (!Array.isArray(codes) || !codes.length) {
+                    section.innerHTML = '';
+                    section.hidden = true;
+                    return Promise.resolve();
+                }
+
+                return Promise.all(codes.map(function (code) {
+                    return window.TS_API.getEscrow(code).catch(function () { return null; });
+                })).then(function (items) {
+                    var escrows = items.filter(Boolean);
+                    if (loggedUser) {
+                        var uPhone = String(loggedUser.phone || '').replace(/\D+/g, '');
+                        var uName = String(loggedUser.full_name || '').trim().toLowerCase();
+                        escrows = escrows.filter(function (esc) {
+                            var bPhone = String(esc.buyer_phone || '').replace(/\D+/g, '');
+                            var sPhone = String(esc.seller_phone || '').replace(/\D+/g, '');
+                            var bName = String(esc.buyer_name || '').trim().toLowerCase();
+                            var sName = String(esc.seller_name || '').trim().toLowerCase();
+                            if (uPhone && (bPhone === uPhone || sPhone === uPhone)) return true;
+                            if (uName && (bName === uName || sName === uName)) return true;
+                            return false;
+                        });
+                    }
+                    if (!escrows.length) {
+                        section.innerHTML = '';
+                        section.hidden = true;
+                        return;
+                    }
+
+                    section.innerHTML = escrows.map(function (esc) {
+                        var isDone = esc.status === 'pencairan_selesai' || esc.status === 'dibatalkan';
+                        var statusType = isDone ? 'done' : 'ongoing';
+                        var statusLabel = mapEscrowStatusLabel(esc.status);
+                        var detailHref = 'transaksi-rekber.html?code=' + encodeURIComponent(esc.escrow_code) + '&from=mytransaction';
+                        var dateStr = esc.created_at ? new Date(esc.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+                        var imgSrc = esc.ad_image_url || 'images/iklan/iklan-bsh-1.jpg';
+                        var totalText = 'Rp. ' + Number(esc.total_transfer || esc.deal_amount || 0).toLocaleString('id-ID');
+
+                        var pillClass = isDone ? 'mt-status-pill mt-status-pill--done' : 'mt-status-pill';
+                        var pillLabel = isDone ? 'Selesai · Rekber' : 'Berlangsung · Rekber';
+
+                        return '<div class="item-card-gradual bg-transparent margin-15" data-order-status="' + statusType + '" data-tx-id="' + escapeHtml(esc.escrow_code) + '" data-mt-detail-mode="href" data-mt-detail-href="' + detailHref + '">' +
+                            '<div class="body-card text-start">' +
+                                '<div class="title-card-iklan margin-0 align-items-start">' +
+                                    '<div class="side-one d-flex align-items-center justify-content-start">' +
+                                        '<div class="image-user">' +
+                                            '<img class="img-cart-list" src="images/avatar/1.webp" alt="' + escapeHtml(esc.seller_name) + '">' +
+                                        '</div>' +
+                                        '<div class="margin-l-15">' +
+                                            '<h3>' + escapeHtml(esc.seller_name) + '</h3>' +
+                                            '<span class="' + pillClass + '">' + pillLabel + '</span>' +
+                                        '</div>' +
+                                    '</div>' +
+                                    '<div class="mt-card-menu">' +
+                                        '<button type="button" class="mt-card-menu-toggle btn-like-click fave-product" aria-label="Menu transaksi" aria-expanded="false" aria-haspopup="true">' +
+                                            '<span class="btnLike" aria-hidden="true"><i class="ri-more-2-line"></i></span>' +
+                                        '</button>' +
+                                        '<div class="up-menu-panel mt-card-menu-panel" hidden>' +
+                                            '<button type="button" data-mt-menu-action="detail"><i class="ri-file-list-3-line" aria-hidden="true"></i> Lihat detail</button>' +
+                                            '<button type="button" class="is-danger" data-mt-menu-action="delete"><i class="ri-delete-bin-6-line" aria-hidden="true"></i> Hapus transaksi</button>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="info-cart mt-transaction-meta margin-t-20 margin-b-10">' +
+                                    '<div class="info-cart-list"><div><p>ID Transaksi</p><h4>' + escapeHtml(esc.escrow_code) + '</h4></div></div>' +
+                                    '<div class="info-cart-list"><div><p>Tanggal</p><h4>' + escapeHtml(dateStr) + '</h4></div></div>' +
+                                    '<div class="info-cart-list"><div><p>Metode</p><h4>' + escapeHtml(String(esc.payment_method || 'rekber').toUpperCase()) + '</h4></div></div>' +
+                                    '<div class="info-cart-list"><div><p>Status Rekber</p><h4 class="mt-transaction-status">' + escapeHtml(statusLabel) + '</h4></div></div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<a href="' + detailHref + '" class="footer-card d-flex flex-column justify-content-start align-items-start margin-x-5 text-decoration-none">' +
+                                '<div class="d-flex align-items-center">' +
+                                    '<div class="image-user">' +
+                                        '<img class="img-menu-list" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(esc.ad_title) + '">' +
+                                    '</div>' +
+                                    '<div class="margin-l-15 w-100 mt-transaction-item-info">' +
+                                        '<h4 class="fs-14">' + escapeHtml(esc.ad_title) + '</h4>' +
+                                        '<h4 class="fs-14 mt-transaction-item-price margin-b-0"><span class="mt-transaction-item-price-label margin-r-10">Total Transfer :</span> ' + escapeHtml(totalText) + '</h4>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</a>' +
+                            '<a href="' + detailHref + '" class="footer-card footer-card-detail text-decoration-none">' +
+                                '<h4 class="fs-13 mb-0">Lihat Detail Rekber</h4>' +
+                                '<span class="detail-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>' +
+                            '</a>' +
+                        '</div>';
+                    }).join('');
+
+                    section.hidden = false;
+                    cards = document.querySelectorAll('.un-section-seller .item-card-gradual[data-order-status]');
+                });
+            }
+
+            function syncAllFromApi() {
+                var tokoSync = window.TokoOrders && typeof window.TokoOrders.syncOrdersFromApi === 'function'
+                    ? window.TokoOrders.syncOrdersFromApi().then(function () { renderSavedTokoOrders(); })
+                    : Promise.resolve();
+                var rekberSync = renderApiRekberOrders();
+
+                Promise.all([tokoSync, rekberSync]).then(function () {
+                    cards = document.querySelectorAll('.un-section-seller .item-card-gradual[data-order-status]');
+                    initCardMenus();
+                    var activeTab = document.querySelector('.mt-tabs .nav-link.active');
+                    applyFilter(activeTab ? activeTab.getAttribute('data-order-tab') : 'all');
+                });
+            }
+
+            function pruneDismissedStaticCards() {
+                try {
+                    var dismissed = JSON.parse(localStorage.getItem('tamansatwa:dismissedOrders') || '[]');
+                    if (!Array.isArray(dismissed) || !dismissed.length) return;
+                    document.querySelectorAll('.un-section-seller .item-card-gradual[data-tx-id]').forEach(function (card) {
+                        var id = card.getAttribute('data-tx-id');
+                        if (id && dismissed.indexOf(id) !== -1) {
+                            var sec = card.closest('.un-section-seller');
+                            card.remove();
+                            if (sec && sec.id !== 'mtSavedTokoSection' && sec.querySelectorAll('.item-card-gradual[data-order-status]').length === 0) {
+                                sec.remove();
+                            }
+                        }
+                    });
+                    cards = document.querySelectorAll('.un-section-seller .item-card-gradual[data-order-status]');
+                } catch (e) { }
+            }
+
+            window.addEventListener('pageshow', function () {
+                pruneDismissedStaticCards();
+                renderSavedTokoOrders();
+                syncAllFromApi();
+            });
+
+            // initial state
+            renderSavedTokoOrders();
+            initCardMenus();
+            applyFilter('all');
+            syncAllFromApi();
+        });
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+@import url('petspot-detail.css');
+
+.ps-rating-row .ev-ticket-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ps-rating-row .ev-ticket-price i {
+    font-size: 16px;
+}
+
+.ps-open-badge.ev-status-upcoming {
+    background: rgba(255, 194, 29, 0.15);
+    color: var(--id-warning, #ffc21d);
+}
+
+.ps-open-badge.ev-status-ended {
+    background: rgba(154, 154, 154, 0.15);
+    color: var(--id-muted, #9a9a9a);
+}
+
+.ev-ticket-price {
+    color: var(--id-primary, #2eb872);
+    font-weight: 700;
+}
+
+.ev-schedule-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ev-schedule-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--id-text, #fff);
+}
+
+.ev-schedule-list li i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--id-primary, #2eb872);
+    font-size: 16px;
+}
+
+.ps-map-inline {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #14181b;
+}
+
+.ps-map-canvas {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.ps-detail-pin-wrap {
+    background: transparent;
+    border: none;
+}
+
+.ps-detail-pin {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ef4444;
+    font-size: 28px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+body.id-page #content.id-app {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+.ts-detail-footer-banner-wrap {
+    padding: 0 16px 16px;
+}

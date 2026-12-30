@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" translate="no" class="notranslate">
+
+<head>
+    <base href="/">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="content-language" content="id">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Detail Iklan | TAMANSATWA</title>
+    <meta name="description" content="Lihat detail iklan hewan dan tanaman di TAMANSATWA marketplace.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/promo-banner.css?v=27">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper-bundle.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/iklan-detail.css?v=6">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="TamanSatwa AI Discovery">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="id-page">
+    <div id="wrapper" class="id-wrapper">
+    <div id="content" class="id-app">
+        <header class="id-header">
+            <a href="index.html" class="id-back" id="idBackLink" aria-label="Kembali">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <h1 class="id-header-title">Detail Iklan</h1>
+            <div class="id-header-actions">
+                <div class="id-header-menu-wrap">
+                    <button type="button" class="id-header-btn" id="idMoreBtn" aria-label="Menu lainnya" aria-expanded="false" aria-haspopup="menu">
+                        <i class="ri-more-2-line"></i>
+                    </button>
+                    <div class="id-header-menu" id="idHeaderMenu" role="menu" aria-hidden="true">
+                        <button type="button" class="id-header-menu-item" role="menuitem" data-menu-action="share">
+                            <i class="ri-share-forward-line"></i>
+                            <span>Share to</span>
+                        </button>
+                        <button type="button" class="id-header-menu-item" role="menuitem" data-menu-action="favorite" id="idMenuFavorite">
+                            <i class="ri-heart-3-line" id="idMenuFavoriteIcon"></i>
+                            <span id="idMenuFavoriteLabel">Favoritkan</span>
+                        </button>
+                        <button type="button" class="id-header-menu-item id-header-menu-item--danger" role="menuitem" data-menu-action="report">
+                            <i class="ri-flag-line"></i>
+                            <span>Laporkan Iklan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="id-body" id="idBody">
+            <div id="idContent"></div>
+        </main>
+    </div>
+
+    <footer class="un-bottom-navigation filter-blur id-actions-footer" id="idActions" hidden>
+        <div class="em_body_navigation border-0 id-actions-bar">
+            <a href="#" class="id-btn id-btn--chat" id="idChatBtn">
+                <i class="ri-chat-3-line"></i>
+                <span>Chat Penjual</span>
+            </a>
+            <button type="button" class="id-btn id-btn--rekber" id="idRekberBtn" aria-label="Ajukan Rekber">
+                <i class="ri-secure-payment-line" aria-hidden="true"></i>
+            </button>
+        </div>
+    </footer>
+    </div>
+
+    <div class="id-lightbox" id="idLightbox" aria-hidden="true" hidden>
+        <button type="button" class="id-lightbox-close" id="idLightboxClose" aria-label="Tutup gambar">
+            <i class="ri-close-line"></i>
+        </button>
+        <div class="id-lightbox-counter" id="idLightboxCounter">1 / 3</div>
+        <button type="button" class="id-lightbox-nav id-lightbox-nav--prev" id="idLightboxPrev" aria-label="Gambar sebelumnya">
+            <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <button type="button" class="id-lightbox-nav id-lightbox-nav--next" id="idLightboxNext" aria-label="Gambar berikutnya">
+            <i class="ri-arrow-right-s-line"></i>
+        </button>
+        <div class="swiper id-lightbox-swiper" id="idLightboxSwiper">
+            <div class="swiper-wrapper" id="idLightboxWrapper"></div>
+        </div>
+    </div>
+
+    <div class="id-share-sheet" id="idShareSheet" aria-hidden="true">
+        <div class="id-share-sheet-backdrop" data-share-sheet-close></div>
+        <div class="id-share-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="idShareSheetTitle">
+            <div class="id-share-sheet-handle" aria-hidden="true"></div>
+            <h2 class="id-share-sheet-title" id="idShareSheetTitle">Bagikan Iklan</h2>
+            <div class="id-share-ad">
+                <img class="id-share-ad-thumb" id="idShareAdThumb" src="" alt="">
+                <div class="id-share-ad-info">
+                    <h3 class="id-share-ad-name" id="idShareAdName">Judul Iklan</h3>
+                    <div class="id-share-ad-price-row">
+                        <p class="id-share-ad-price" id="idShareAdPrice">Rp. 0</p>
+                        <span class="id-share-ad-nego" id="idShareAdNego" hidden>Bisa Nego</span>
+                    </div>
+                    <div class="id-share-ad-stats">
+                        <span><i class="ri-map-pin-line" aria-hidden="true"></i><span id="idShareAdLocation">Jakarta</span></span>
+                        <span><i class="ri-time-line" aria-hidden="true"></i><span id="idShareAdPosted">2 hari lalu</span></span>
+                        <span><i class="ri-heart-3-line" aria-hidden="true"></i><span id="idShareAdLikes">0 suka</span></span>
+                    </div>
+                </div>
+            </div>
+            <p class="id-share-options-label">Bagikan ke</p>
+            <div class="id-share-grid">
+                <button type="button" class="id-share-option" data-share-target="copy">
+                    <span class="id-share-option-icon id-share-option-icon--copy"><i class="ri-link"></i></span>
+                    <span class="id-share-option-label">Copy Link</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="facebook">
+                    <span class="id-share-option-icon id-share-option-icon--facebook"><i class="ri-facebook-fill"></i></span>
+                    <span class="id-share-option-label">Facebook</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="instagram">
+                    <span class="id-share-option-icon id-share-option-icon--instagram"><i class="ri-instagram-line"></i></span>
+                    <span class="id-share-option-label">Instagram</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="twitter">
+                    <span class="id-share-option-icon id-share-option-icon--twitter"><i class="ri-twitter-x-line"></i></span>
+                    <span class="id-share-option-label">Twitter</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="whatsapp">
+                    <span class="id-share-option-icon id-share-option-icon--whatsapp"><i class="ri-whatsapp-line"></i></span>
+                    <span class="id-share-option-label">WhatsApp</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="telegram">
+                    <span class="id-share-option-icon id-share-option-icon--telegram"><i class="ri-telegram-line"></i></span>
+                    <span class="id-share-option-label">Telegram</span>
+                </button>
+                <button type="button" class="id-share-option" data-share-target="more">
+                    <span class="id-share-option-icon id-share-option-icon--more"><i class="ri-more-line"></i></span>
+                    <span class="id-share-option-label">Lainnya</span>
+                </button>
+            </div>
+            <button type="button" class="id-share-cancel" data-share-sheet-close>Batal</button>
+        </div>
+    </div>
+
+    <div class="id-rekber-sheet" id="idRekberSheet" aria-hidden="true">
+        <div class="id-rekber-sheet-backdrop" data-rekber-sheet-close></div>
+        <div class="id-rekber-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="idRekberSheetTitle">
+            <button type="button" class="id-rekber-sheet-close" data-rekber-sheet-close aria-label="Tutup">
+                <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
+            <div class="id-rekber-sheet-hero">
+                <div class="id-rekber-sheet-icon" data-lottie="images/icon-rekber.json" aria-hidden="true"></div>
+                <h2 class="id-rekber-sheet-title" id="idRekberSheetTitle">Rekber TAMANSATWA</h2>
+                <p class="id-rekber-sheet-intro">Layanan rekening bersama yang menjaga keamanan transaksi jual beli hewan dan tanaman antara pembeli dan penjual.</p>
+            </div>
+            <ul class="id-rekber-benefits">
+                <li class="id-rekber-benefit id-rekber-benefit--guide">
+                    <span class="id-rekber-benefit-icon" aria-hidden="true"><i class="ri-chat-3-line"></i></span>
+                    <div class="id-rekber-benefit-text">
+                        <strong>Cara menggunakan Rekber</strong>
+                        <p><span class="id-rekber-highlight">Ngobrol dan Deal</span> terlebih dahulu dengan penjual, lalu <span class="id-rekber-highlight">slide tombol Rekber</span> di halaman obrolan.</p>
+                    </div>
+                </li>
+                <li class="id-rekber-benefit">
+                    <span class="id-rekber-benefit-icon" aria-hidden="true"><i class="ri-shield-check-line"></i></span>
+                    <div class="id-rekber-benefit-text">
+                        <strong>Dana ditahan escrow</strong>
+                        <p>Pembayaran <span class="id-rekber-highlight">ditahan pihak rekber</span>, hingga transaksi selesai dan kedua pihak mengonfirmasi.</p>
+                    </div>
+                </li>
+                <li class="id-rekber-benefit">
+                    <span class="id-rekber-benefit-icon" aria-hidden="true"><i class="ri-route-line"></i></span>
+                    <div class="id-rekber-benefit-text">
+                        <strong>Proses transparan & terpantau</strong>
+                        <p>Setiap tahap dari pengajuan hingga pencairan dapat <span class="id-rekber-highlight">dipantau secara real-time</span>.</p>
+                    </div>
+                </li>
+                <li class="id-rekber-benefit">
+                    <span class="id-rekber-benefit-icon" aria-hidden="true"><i class="ri-user-star-line"></i></span>
+                    <div class="id-rekber-benefit-text">
+                        <strong>Perlindungan pembeli & penjual</strong>
+                        <p>Mengurangi <span class="id-rekber-highlight">risiko penipuan dan kesalahpahaman</span> bagi kedua belah pihak.</p>
+                    </div>
+                </li>
+                <li class="id-rekber-benefit">
+                    <span class="id-rekber-benefit-icon" aria-hidden="true"><i class="ri-bank-card-line"></i></span>
+                    <div class="id-rekber-benefit-text">
+                        <strong>Verifikasi pembayaran</strong>
+                        <p>Bukti <span class="id-rekber-highlight">transfer diverifikasi</span> sistem sebelum proses pengiriman dimulai.</p>
+                    </div>
+                </li>
+                <li class="id-rekber-benefit">
+                    <span class="id-rekber-benefit-icon" aria-hidden="true"><i class="ri-video-upload-line"></i></span>
+                    <div class="id-rekber-benefit-text">
+                        <strong>Dokumentasi penerimaan</strong>
+                        <p><span class="id-rekber-highlight">Upload foto atau video unboxing</span> sebagai bukti kondisi barang saat diterima.</p>
+                    </div>
+                </li>
+                <li class="id-rekber-benefit">
+                    <span class="id-rekber-benefit-icon" aria-hidden="true"><i class="ri-hand-coin-line"></i></span>
+                    <div class="id-rekber-benefit-text">
+                        <strong>Pencairan setelah konfirmasi</strong>
+                        <p>Dana dicairkan ke penjual setelah pembeli mengonfirmasi barang sesuai kesepakatan.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="id-share-toast" id="idShareToast" role="status" aria-live="polite"></div>
+
+    <script src="assets/vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/ts-seo.js?v=25"></script>
+    <script src="assets/js/listings-feed.js?v=4"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script src="assets/js/promo-banner.js?v=30"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+        (function () {
+            function initIdPageViewport() {
+                var root = document.documentElement;
+                var wrapper = document.getElementById('wrapper');
+                var content = document.getElementById('content');
+                var rafId = 0;
+
+                function sync() {
+                    var vv = window.visualViewport;
+                    var height = vv ? vv.height : (window.innerHeight || document.documentElement.clientHeight);
+
+                    if (!vv) {
+                        root.style.removeProperty('--id-footer-bottom');
+                        root.style.removeProperty('--id-vvh');
+                        root.style.minHeight = '';
+                        document.body.style.minHeight = '';
+                        if (wrapper) {
+                            wrapper.style.minHeight = '';
+                        }
+                        if (content) {
+                            content.style.minHeight = '';
+                        }
+                        return;
+                    }
+
+                    var visualBottom = vv.offsetTop + vv.height;
+                    var layoutBottom = window.innerHeight;
+                    var footerBottom = layoutBottom - visualBottom;
+
+                    root.style.setProperty('--id-footer-bottom', footerBottom + 'px');
+                    root.style.setProperty('--id-vvh', height + 'px');
+                    root.style.minHeight = height + 'px';
+                    document.body.style.minHeight = height + 'px';
+                    if (wrapper) {
+                        wrapper.style.minHeight = height + 'px';
+                    }
+                    if (content) {
+                        content.style.minHeight = height + 'px';
+                    }
+                }
+
+                function scheduleSync() {
+                    if (rafId) {
+                        return;
+                    }
+                    rafId = window.requestAnimationFrame(function () {
+                        rafId = 0;
+                        sync();
+                    });
+                }
+
+                sync();
+                window.addEventListener('resize', scheduleSync, { passive: true });
+                window.addEventListener('orientationchange', scheduleSync, { passive: true });
+                window.addEventListener('pageshow', scheduleSync, { passive: true });
+                window.addEventListener('load', scheduleSync, { passive: true });
+                if (window.visualViewport) {
+                    window.visualViewport.addEventListener('resize', scheduleSync, { passive: true });
+                    window.visualViewport.addEventListener('scroll', scheduleSync, { passive: true });
+                }
+            }
+
+            initIdPageViewport();
+
+            if (window.TamansatwaNav && window.TamansatwaNav.initDetailBackLink) {
+                window.TamansatwaNav.initDetailBackLink('idBackLink');
+            }
+
+            var idScrollLock = {
+                count: 0,
+                scrollY: 0
+            };
+
+            function onIdScrollLockTouchMove(event) {
+                if (!idScrollLock.count) {
+                    return;
+                }
+
+                if (event.target.closest('.id-rekber-sheet-panel, .id-share-sheet-panel, .id-lightbox')) {
+                    return;
+                }
+
+                event.preventDefault();
+            }
+
+            function lockIdPageScroll() {
+                if (idScrollLock.count === 0) {
+                    idScrollLock.scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+                    document.documentElement.classList.add('id-scroll-lock');
+                    document.body.classList.add('id-scroll-lock');
+                    document.body.style.position = 'fixed';
+                    document.body.style.top = '-' + idScrollLock.scrollY + 'px';
+                    document.body.style.left = '0';
+                    document.body.style.right = '0';
+                    document.body.style.width = '100%';
+                    document.addEventListener('touchmove', onIdScrollLockTouchMove, { passive: false });
+                }
+                idScrollLock.count += 1;
+            }
+
+            function unlockIdPageScroll() {
+                if (!idScrollLock.count) {
+                    return;
+                }
+
+                idScrollLock.count -= 1;
+                if (idScrollLock.count > 0) {
+                    return;
+                }
+
+                document.documentElement.classList.remove('id-scroll-lock');
+                document.body.classList.remove('id-scroll-lock');
+                document.body.style.position = '';
+                document.body.style.top = '';
+                document.body.style.left = '';
+                document.body.style.right = '';
+                document.body.style.width = '';
+                window.scrollTo(0, idScrollLock.scrollY);
+                document.removeEventListener('touchmove', onIdScrollLockTouchMove);
+            }
+
+            var galleryPools = {
+                Kucing: [
+                    'images/iklan/iklan-bsh-1.jpg',
+                    'images/iklan/iklan-bsh-2.jpg',
+                    'images/iklan/iklan-bsh-3.jpg'
+                ],
+                Anjing: [
+                    'images/iklan/iklan-anjing-golden.jpg',
+                    'images/iklan/iklan-anjing-pom.jpg',
+                    'images/iklan/iklan-anjing-shihtzu.jpg'
+                ],
+                Ikan: [
+                    'images/iklan/iklan-ikan-koi.jpg',
+                    'images/iklan/iklan-koi-sanke.jpg',
+                    'images/iklan/iklan-ikan-koi.jpg'
+                ],
+                Burung: [
+                    'images/iklan/iklan-burung-lovebird.jpg',
+                    'images/iklan/iklan-burung-lovebird-2.jpg',
+                    'images/iklan/iklan-burung-lovebird.jpg'
+                ],
+                Reptil: [
+                    'images/iklan/iklan-kura.jpg'
+                ],
+                Mamalia: [
+                    'images/iklan/iklan-capybara.jpg'
+                ],
+                Ayam: [
+                    'images/iklan/iklan-ayam-silky.jpg'
+                ]
+            };
+
+            var GALLERY_VIDEO_SRC = 'images/iklan-video.mp4';
+
+            function buildGallery(primary, category) {
+                var pool = galleryPools[category] || [primary];
+                var gallery = [primary];
+
+                pool.forEach(function (src) {
+                    if (gallery.length >= 3) {
+                        return;
+                    }
+                    if (gallery.indexOf(src) === -1) {
+                        gallery.push(src);
+                    }
+                });
+
+                while (gallery.length < 3) {
+                    gallery.push(primary);
+                }
+
+                return gallery.slice(0, 3);
+            }
+
+            var listings = {
+                robert: {
+                    sellerId: 'robert',
+                    seller: 'Robert Mainecoon',
+                    sellerAvatar: 'images/avatar/1.webp',
+                    sellerRating: '4.9',
+                    sellerSold: 24,
+                    sellerActiveAds: 12,
+                    sellerMemberSince: '2023',
+                    whatsapp: '6281234567890',
+                    title: 'BSH Silver Tabby Calon Queen Impian',
+                    category: 'Kucing',
+                    price: 'Rp. 2.800.000',
+                    location: 'Jakarta',
+                    posted: '2 hari lalu',
+                    views: 342,
+                    likes: 128,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-bsh-1.jpg'],
+                    description: 'British Shorthair Silver Tabby betina usia 8 bulan, sehat aktif, bulu tebal dan pola silver tabby cantik. Cocok untuk calon queen atau companion cat keluarga.\n\nSudah divaksin lengkap (F3), deworming rutin, dan ada buku vaksin. Makan dry food & wet food premium. Karakter jinak, mudah dipegang, tidak agresif.',
+                    specs: [
+                        { label: 'Jenis', value: 'British Shorthair' },
+                        { label: 'Varietas', value: 'Silver Tabby' },
+                        { label: 'Usia', value: '8 bulan' },
+                        { label: 'Kelamin', value: 'Betina' },
+                        { label: 'Vaksin', value: 'Lengkap F3' },
+                        { label: 'Pedigree', value: 'Tersedia' },
+                        { label: 'Kondisi', value: 'Sehat & Aktif' }
+                    ],
+                },
+                siti: {
+                    sellerId: 'siti',
+                    seller: 'Siti Cattery',
+                    sellerAvatar: 'images/avatar/3.webp',
+                    sellerRating: '4.8',
+                    sellerSold: 18,
+                    sellerActiveAds: 25,
+                    sellerMemberSince: '2022',
+                    whatsapp: '6282234567891',
+                    title: 'BSH British Blue Bulu Tebal & Empuk',
+                    category: 'Kucing',
+                    price: 'Rp. 3.200.000',
+                    location: 'Bandung',
+                    posted: '5 hari lalu',
+                    views: 218,
+                    likes: 94,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-bsh-2.jpg'],
+                    description: 'Kucing BSH British Blue betina, bulu sangat tebal dan empuk seperti boneka. Tinggal 1 ekor, siap booking.\n\nSehat, sudah vaksin, litter trained, dan terbiasa indoor. Penjual transparan, bisa video call sebelum deal.',
+                    specs: [
+                        { label: 'Jenis', value: 'British Shorthair' },
+                        { label: 'Varietas', value: 'Blue' },
+                        { label: 'Usia', value: '10 bulan' },
+                        { label: 'Kelamin', value: 'Betina' },
+                        { label: 'Vaksin', value: 'Lengkap' },
+                        { label: 'Pedigree', value: 'Tidak' },
+                        { label: 'Kondisi', value: 'Sehat' }
+                    ],
+                },
+                budi: {
+                    sellerId: 'budi',
+                    seller: 'Budi Shorthair',
+                    sellerAvatar: 'images/avatar/13.webp',
+                    sellerRating: '4.7',
+                    sellerSold: 11,
+                    sellerActiveAds: 8,
+                    sellerMemberSince: '2024',
+                    whatsapp: '6283234567892',
+                    title: 'BSH Golden Shaded Pedigree Lengkap',
+                    category: 'Kucing',
+                    price: 'Rp. 3.500.000',
+                    location: 'Surabaya',
+                    posted: '1 minggu lalu',
+                    views: 176,
+                    likes: 76,
+                    negotiable: false,
+                    images: ['images/iklan/iklan-bsh-3.jpg'],
+                    description: 'BSH Golden Shaded jantan dengan pedigree WCF lengkap dan microchip. Warna golden shaded premium, mata bulat besar.\n\nSiap kirim luar kota dengan pet cargo berpengalaman. Dokumentasi lengkap disertakan.',
+                    specs: [
+                        { label: 'Jenis', value: 'British Shorthair' },
+                        { label: 'Varietas', value: 'Golden Shaded' },
+                        { label: 'Usia', value: '1 tahun' },
+                        { label: 'Kelamin', value: 'Jantan' },
+                        { label: 'Pedigree', value: 'Tersedia' },
+                        { label: 'Microchip', value: 'Sudah' },
+                        { label: 'Kondisi', value: 'Show Quality' }
+                    ],
+                },
+                andi: {
+                    sellerId: 'andi',
+                    seller: 'Andi Retriever',
+                    sellerAvatar: 'images/avatar/7.webp',
+                    sellerRating: '4.9',
+                    sellerSold: 9,
+                    sellerActiveAds: 6,
+                    sellerMemberSince: '2023',
+                    whatsapp: '6284234567893',
+                    title: 'Golden Retriever Puppy Sahabat Setia Keluarga',
+                    category: 'Anjing',
+                    price: 'Rp. 4.200.000',
+                    location: 'Yogyakarta',
+                    posted: '3 hari lalu',
+                    views: 289,
+                    likes: 142,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-anjing-golden.jpg'],
+                    description: 'Golden Retriever puppy usia 3 bulan, aktif, jinak, dan sudah vaksin pertama. Cocok untuk keluarga dengan anak.\n\nTumbuh di lingkungan rumah, terbiasa sosialisasi. Bisa kirim dengan asisten perjalanan ke luar kota.',
+                    specs: [
+                        { label: 'Ras', value: 'Golden Retriever' },
+                        { label: 'Usia', value: '3 bulan' },
+                        { label: 'Kelamin', value: 'Jantan' },
+                        { label: 'Vaksin', value: 'V1' },
+                        { label: 'Stambum', value: 'Tidak' },
+                        { label: 'Kondisi', value: 'Sehat & Aktif' }
+                    ],
+                },
+                rina: {
+                    sellerId: 'rina',
+                    seller: 'Rina Pomworld',
+                    sellerAvatar: 'images/avatar/11.jpg',
+                    sellerRating: '4.8',
+                    sellerSold: 15,
+                    sellerActiveAds: 14,
+                    sellerMemberSince: '2022',
+                    whatsapp: '6285234567894',
+                    title: 'Pomeranian Mini Lucu Seukuran Telapak Tangan',
+                    category: 'Anjing',
+                    price: 'Rp. 2.950.000',
+                    location: 'Medan',
+                    posted: '4 hari lalu',
+                    views: 201,
+                    likes: 88,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-anjing-pom.jpg'],
+                    description: 'Pomeranian mini betina, ukuran sangat kecil dan lucu. Bulu fluffy, hidung hitam, mata bulat.\n\nSehat, aktif, sudah vaksin. Cocok untuk apartemen atau rumah kecil.',
+                    specs: [
+                        { label: 'Ras', value: 'Pomeranian' },
+                        { label: 'Usia', value: '4 bulan' },
+                        { label: 'Kelamin', value: 'Betina' },
+                        { label: 'Vaksin', value: 'Lengkap' },
+                        { label: 'Stambum', value: 'Tersedia' },
+                        { label: 'Kondisi', value: 'Sehat' }
+                    ],
+                },
+                dewi: {
+                    sellerId: 'dewi',
+                    seller: 'Dewi Shihtzu',
+                    sellerAvatar: 'images/avatar/8.webp',
+                    sellerRating: '4.6',
+                    sellerSold: 7,
+                    sellerActiveAds: 4,
+                    sellerMemberSince: '2024',
+                    whatsapp: '6286234567895',
+                    title: 'Shih Tzu Imperial Bulu Panjang Mewah',
+                    category: 'Anjing',
+                    price: 'Rp. 2.400.000',
+                    location: 'Bali',
+                    posted: '6 hari lalu',
+                    views: 154,
+                    likes: 61,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-anjing-shihtzu.jpg'],
+                    description: 'Shih Tzu imperial bulu panjang, warna gold & white. Karakter tenang, cocok untuk pendamping indoor.\n\nSudah grooming rutin, vaksin lengkap, dan sehat. Bisa COD di Bali.',
+                    specs: [
+                        { label: 'Ras', value: 'Shih Tzu Imperial' },
+                        { label: 'Usia', value: '7 bulan' },
+                        { label: 'Kelamin', value: 'Betina' },
+                        { label: 'Vaksin', value: 'Lengkap' },
+                        { label: 'Stambum', value: 'Tersedia' },
+                        { label: 'Kondisi', value: 'Sehat' }
+                    ],
+                },
+                joko: {
+                    sellerId: 'joko',
+                    seller: 'Joko Koifarm',
+                    sellerAvatar: 'images/avatar/9.webp',
+                    sellerRating: '4.9',
+                    sellerSold: 31,
+                    sellerActiveAds: 32,
+                    sellerMemberSince: '2021',
+                    whatsapp: '6287234567896',
+                    title: 'Koi Kohaku Warna Merah Putih Cerah',
+                    category: 'Ikan',
+                    price: 'Rp. 450.000',
+                    location: 'Bandung',
+                    posted: '1 hari lalu',
+                    views: 98,
+                    likes: 67,
+                    negotiable: false,
+                    images: ['images/iklan/iklan-ikan-koi.jpg'],
+                    description: 'Ikan koi kohaku grade bagus, warna merah putih cerah dan kontras. Ukuran ±25 cm, sehat dan aktif.\n\nDikirim dengan packing ikan profesional dan oxygen. Garansi live arrival untuk area tertentu.',
+                    specs: [
+                        { label: 'Jenis', value: 'Koi' },
+                        { label: 'Varietas', value: 'Kohaku' },
+                        { label: 'Ukuran', value: '±25 cm' },
+                        { label: 'Grade', value: 'Premium' },
+                        { label: 'Usia', value: '±14 bulan' },
+                        { label: 'Kondisi', value: 'Sehat' },
+                        { label: 'Packing', value: 'Oxygen box' }
+                    ],
+                },
+                maya: {
+                    sellerId: 'maya',
+                    seller: 'Maya Koipond',
+                    sellerAvatar: 'images/avatar/10.webp',
+                    sellerRating: '4.7',
+                    sellerSold: 12,
+                    sellerActiveAds: 18,
+                    sellerMemberSince: '2023',
+                    whatsapp: '6288234567897',
+                    title: 'Koi Sanke Show Grade Ekor Sempurna',
+                    category: 'Ikan',
+                    price: 'Rp. 850.000',
+                    location: 'Malang',
+                    posted: '3 hari lalu',
+                    views: 112,
+                    likes: 53,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-koi-sanke.jpg'],
+                    description: 'Koi sanke show grade dengan pola merah-hitam-putih seimbang dan ekor sempurna. Stok terbatas.\n\nIkan dipelihara di kolam filter dengan air jernih. Siap kontes atau koleksi.',
+                    specs: [
+                        { label: 'Jenis', value: 'Koi' },
+                        { label: 'Varietas', value: 'Sanke' },
+                        { label: 'Ukuran', value: '±30 cm' },
+                        { label: 'Grade', value: 'Show Grade' },
+                        { label: 'Ekor', value: 'Sempurna' },
+                        { label: 'Kondisi', value: 'Sehat' },
+                        { label: 'Packing', value: 'Oxygen box' }
+                    ],
+                },
+                fajar: {
+                    sellerId: 'fajar',
+                    seller: 'Fajar Birdnest',
+                    sellerAvatar: 'images/avatar/14.webp',
+                    sellerRating: '4.5',
+                    sellerSold: 8,
+                    sellerActiveAds: 9,
+                    sellerMemberSince: '2024',
+                    whatsapp: '6289234567898',
+                    title: 'Lovebird Green Orange Aktif & Sehat',
+                    category: 'Burung',
+                    price: 'Rp. 320.000',
+                    location: 'Bekasi',
+                    posted: '2 hari lalu',
+                    views: 87,
+                    likes: 45,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-burung-lovebird.jpg'],
+                    description: 'Lovebird green orange pasangan sehat dan aktif. Bulu rapi, mata cerah, tidak stres.\n\nCocok untuk pemula maupun breeder. Bisa COD atau kirim via travel burung berpengalaman.',
+                    specs: [
+                        { label: 'Jenis', value: 'Lovebird' },
+                        { label: 'Varietas', value: 'Green Orange' },
+                        { label: 'Jumlah', value: '1 ekor' },
+                        { label: 'Kelamin', value: 'Jantan' },
+                        { label: 'Usia', value: '±8 bulan' },
+                        { label: 'Kondisi', value: 'Sehat' },
+                        { label: 'Kandang', value: 'Tidak termasuk' }
+                    ],
+                },
+                nina: {
+                    sellerId: 'nina',
+                    seller: 'Nina Aviary',
+                    sellerAvatar: 'images/avatar/11.webp',
+                    sellerRating: '4.8',
+                    sellerSold: 14,
+                    sellerActiveAds: 11,
+                    sellerMemberSince: '2023',
+                    whatsapp: '6281234567899',
+                    title: 'Lovebird Pastel DF Gacor Sehari-hari',
+                    category: 'Burung',
+                    price: 'Rp. 380.000',
+                    location: 'Depok',
+                    posted: '4 hari lalu',
+                    views: 76,
+                    likes: 52,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-burung-lovebird-2.jpg'],
+                    description: 'Lovebird pastel DF betina, sudah gacor sehari-hari. Warna pastel lembut, cocok untuk masteran atau koleksi.\n\nSehat, aktif makan, dan terbiasa di tangan.',
+                    specs: [
+                        { label: 'Jenis', value: 'Lovebird' },
+                        { label: 'Varietas', value: 'Pastel DF' },
+                        { label: 'Kelamin', value: 'Betina' },
+                        { label: 'Usia', value: '±10 bulan' },
+                        { label: 'Suara', value: 'Gacor' },
+                        { label: 'Kondisi', value: 'Sehat' },
+                        { label: 'Kandang', value: 'Tidak termasuk' }
+                    ],
+                },
+                'kura-sulcata': {
+                    sellerId: 'kura-sulcata',
+                    seller: 'Hendra Sulcata',
+                    sellerAvatar: 'images/avatar/13.webp',
+                    sellerRating: '4.6',
+                    sellerSold: 6,
+                    sellerActiveAds: 5,
+                    sellerMemberSince: '2024',
+                    whatsapp: '6281122334455',
+                    title: 'Kura Sulcata Baby DOC Stabil & Makan Rajin',
+                    category: 'Reptil',
+                    price: 'Rp. 650.000',
+                    location: 'Tangerang',
+                    posted: '1 minggu lalu',
+                    views: 64,
+                    likes: 39,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-kura.jpg'],
+                    description: 'Kura sulcata baby DOC, makan rajin (sayur & pellet), aktif dan sehat. Ukuran palm size.\n\nPenjual memberikan panduan perawatan dasar untuk pemula. Bisa COD Tangerang.',
+                    specs: [
+                        { label: 'Jenis', value: 'Sulcata' },
+                        { label: 'Usia', value: '±3 bulan' },
+                        { label: 'Ukuran', value: 'Palm size' },
+                        { label: 'Makan', value: 'Rajin' },
+                        { label: 'Kondisi', value: 'Stabil' },
+                        { label: 'Akvarium', value: 'Tidak termasuk' }
+                    ],
+                },
+                'capybara-juvenile': {
+                    sellerId: 'capybara-juvenile',
+                    seller: 'Arif Capybara',
+                    sellerAvatar: 'images/avatar/14.webp',
+                    sellerRating: '4.9',
+                    sellerSold: 3,
+                    sellerActiveAds: 3,
+                    sellerMemberSince: '2022',
+                    whatsapp: '6285566778899',
+                    title: 'Capybara Juvenile Eksotis & Jinak',
+                    category: 'Mamalia',
+                    price: 'Rp. 12.500.000',
+                    location: 'Solo',
+                    posted: '2 minggu lalu',
+                    views: 512,
+                    likes: 213,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-capybara.jpg'],
+                    description: 'Capybara juvenile jinak dan terbiasa interaksi manusia. Hewan eksotis langka dengan dokumen legalitas terkait.\n\nHanya untuk pembeli serius. Konsultasi perawatan dan fasilitas wajib sebelum deal.',
+                    specs: [
+                        { label: 'Jenis', value: 'Capybara' },
+                        { label: 'Usia', value: '±6 bulan' },
+                        { label: 'Karakter', value: 'Jinak' },
+                        { label: 'Legalitas', value: 'Dokumen tersedia' },
+                        { label: 'Kondisi', value: 'Sehat' },
+                        { label: 'Konsultasi', value: 'Wajib' }
+                    ],
+                },
+                'ayam-silkie': {
+                    sellerId: 'ayam-silkie',
+                    seller: 'Rudi Silkie',
+                    sellerAvatar: 'images/avatar/7.webp',
+                    sellerRating: '4.7',
+                    sellerSold: 19,
+                    sellerActiveAds: 22,
+                    sellerMemberSince: '2023',
+                    whatsapp: '6289988776655',
+                    title: 'Ayam Silkie Putih Bulu Halus Seperti Kapas',
+                    category: 'Ayam',
+                    price: 'Rp. 275.000',
+                    location: 'Makassar',
+                    posted: '5 hari lalu',
+                    views: 55,
+                    likes: 34,
+                    negotiable: true,
+                    images: ['images/iklan/iklan-ayam-silky.jpg'],
+                    description: 'Ayam silkie putih bulu halus seperti kapas, sehat dan aktif. Cocok untuk hias atau peliharaan pekarangan.\n\nSudah vaksin ND berkala dan terbiasa free range terkontrol.',
+                    specs: [
+                        { label: 'Jenis', value: 'Silkie' },
+                        { label: 'Varietas', value: 'Putih' },
+                        { label: 'Usia', value: '±5 bulan' },
+                        { label: 'Kelamin', value: 'Betina' },
+                        { label: 'Vaksin', value: 'ND rutin' },
+                        { label: 'Kondisi', value: 'Sehat' },
+                        { label: 'Kandang', value: 'Tidak termasuk' }
+                    ],
+                }
+            };
+
+            var verifiedSellerIds = {
+                robert: true,
+                siti: true,
+                budi: true,
+                andi: true,
+                rina: true,
+                dewi: true,
+                joko: true,
+                maya: true,
+                fajar: true,
+                nina: true,
+                'kura-sulcata': true,
+                'capybara-juvenile': true,
+                'ayam-silkie': true
+            };
+
+            var params = new URLSearchParams(window.location.search);
+            var pathSlug = (window.location.pathname.match(/^\/iklan\/([^/?#]+)/i) || [])[1];
+            var rawAdId = (params.get('id') || (pathSlug ? decodeURIComponent(pathSlug) : '') || 'robert').trim();
+            var adId = rawAdId.toLowerCase();
+            var contentEl = document.getElementById('idContent');
+            var actionsEl = document.getElementById('idActions');
+
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function getListingCoords(item) {
+                if (item && typeof item.lat === 'number' && typeof item.lng === 'number' && Number.isFinite(item.lat) && Number.isFinite(item.lng)) {
+                    return { lat: item.lat, lng: item.lng };
+                }
+                var text = ((item && (item.address || '')) + ' ' + (item && (item.location || ''))).toLowerCase();
+                if (text.indexOf('jakarta selatan') !== -1 || text.indexOf('kemang') !== -1) return { lat: -6.2615, lng: 106.8106 };
+                if (text.indexOf('jakarta pusat') !== -1) return { lat: -6.1865, lng: 106.8341 };
+                if (text.indexOf('jakarta barat') !== -1) return { lat: -6.1674, lng: 106.7637 };
+                if (text.indexOf('jakarta timur') !== -1) return { lat: -6.2250, lng: 106.9004 };
+                if (text.indexOf('jakarta utara') !== -1) return { lat: -6.1384, lng: 106.8639 };
+                if (text.indexOf('tangerang selatan') !== -1 || text.indexOf('bsd') !== -1 || text.indexOf('serpong') !== -1) return { lat: -6.2886, lng: 106.6660 };
+                if (text.indexOf('tangerang') !== -1) return { lat: -6.1783, lng: 106.6319 };
+                if (text.indexOf('bandung') !== -1) return { lat: -6.9175, lng: 107.6191 };
+                if (text.indexOf('bekasi') !== -1) return { lat: -6.2383, lng: 106.9756 };
+                if (text.indexOf('depok') !== -1) return { lat: -6.4025, lng: 106.7942 };
+                if (text.indexOf('bogor') !== -1) return { lat: -6.5971, lng: 106.8060 };
+                if (text.indexOf('surabaya') !== -1) return { lat: -7.2575, lng: 112.7521 };
+                if (text.indexOf('semarang') !== -1) return { lat: -6.9667, lng: 110.4167 };
+                if (text.indexOf('yogyakarta') !== -1 || text.indexOf('jogja') !== -1) return { lat: -7.7956, lng: 110.3695 };
+                if (text.indexOf('medan') !== -1) return { lat: 3.5952, lng: 98.6722 };
+                if (text.indexOf('bali') !== -1 || text.indexOf('denpasar') !== -1) return { lat: -8.6705, lng: 115.2126 };
+                return { lat: -6.2088, lng: 106.8456 };
+            }
+
+            function renderListingPage(data) {
+            if (!data) {
+                contentEl.innerHTML = '<div class="id-empty">Iklan tidak ditemukan. <a href="index.html">Kembali ke beranda</a></div>';
+                return;
+            }
+
+            document.title = data.title + ' | TAMANSATWA';
+            if (window.TS_SEO) {
+                var adDesc = (data.description || (data.title + ' di Bursa TamanSatwa')).slice(0, 160);
+                var adImg = new URL((data.images && data.images[0]) || 'images/favicon.png', window.location.href).href;
+                window.TS_SEO.updatePageMeta({ title: document.title, description: adDesc, image: adImg });
+                window.TS_SEO.setEntitySchema({
+                    '@context': 'https://schema.org',
+                    '@type': 'Product',
+                    name: data.title,
+                    description: adDesc,
+                    image: adImg,
+                    offers: {
+                        '@type': 'Offer',
+                        priceCurrency: 'IDR',
+                        price: Number(data.price || 0),
+                        availability: 'https://schema.org/InStock',
+                        url: window.location.href
+                    }
+                });
+            }
+
+            var galleryImages = data.images && data.images.length
+                ? data.images
+                : buildGallery('images/iklan/iklan-bsh-1.jpg', data.category);
+            var videoPoster = data.images[0];
+            var videoSource = data.videoUrl || '';
+            var gallerySlideCount = galleryImages.length + (videoSource ? 1 : 0);
+
+            function buildGalleryVideoSlide() {
+                if (!videoSource) {
+                    return '';
+                }
+                return '<div class="swiper-slide id-gallery-slide--video">' +
+                    '<video class="id-gallery-video" src="' + escapeHtml(videoSource) + '" poster="' + escapeHtml(videoPoster) + '" playsinline muted loop autoplay preload="auto"></video>' +
+                    '<button type="button" class="id-gallery-video-mute" aria-label="Aktifkan suara" aria-pressed="false">' +
+                        '<i class="ri-volume-mute-line" aria-hidden="true"></i>' +
+                    '</button>' +
+                '</div>';
+            }
+
+            var slidesHtml = buildGalleryVideoSlide() + galleryImages.map(function (src, index) {
+                if (index === 0) {
+                    return '<div class="swiper-slide"><img class="id-gallery-image" src="' + escapeHtml(src) + '" alt="' + escapeHtml(data.title) + ' 1"></div>';
+                }
+                return '<div class="swiper-slide"><img class="lazy id-gallery-image" data-src="' + escapeHtml(src) + '" alt="' + escapeHtml(data.title) + ' ' + (index + 1) + '"></div>';
+            }).join('');
+
+            var specsHtml = data.specs.map(function (spec) {
+                return '<div class="id-spec-item"><span class="id-spec-label">' + escapeHtml(spec.label) + '</span><span class="id-spec-value">' + escapeHtml(spec.value) + '</span></div>';
+            }).join('');
+
+            var sellerHref = '/seller/' + encodeURIComponent(data.sellerId);
+            var sellerVerified = !!verifiedSellerIds[data.sellerId];
+            var sellerCardTitle = sellerVerified ? 'Penjual Terverifikasi' : 'Informasi Penjual';
+            var sellerVerifiedBadgeHtml = sellerVerified
+                ? '<span class="id-seller-verified-lottie" data-lottie="images/icon-verified.json" aria-label="Penjual terverifikasi" role="img"></span>'
+                : '';
+
+            function getSellerOtherListingIds(currentId, sellerId) {
+                return Object.keys(listings).filter(function (id) {
+                    if (id === currentId) return false;
+                    var item = listings[id];
+                    return item && item.sellerId === sellerId;
+                });
+            }
+
+            function getRelatedListingIds(currentId, category) {
+                var catLower = String(category || '').trim().toLowerCase();
+                return Object.keys(listings).filter(function (id) {
+                    if (id === currentId) return false;
+                    var item = listings[id];
+                    return item && String(item.category || '').trim().toLowerCase() === catLower;
+                });
+            }
+
+            function buildAdCardSlide(listingId, item) {
+                var imageSrc = item.images[0];
+                var detailHref = '/iklan/' + encodeURIComponent((item && item.slug) || listingId);
+
+                return '<div class="swiper-slide">' +
+                    '<div class="item-card-gradual bg-transparent">' +
+                        '<a href="' + detailHref + '" class="body-card">' +
+                            '<div class="cover-iklan">' +
+                                '<span class="card-category-badge">' + escapeHtml(item.category) + '</span>' +
+                                '<picture>' +
+                                    '<source data-srcset="' + escapeHtml(imageSrc) + '" type="image/jpeg">' +
+                                    '<img class="lazy img-cover" data-src="' + escapeHtml(imageSrc) + '" alt="' + escapeHtml(item.title) + '">' +
+                                '</picture>' +
+                            '</div>' +
+                            '<div class="title-card-iklan">' +
+                                '<div class="side-one">' +
+                                    '<h2>' + escapeHtml(item.title) + '</h2>' +
+                                    '<div class="card-price">' +
+                                        '<p class="card-location"><i class="ri-map-pin-line" aria-hidden="true"></i>' + escapeHtml(item.location) + '</p>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</a>' +
+                        '<div class="footer-card">' +
+                            '<div class="starting-bad"><h4>' + escapeHtml(item.price) + '</h4></div>' +
+                            '<div class="btn-like-click">' +
+                                '<div class="btnLike">' +
+                                    '<input type="checkbox">' +
+                                    '<span class="count-likes">' + item.likes + '</span>' +
+                                    '<i class="ri-heart-3-line"></i>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            var sellerOtherIds = getSellerOtherListingIds(adId, data.sellerId);
+            var sellerOtherHtml = sellerOtherIds.map(function (listingId) {
+                return buildAdCardSlide(listingId, listings[listingId]);
+            }).join('');
+
+            var relatedIds = getRelatedListingIds(adId, data.category);
+            var relatedAdsHtml = relatedIds.map(function (listingId) {
+                return buildAdCardSlide(listingId, listings[listingId]);
+            }).join('');
+
+            contentEl.innerHTML =
+                '<section class="id-gallery">' +
+                    '<div class="id-gallery-badges">' +
+                        '<span class="id-gallery-badge">' + escapeHtml(data.category) + '</span>' +
+                        (data.status === 'rejected'
+                            ? '<span class="id-gallery-badge is-rejected">Ditolak</span>'
+                            : (data.status === 'pending_review' ? '<span class="id-gallery-badge is-pending">Sedang Direview</span>' : '')) +
+                    '</div>' +
+                    '<button type="button" class="id-gallery-favorite" id="idFavoriteBtn" aria-label="Simpan ke favorit" aria-pressed="false">' +
+                        '<i class="ri-heart-3-line" id="idFavoriteIcon"></i>' +
+                    '</button>' +
+                    '<div class="swiper id-gallery-swiper"><div class="swiper-wrapper">' + slidesHtml + '</div>' +
+                    '<div class="swiper-pagination"></div></div>' +
+                '</section>' +
+                '<div class="id-main">' +
+                    '<h2 class="id-title" id="idTitle">' + escapeHtml(data.title) + '</h2>' +
+                    '<div class="id-price-row">' +
+                        '<p class="id-price" id="idPrice">' + escapeHtml(data.price) + '</p>' +
+                        (data.negotiable ? '<span class="id-negotiable">Bisa Nego</span>' : '') +
+                    '</div>' +
+                    '<div class="id-meta">' +
+                        '<span><i class="ri-map-pin-line"></i>' + escapeHtml(data.location) + '</span>' +
+                        '<span><i class="ri-time-line"></i>' + escapeHtml(data.posted) + '</span>' +
+                        '<span><i class="ri-eye-line"></i>' + data.views + ' dilihat</span>' +
+                        '<span><i class="ri-heart-3-line"></i>' + data.likes + ' suka</span>' +
+                    '</div>' +
+                    (data.status === 'rejected'
+                        ? '<div class="id-warning is-rejected" id="idWarning" role="alert">' +
+                              '<i class="id-warning-icon ri-error-warning-line" aria-hidden="true"></i>' +
+                              '<p class="id-warning-title">Iklan Ditolak</p>' +
+                              '<ul class="id-warning-list">' +
+                                  '<li><strong>Alasan Penolakan:</strong> ' + escapeHtml(data.rejectionReason || 'Iklan belum memenuhi ketentuan kategori atau konten.') + '</li>' +
+                                  '<li>Silakan perbaiki iklan melalui tombol <strong>Edit</strong> di halaman Profil atau hapus iklan ini.</li>' +
+                              '</ul>' +
+                              '<div class="id-rejected-actions">' +
+                                  '<a href="edit-iklan.html?id=' + encodeURIComponent(adId) + '" class="id-rejected-btn id-rejected-btn--edit"><i class="ri-pencil-line"></i> Edit Iklan</a>' +
+                                  '<button type="button" class="id-rejected-btn id-rejected-btn--delete" id="idDeleteRejectedBtn"><i class="ri-delete-bin-line"></i> Hapus Iklan</button>' +
+                              '</div>' +
+                          '</div>'
+                        : '<div class="id-warning" id="idWarning" role="alert">' +
+                              '<i class="id-warning-icon ri-secure-payment-line" aria-hidden="true"></i>' +
+                              '<p class="id-warning-title">Cara Aman Bertransaksi</p>' +
+                              '<ul class="id-warning-list">' +
+                                  '<li>Utamakan <strong>COD</strong> atau pantau langsung ke lokasi penjual.</li>' +
+                                  '<li>Cek track record penjual atau lakukan <strong>video call</strong> sebelum deal.</li>' +
+                              '</ul>' +
+                              '<button type="button" class="id-warning-close" id="idWarningClose" aria-label="Tutup peringatan">' +
+                                  '<i class="ri-close-line" aria-hidden="true"></i>' +
+                              '</button>' +
+                          '</div>') +
+                    '<section class="id-card">' +
+                        '<h3 class="id-card-title">Deskripsi</h3>' +
+                        '<p class="id-description" id="idDescription">' + escapeHtml(data.description) + '</p>' +
+                    '</section>' +
+                    '<section class="id-card">' +
+                        '<h3 class="id-card-title">Detil Iklan</h3>' +
+                        '<div class="id-specs">' + specsHtml + '</div>' +
+                    '</section>' +
+                    '<section class="id-card id-card-seller">' +
+                        '<div class="id-card-title-row">' +
+                            '<h3 class="id-card-title">' + sellerCardTitle + '</h3>' +
+                            '<span class="id-seller-member">Member sejak ' + escapeHtml(data.sellerMemberSince) + '</span>' +
+                        '</div>' +
+                        '<div class="id-seller">' +
+                            '<a href="' + sellerHref + '" class="id-seller-avatar-link">' +
+                                '<span class="id-seller-avatar-wrap">' +
+                                    '<img class="lazy id-seller-avatar" data-src="' + escapeHtml(data.sellerAvatar) + '" alt="' + escapeHtml(data.seller) + '">' +
+                                    sellerVerifiedBadgeHtml +
+                                '</span>' +
+                            '</a>' +
+                            '<div class="id-seller-info">' +
+                                '<div class="id-seller-name-row">' +
+                                    '<a href="' + sellerHref + '" class="id-seller-name-link">' +
+                                        '<p class="id-seller-name">' + escapeHtml(data.seller) + '</p>' +
+                                    '</a>' +
+                                    '<span class="id-seller-location"><i class="ri-map-pin-line" aria-hidden="true"></i>' + escapeHtml(data.location) + '</span>' +
+                                '</div>' +
+                                '<p class="id-seller-stats">' +
+                                    '<span><strong><i class="ri-star-fill"></i> ' + escapeHtml(data.sellerRating) + '</strong></span>' +
+                                    '<span class="id-seller-stat-dot" aria-hidden="true"></span>' +
+                                    '<span class="id-seller-stat-item"><span class="id-seller-sold-count">' + data.sellerSold + '</span> Terjual</span>' +
+                                    '<span class="id-seller-stat-dot" aria-hidden="true"></span>' +
+                                    '<span class="id-seller-stat-item"><span class="id-seller-sold-count">' + data.sellerActiveAds + '</span> Iklan Aktif</span>' +
+                                '</p>' +
+                            '</div>' +
+                        '</div>' +
+                    '</section>' +
+                    '<section class="id-card">' +
+                        '<div class="id-card-title-row">' +
+                            '<h3 class="id-card-title">Lokasi Penjual</h3>' +
+                            '<button type="button" class="ps-map-view-btn" id="idMapViewBtn">' +
+                                '<span>Lihat Peta</span>' +
+                                '<i class="ri-arrow-right-line" aria-hidden="true"></i>' +
+                            '</button>' +
+                        '</div>' +
+                        '<p class="id-description ps-address">' +
+                            '<i class="ri-map-pin-line" aria-hidden="true"></i>' +
+                            '<span>' + escapeHtml(data.address || data.location || 'Indonesia') + '</span>' +
+                        '</p>' +
+                        '<div class="ps-map-inline">' +
+                            '<div class="ps-map-canvas" id="idMapCanvas" aria-label="Peta lokasi ' + escapeHtml(data.location || data.seller || 'Penjual') + '"></div>' +
+                        '</div>' +
+                    '</section>' +
+                    (sellerOtherIds.length
+                        ? '<section class="unSwiper-cards id-seller-ads">' +
+                              '<div class="un-title-default">' +
+                                  '<div class="text"><h2>Iklan Lainnya dari Penjual</h2></div>' +
+                                  '<div class="un-block-right">' +
+                                      '<a href="' + sellerHref + '" class="icon-back" aria-label="Lihat semua iklan penjual">' +
+                                          '<i class="ri-arrow-right-line"></i>' +
+                                      '</a>' +
+                                  '</div>' +
+                              '</div>' +
+                              '<div class="content-cards-iklan margin-t-10">' +
+                                  '<div class="swiper iklan-terbaru-slider id-seller-other-slider">' +
+                                      '<div class="swiper-wrapper">' + sellerOtherHtml + '</div>' +
+                                  '</div>' +
+                              '</div>' +
+                          '</section>'
+                        : '') +
+                    (relatedIds.length
+                        ? '<section class="unSwiper-cards id-seller-ads">' +
+                              '<div class="un-title-default">' +
+                                  '<div class="text"><h2>Iklan Terkait</h2></div>' +
+                                  '<div class="un-block-right">' +
+                                      '<a href="kategori.html?cat=' + encodeURIComponent(String(data.category || '').toLowerCase()) + '" class="icon-back" aria-label="Lihat iklan terkait lainnya">' +
+                                          '<i class="ri-arrow-right-line"></i>' +
+                                      '</a>' +
+                                  '</div>' +
+                              '</div>' +
+                              '<div class="content-cards-iklan margin-t-10">' +
+                                  '<div class="swiper iklan-terbaru-slider id-related-ads-slider">' +
+                                      '<div class="swiper-wrapper">' + relatedAdsHtml + '</div>' +
+                                  '</div>' +
+                              '</div>' +
+                          '</section>'
+                        : '') +
+                '</div>';
+
+            var chatParams = new URLSearchParams({
+                id: data.sellerId,
+                listingId: adId,
+                title: data.title || '',
+                seller: data.seller || '',
+                phone: data.whatsapp || '',
+                price: data.price || '',
+                location: data.location || '',
+                image: (data.images && data.images[0]) || ''
+            });
+            var chatHref = 'chat-detail.html?' + chatParams.toString();
+
+            document.getElementById('idChatBtn').href = chatHref;
+            actionsEl.hidden = false;
+
+            var deleteRejectedBtn = document.getElementById('idDeleteRejectedBtn');
+            if (deleteRejectedBtn) {
+                deleteRejectedBtn.addEventListener('click', function () {
+                    var apiBase = (window.location.pathname.indexOf('/apps/storefront/') !== -1)
+                        ? ('http://' + (window.location.hostname || '127.0.0.1') + ':3001/v1')
+                        : '/v1';
+                    var sess = null;
+                    try { sess = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null'); } catch (e) { }
+                    var tok = sess && sess.access_token ? sess.access_token : '';
+                    deleteRejectedBtn.disabled = true;
+                    deleteRejectedBtn.textContent = 'Menghapus...';
+
+                    function doDel(t) {
+                        return fetch(apiBase + '/listings/my/' + encodeURIComponent(adId), {
+                            method: 'DELETE',
+                            headers: t ? { Authorization: 'Bearer ' + t } : {}
+                        });
+                    }
+
+                    doDel(tok).then(function (r) {
+                        if (r.status === 401 && sess && sess.refresh_token) {
+                            return fetch(apiBase + '/auth/refresh', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ refresh_token: sess.refresh_token })
+                            })
+                                .then(function (rr) { return rr.ok ? rr.json() : null; })
+                                .then(function (refreshed) {
+                                    if (!refreshed || !refreshed.access_token) return r;
+                                    sess = Object.assign({}, sess, {
+                                        access_token: refreshed.access_token,
+                                        refresh_token: refreshed.refresh_token || sess.refresh_token
+                                    });
+                                    try { localStorage.setItem('tamansatwa:authSession', JSON.stringify(sess)); } catch (e) { }
+                                    return doDel(refreshed.access_token);
+                                });
+                        }
+                        return r;
+                    }).then(function (r) {
+                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                        try {
+                            var ads = JSON.parse(localStorage.getItem('tamansatwa:userAds') || '[]');
+                            if (Array.isArray(ads)) {
+                                ads = ads.filter(function (a) { return a && a.id !== adId && a.apiId !== adId; });
+                                localStorage.setItem('tamansatwa:userAds', JSON.stringify(ads));
+                            }
+                        } catch (e) { }
+                        if (window.TSToast) window.TSToast.success('Iklan dihapus', 'Iklan yang ditolak telah dihapus.');
+                        setTimeout(function () { window.location.href = 'user.html'; }, 700);
+                    }).catch(function () {
+                        deleteRejectedBtn.disabled = false;
+                        deleteRejectedBtn.innerHTML = '<i class="ri-delete-bin-line"></i> Hapus Iklan';
+                        if (window.TSToast) window.TSToast.warning('Gagal menghapus', 'Silakan login ulang lalu coba lagi.');
+                    });
+                });
+            }
+
+            (function initDetailAdSliders() {
+                if (typeof Swiper === 'undefined') {
+                    return;
+                }
+                ['.id-seller-other-slider', '.id-related-ads-slider'].forEach(function (selector) {
+                    var sliderEl = document.querySelector(selector);
+                    if (!sliderEl) {
+                        return;
+                    }
+
+                    function syncTitleHeights() {
+                        var titles = sliderEl.querySelectorAll('.title-card-iklan');
+                        titles.forEach(function (title) {
+                            title.style.minHeight = '';
+                        });
+
+                        var maxHeight = 0;
+                        titles.forEach(function (title) {
+                            maxHeight = Math.max(maxHeight, title.getBoundingClientRect().height);
+                        });
+
+                        if (maxHeight > 0) {
+                            titles.forEach(function (title) {
+                                title.style.minHeight = maxHeight + 'px';
+                            });
+                        }
+                    }
+
+                    new Swiper(selector, {
+                        slidesPerView: 'auto',
+                        spaceBetween: 20,
+                        freeMode: true,
+                        on: {
+                            init: syncTitleHeights,
+                            resize: syncTitleHeights
+                        }
+                    });
+
+                    syncTitleHeights();
+                });
+            })();
+
+            var warningEl = document.getElementById('idWarning');
+            var warningClose = document.getElementById('idWarningClose');
+            if (warningClose && warningEl) {
+                warningClose.addEventListener('click', function () {
+                    warningEl.classList.add('is-hidden');
+                });
+            }
+
+            var listingCoords = getListingCoords(data);
+            var idMapInline = document.querySelector('.ps-map-inline');
+            var idMapCanvas = document.getElementById('idMapCanvas');
+            if (idMapCanvas && typeof window.L !== 'undefined') {
+                try {
+                    var idMap = window.L.map(idMapCanvas, {
+                        center: [listingCoords.lat, listingCoords.lng],
+                        zoom: 14,
+                        zoomControl: true,
+                        attributionControl: false,
+                        scrollWheelZoom: false
+                    });
+                    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19
+                    }).addTo(idMap);
+                    var idPin = window.L.divIcon({
+                        className: 'ps-detail-pin-wrap',
+                        html: '<div class="ps-detail-pin"><i class="ri-map-pin-2-fill"></i></div>',
+                        iconSize: [34, 34],
+                        iconAnchor: [17, 32]
+                    });
+                    window.L.marker([listingCoords.lat, listingCoords.lng], { icon: idPin }).addTo(idMap);
+                    var refreshIdMapSize = function () {
+                        try { idMap.invalidateSize(false); } catch (e) {}
+                    };
+                    setTimeout(refreshIdMapSize, 80);
+                    setTimeout(refreshIdMapSize, 300);
+                    if (typeof ResizeObserver !== 'undefined' && idMapInline) {
+                        var idMapRo = new ResizeObserver(refreshIdMapSize);
+                        idMapRo.observe(idMapInline);
+                    }
+                } catch (err) {}
+            }
+            var idMapViewBtn = document.getElementById('idMapViewBtn');
+            if (idMapViewBtn) {
+                idMapViewBtn.addEventListener('click', function () {
+                    var gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(data.address || data.location || (listingCoords.lat + ',' + listingCoords.lng));
+                    window.open(gmapsUrl, '_blank', 'noopener');
+                });
+            }
+
+            function getGalleryVideos() {
+                return contentEl.querySelectorAll('.id-gallery-video');
+            }
+
+            function isVideoSlide(swiperInstance) {
+                return swiperInstance && swiperInstance.realIndex === 0;
+            }
+
+            function syncGalleryVideoPlayback(swiperInstance) {
+                if (!swiperInstance) {
+                    return;
+                }
+
+                getGalleryVideos().forEach(function (video) {
+                    video.pause();
+                });
+
+                if (isVideoSlide(swiperInstance)) {
+                    if (swiperInstance.autoplay && swiperInstance.autoplay.running) {
+                        swiperInstance.autoplay.stop();
+                    }
+                    var activeSlide = swiperInstance.slides[swiperInstance.activeIndex];
+                    var activeVideo = activeSlide ? activeSlide.querySelector('.id-gallery-video') : null;
+                    if (activeVideo) {
+                        var playPromise = activeVideo.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(function () {});
+                        }
+                    }
+                } else if (swiperInstance.autoplay && !swiperInstance.autoplay.running) {
+                    swiperInstance.autoplay.start();
+                }
+            }
+
+            var gallerySwiper = new Swiper('.id-gallery-swiper', {
+                loop: true,
+                loopAdditionalSlides: 1,
+                speed: 500,
+                grabCursor: true,
+                autoplay: {
+                    delay: 3500,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true
+                },
+                pagination: {
+                    el: '.id-gallery-swiper .swiper-pagination',
+                    clickable: true
+                },
+                on: {
+                    init: function () {
+                        syncGalleryVideoPlayback(this);
+                    },
+                    slideChangeTransitionEnd: function () {
+                        syncGalleryVideoPlayback(this);
+                        if (window.TSLazyLoad) {
+                            window.TSLazyLoad.update();
+                        }
+                    }
+                }
+            });
+
+            if (window.TSLazyLoad) {
+                window.TSLazyLoad.update();
+            }
+
+            function initIdSellerVerifiedLottie() {
+                var el = document.querySelector('.id-seller-verified-lottie[data-lottie]');
+                if (!el || typeof lottie === 'undefined' || el.dataset.lottieLoaded === 'true') {
+                    return;
+                }
+
+                el.dataset.lottieLoaded = 'true';
+                lottie.loadAnimation({
+                    container: el,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: el.dataset.lottie
+                });
+            }
+            initIdSellerVerifiedLottie();
+
+            (function syncSellerVerifiedFromApi() {
+                var slug = data && (data.sellerId || data.seller);
+                if (!slug) return;
+                var isLiveServer = window.location.pathname.indexOf('/apps/storefront/') !== -1;
+                var apiBase = isLiveServer ? ('http://' + (window.location.hostname || '127.0.0.1') + ':3001/v1') : '/v1';
+                fetch(apiBase + '/users/seller/' + encodeURIComponent(slug))
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (apiSeller) {
+                        if (!apiSeller) return;
+                        var isVerified = Boolean(apiSeller.is_verified);
+                        var sellerCard = contentEl.querySelector('.id-seller-card');
+                        if (!sellerCard) return;
+                        var titleEl = sellerCard.querySelector('.id-card-title');
+                        if (titleEl) {
+                            titleEl.textContent = isVerified ? 'Penjual Terverifikasi' : 'Informasi Penjual';
+                        }
+                        var wrap = sellerCard.querySelector('.id-seller-avatar-wrap');
+                        if (!wrap) return;
+                        var existingBadge = wrap.querySelector('.id-seller-verified-lottie');
+                        if (isVerified && !existingBadge) {
+                            var badge = document.createElement('span');
+                            badge.className = 'id-seller-verified-lottie';
+                            badge.setAttribute('data-lottie', 'images/icon-verified.json');
+                            badge.setAttribute('aria-label', 'Penjual terverifikasi');
+                            badge.setAttribute('role', 'img');
+                            wrap.appendChild(badge);
+                            initIdSellerVerifiedLottie();
+                        } else if (!isVerified && existingBadge) {
+                            existingBadge.remove();
+                        }
+                    })
+                    .catch(function () {});
+            })();
+
+            contentEl.querySelectorAll('.id-gallery-video-mute').forEach(function (muteBtn) {
+                muteBtn.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    var slide = muteBtn.closest('.id-gallery-slide--video');
+                    var video = slide ? slide.querySelector('.id-gallery-video') : null;
+                    if (!video) {
+                        return;
+                    }
+                    video.muted = !video.muted;
+                    muteBtn.classList.toggle('is-unmuted', !video.muted);
+                    muteBtn.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
+                    muteBtn.setAttribute('aria-label', video.muted ? 'Aktifkan suara' : 'Matikan suara');
+                    muteBtn.querySelector('i').className = video.muted ? 'ri-volume-mute-line' : 'ri-volume-up-line';
+                    if (!video.muted) {
+                        video.play().catch(function () {});
+                    }
+                });
+            });
+
+            var lightboxEl = document.getElementById('idLightbox');
+            var lightboxWrapper = document.getElementById('idLightboxWrapper');
+            var lightboxCounter = document.getElementById('idLightboxCounter');
+            var lightboxClose = document.getElementById('idLightboxClose');
+            var lightboxPrev = document.getElementById('idLightboxPrev');
+            var lightboxNext = document.getElementById('idLightboxNext');
+            var lightboxSwiper = null;
+
+            lightboxWrapper.innerHTML = (videoSource
+                ? '<div class="swiper-slide id-gallery-slide--video">' +
+                      '<video class="id-lightbox-video" src="' + escapeHtml(videoSource) + '" poster="' + escapeHtml(videoPoster) + '" playsinline controls loop preload="auto"></video>' +
+                  '</div>'
+                : '') + galleryImages.map(function (src, index) {
+                return '<div class="swiper-slide"><img class="id-lightbox-image" src="' + escapeHtml(src) + '" alt="' + escapeHtml(data.title) + ' fullscreen ' + (index + 1) + '"></div>';
+            }).join('');
+
+            function updateLightboxCounter(swiperInstance) {
+                lightboxCounter.textContent = (swiperInstance.realIndex + 1) + ' / ' + gallerySlideCount;
+            }
+
+            function syncLightboxVideoPlayback(swiperInstance) {
+                if (!swiperInstance) {
+                    return;
+                }
+
+                lightboxWrapper.querySelectorAll('video').forEach(function (video) {
+                    video.pause();
+                });
+
+                if (swiperInstance.realIndex === 0) {
+                    var slide = swiperInstance.slides[swiperInstance.activeIndex];
+                    var video = slide ? slide.querySelector('video') : null;
+                    if (video) {
+                        video.play().catch(function () {});
+                    }
+                }
+            }
+
+            function openLightbox(startIndex) {
+                if (!lightboxSwiper) {
+                    lightboxSwiper = new Swiper('#idLightboxSwiper', {
+                        loop: true,
+                        loopAdditionalSlides: 1,
+                        speed: 400,
+                        initialSlide: startIndex,
+                        navigation: {
+                            nextEl: '#idLightboxNext',
+                            prevEl: '#idLightboxPrev'
+                        },
+                        on: {
+                            init: function () {
+                                this.slideToLoop(startIndex, 0);
+                                updateLightboxCounter(this);
+                                syncLightboxVideoPlayback(this);
+                            },
+                            slideChangeTransitionEnd: function () {
+                                updateLightboxCounter(this);
+                                syncLightboxVideoPlayback(this);
+                            }
+                        }
+                    });
+                } else {
+                    lightboxSwiper.slideToLoop(startIndex, 0);
+                }
+
+                updateLightboxCounter(lightboxSwiper);
+                syncLightboxVideoPlayback(lightboxSwiper);
+                lightboxEl.hidden = false;
+                lightboxEl.setAttribute('aria-hidden', 'false');
+                lockIdPageScroll();
+                if (gallerySwiper.autoplay) {
+                    gallerySwiper.autoplay.stop();
+                }
+            }
+
+            function closeLightbox() {
+                lightboxWrapper.querySelectorAll('video').forEach(function (video) {
+                    video.pause();
+                });
+                lightboxEl.hidden = true;
+                lightboxEl.setAttribute('aria-hidden', 'true');
+                unlockIdPageScroll();
+                if (gallerySwiper.autoplay) {
+                    if (isVideoSlide(gallerySwiper)) {
+                        gallerySwiper.autoplay.stop();
+                    } else {
+                        gallerySwiper.autoplay.start();
+                    }
+                }
+                syncGalleryVideoPlayback(gallerySwiper);
+            }
+
+            contentEl.querySelectorAll('.id-gallery-image').forEach(function (imageEl) {
+                imageEl.addEventListener('click', function () {
+                    openLightbox(gallerySwiper.realIndex);
+                });
+            });
+
+            contentEl.querySelectorAll('.id-gallery-video').forEach(function (videoEl) {
+                videoEl.addEventListener('click', function () {
+                    openLightbox(gallerySwiper.realIndex);
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxEl.addEventListener('click', function (event) {
+                if (event.target === lightboxEl) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (lightboxEl.hidden) {
+                    return;
+                }
+                if (event.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+
+            var favoriteBtn = document.getElementById('idFavoriteBtn');
+            var favoriteIcon = document.getElementById('idFavoriteIcon');
+            var favoriteMenuItem = document.getElementById('idMenuFavorite');
+            var favoriteMenuIcon = document.getElementById('idMenuFavoriteIcon');
+            var favoriteMenuLabel = document.getElementById('idMenuFavoriteLabel');
+            var favKey = 'id-fav-' + adId;
+            var isFav = localStorage.getItem(favKey) === '1';
+
+            function updateFavoriteUi() {
+                if (favoriteIcon) {
+                    favoriteIcon.className = isFav ? 'ri-heart-3-fill' : 'ri-heart-3-line';
+                }
+                if (favoriteBtn) {
+                    favoriteBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+                }
+                if (favoriteMenuIcon) {
+                    favoriteMenuIcon.className = isFav ? 'ri-heart-3-fill' : 'ri-heart-3-line';
+                }
+                if (favoriteMenuLabel) {
+                    favoriteMenuLabel.textContent = isFav ? 'Batalkan Favorit' : 'Favoritkan';
+                }
+                if (favoriteMenuItem) {
+                    favoriteMenuItem.classList.toggle('is-fav-active', isFav);
+                }
+            }
+
+            function toggleFavorite() {
+                isFav = !isFav;
+                if (isFav) {
+                    localStorage.setItem(favKey, '1');
+                } else {
+                    localStorage.removeItem(favKey);
+                }
+                updateFavoriteUi();
+            }
+
+            updateFavoriteUi();
+
+            if (favoriteBtn) {
+                favoriteBtn.addEventListener('click', toggleFavorite);
+            }
+
+            var moreBtn = document.getElementById('idMoreBtn');
+            var headerMenu = document.getElementById('idHeaderMenu');
+
+            function closeHeaderMenu() {
+                if (!headerMenu) {
+                    return;
+                }
+                headerMenu.classList.remove('is-open');
+                headerMenu.setAttribute('aria-hidden', 'true');
+                if (moreBtn) {
+                    moreBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            function openHeaderMenu() {
+                if (!headerMenu) {
+                    return;
+                }
+                headerMenu.classList.add('is-open');
+                headerMenu.setAttribute('aria-hidden', 'false');
+                if (moreBtn) {
+                    moreBtn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            function toggleHeaderMenu() {
+                if (headerMenu && headerMenu.classList.contains('is-open')) {
+                    closeHeaderMenu();
+                } else {
+                    openHeaderMenu();
+                }
+            }
+
+            function shareListing() {
+                openShareSheet();
+            }
+
+            var shareSheet = document.getElementById('idShareSheet');
+            var rekberSheet = document.getElementById('idRekberSheet');
+            var rekberBtn = document.getElementById('idRekberBtn');
+            var shareToast = document.getElementById('idShareToast');
+            var shareToastTimer = null;
+
+            function showShareToast(message) {
+                if (!shareToast) {
+                    return;
+                }
+                shareToast.textContent = message;
+                shareToast.classList.add('is-visible');
+                if (shareToastTimer) {
+                    clearTimeout(shareToastTimer);
+                }
+                shareToastTimer = setTimeout(function () {
+                    shareToast.classList.remove('is-visible');
+                }, 2200);
+            }
+
+            function getShareUrl() {
+                return window.location.href;
+            }
+
+            function getShareText() {
+                return data.title + ' — ' + data.price + ' · ' + data.location;
+            }
+
+            function populateShareSheet() {
+                document.getElementById('idShareAdThumb').src = galleryImages[0];
+                document.getElementById('idShareAdThumb').alt = data.title;
+                document.getElementById('idShareAdName').textContent = data.title;
+                document.getElementById('idShareAdPrice').textContent = data.price;
+                document.getElementById('idShareAdLocation').textContent = data.location;
+                document.getElementById('idShareAdPosted').textContent = data.posted;
+                document.getElementById('idShareAdLikes').textContent = data.likes + ' suka';
+                document.getElementById('idShareAdNego').hidden = !data.negotiable;
+            }
+
+            function openShareSheet() {
+                if (!shareSheet) {
+                    return;
+                }
+                populateShareSheet();
+                shareSheet.classList.add('is-open');
+                shareSheet.setAttribute('aria-hidden', 'false');
+                lockIdPageScroll();
+            }
+
+            function closeShareSheet() {
+                if (!shareSheet) {
+                    return;
+                }
+                shareSheet.classList.remove('is-open');
+                shareSheet.setAttribute('aria-hidden', 'true');
+                unlockIdPageScroll();
+            }
+
+            function openRekberSheet() {
+                if (!rekberSheet) {
+                    return;
+                }
+                initRekberSheetLottie();
+                rekberSheet.classList.add('is-open');
+                rekberSheet.setAttribute('aria-hidden', 'false');
+                lockIdPageScroll();
+            }
+
+            function initRekberSheetLottie() {
+                var el = document.querySelector('.id-rekber-sheet-icon[data-lottie]');
+                if (!el || typeof lottie === 'undefined' || el.dataset.lottieLoaded === 'true') {
+                    return;
+                }
+
+                el.dataset.lottieLoaded = 'true';
+                lottie.loadAnimation({
+                    container: el,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: el.dataset.lottie
+                });
+            }
+
+            function closeRekberSheet() {
+                if (!rekberSheet) {
+                    return;
+                }
+                rekberSheet.classList.remove('is-open');
+                rekberSheet.setAttribute('aria-hidden', 'true');
+                unlockIdPageScroll();
+            }
+
+            function copyShareLink() {
+                var url = getShareUrl();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(function () {
+                        showShareToast('Link iklan berhasil disalin');
+                    }).catch(function () {
+                        showShareToast('Gagal menyalin link');
+                    });
+                } else {
+                    var input = document.createElement('input');
+                    input.value = url;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(input);
+                    showShareToast('Link iklan berhasil disalin');
+                }
+            }
+
+            function handleShareTarget(target) {
+                var url = encodeURIComponent(getShareUrl());
+                var text = encodeURIComponent(getShareText());
+                var shareWindow;
+
+                if (target === 'copy') {
+                    copyShareLink();
+                    return;
+                }
+
+                if (target === 'facebook') {
+                    shareWindow = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+                } else if (target === 'twitter') {
+                    shareWindow = 'https://twitter.com/intent/tweet?url=' + url + '&text=' + text;
+                } else if (target === 'whatsapp') {
+                    shareWindow = 'https://wa.me/?text=' + text + '%20' + url;
+                } else if (target === 'telegram') {
+                    shareWindow = 'https://t.me/share/url?url=' + url + '&text=' + text;
+                } else if (target === 'instagram') {
+                    copyShareLink();
+                    showShareToast('Link disalin — tempel di Instagram Story atau DM');
+                    return;
+                } else if (target === 'more') {
+                    if (navigator.share) {
+                        navigator.share({
+                            title: data.title + ' | TAMANSATWA',
+                            text: getShareText(),
+                            url: getShareUrl()
+                        }).catch(function () {});
+                    } else {
+                        copyShareLink();
+                    }
+                    return;
+                }
+
+                if (shareWindow) {
+                    window.open(shareWindow, '_blank', 'noopener,noreferrer');
+                }
+            }
+
+            if (rekberBtn) {
+                rekberBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    openRekberSheet();
+                });
+            }
+
+            if (rekberSheet) {
+                rekberSheet.querySelectorAll('[data-rekber-sheet-close]').forEach(function (el) {
+                    el.addEventListener('click', closeRekberSheet);
+                });
+            }
+
+            if (shareSheet) {
+                shareSheet.querySelectorAll('[data-share-sheet-close]').forEach(function (el) {
+                    el.addEventListener('click', closeShareSheet);
+                });
+
+                shareSheet.querySelectorAll('[data-share-target]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        handleShareTarget(btn.getAttribute('data-share-target'));
+                    });
+                });
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape') {
+                    return;
+                }
+                if (rekberSheet && rekberSheet.classList.contains('is-open')) {
+                    closeRekberSheet();
+                    return;
+                }
+                if (shareSheet && shareSheet.classList.contains('is-open')) {
+                    closeShareSheet();
+                }
+            });
+
+            if (moreBtn) {
+                moreBtn.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    toggleHeaderMenu();
+                });
+            }
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.id-header-menu-wrap')) {
+                    closeHeaderMenu();
+                }
+            });
+
+            if (headerMenu) {
+                headerMenu.querySelectorAll('[data-menu-action]').forEach(function (item) {
+                    item.addEventListener('click', function () {
+                        var action = item.getAttribute('data-menu-action');
+                        closeHeaderMenu();
+
+                        if (action === 'share') {
+                            shareListing();
+                        } else if (action === 'favorite') {
+                            toggleFavorite();
+                        } else if (action === 'report') {
+                            var activeListing = listings[adId] || {};
+                            if (window.TS_API && typeof window.TS_API.openReportModal === 'function') {
+                                window.TS_API.openReportModal({
+                                    targetType: 'Iklan',
+                                    targetRef: adId || 'iklan',
+                                    targetTitle: activeListing.title || ''
+                                });
+                            } else if (window.TSToast) {
+                                window.TSToast.success('Laporan terkirim', 'Terima kasih. Laporan iklan akan ditinjau oleh tim TAMANSATWA.');
+                            }
+                        }
+                    });
+                });
+            }
+            }
+
+            if (window.TSListingsFeed) {
+                var detailReq = window.TSListingsFeed.fetchListingById(rawAdId).catch(function () { return null; });
+                var listReq = window.TSListingsFeed.fetchListings().catch(function () { return null; });
+
+                Promise.all([detailReq, listReq]).then(function (results) {
+                    var apiItem = results[0];
+                    var apiList = results[1];
+
+                    if (apiList && Array.isArray(apiList.items)) {
+                        apiList.items.forEach(function (item) {
+                            if (item && item.id && (!item.status || item.status === 'active')) {
+                                listings[item.id] = window.TSListingsFeed.mapApiListingToDetail(item);
+                            }
+                        });
+                    }
+
+                    if (apiItem && apiItem.id) {
+                        adId = apiItem.id;
+                        if (apiItem.slug && window.history && typeof window.history.replaceState === 'function') {
+                            var sp = new URLSearchParams(window.location.search);
+                            var targetCleanPath = '/iklan/' + encodeURIComponent(apiItem.slug);
+                            var cleanQuery = sp.get('preview') === '1' ? '?preview=1' : '';
+                            if (window.location.pathname !== targetCleanPath || window.location.search !== cleanQuery) {
+                                window.history.replaceState(null, '', targetCleanPath + cleanQuery);
+                            }
+                        }
+                        var mapped = window.TSListingsFeed.mapApiListingToDetail(apiItem);
+                        listings[adId] = mapped;
+                        renderListingPage(mapped);
+                    } else {
+                        renderListingPage(listings[adId] || listings[rawAdId]);
+                    }
+                });
+            } else {
+                renderListingPage(listings[adId]);
+            }
+        })();
+    </script>
+</body>
+
+</html>

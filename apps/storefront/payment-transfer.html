@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Pembayaran Transfer Bank | TAMANSATWA</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap"
+        rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <style>
+        [data-theme=dark] header.default.heade-sticky {
+            background: rgb(14 14 14 / 60%);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme=light] header.default.heade-sticky {
+            background: rgba(255, 255, 255, 0.8);
+            -webkit-backdrop-filter: saturate(1) blur(20px);
+            backdrop-filter: saturate(1) blur(20px);
+            border-bottom: 1px solid rgba(46, 184, 114, 0.12);
+            box-shadow: 0 4px 12px rgba(12, 12, 12, 0.08);
+        }
+
+        .pt-container {
+            padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .pt-card {
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+
+        [data-theme=light] .pt-card {
+            border-color: rgba(12, 12, 12, 0.08);
+            background: #ffffff;
+        }
+
+        .pt-timer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(46, 184, 114, 0.1);
+            border: 1px solid rgba(46, 184, 114, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .pt-timer-label {
+            margin: 0;
+            font-size: 12px;
+            color: var(--dark, #ffffff);
+            font-weight: 500;
+        }
+
+        .pt-timer-countdown {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2eb872;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .pt-section-title {
+            margin: 0 0 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pt-section-title i {
+            color: #2eb872;
+            font-size: 18px;
+        }
+
+        .pt-bank-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 14px;
+        }
+
+        [data-theme=light] .pt-bank-box {
+            border-color: rgba(12, 12, 12, 0.08);
+            background: rgba(12, 12, 12, 0.02);
+        }
+
+        .pt-bank-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .pt-bank-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        .pt-bank-info h3 {
+            margin: 0 0 2px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+        }
+
+        .pt-bank-rek {
+            margin: 0 0 2px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #2eb872;
+            letter-spacing: 0.04em;
+        }
+
+        .pt-bank-owner {
+            margin: 0;
+            font-size: 11.5px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pt-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            background: transparent;
+            color: #2eb872;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pt-amount-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(46, 184, 114, 0.08);
+            border: 1px dashed rgba(46, 184, 114, 0.45);
+        }
+
+        .pt-amount-label {
+            margin: 0 0 2px;
+            font-size: 11.5px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pt-amount-value {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--dark, #ffffff);
+        }
+
+        .pt-amount-unique {
+            color: #ffc107;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .pt-unique-note {
+            margin: 10px 0 0;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #ffc107;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .pt-detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+        }
+
+        [data-theme=light] .pt-detail-row {
+            border-bottom-color: rgba(12, 12, 12, 0.06);
+        }
+
+        .pt-detail-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .pt-detail-row span {
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pt-detail-row strong {
+            color: var(--dark, #ffffff);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .pt-detail-row strong.is-green {
+            color: #2eb872;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .pt-detail-row.pt-detail-row--total {
+            font-size: 16px;
+        }
+
+        .pt-upload-zone {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 22px 16px;
+            border-radius: 14px;
+            border: 1.5px dashed rgba(46, 184, 114, 0.45);
+            background: rgba(46, 184, 114, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .pt-upload-zone:hover {
+            border-color: #2eb872;
+            background: rgba(46, 184, 114, 0.09);
+        }
+
+        .pt-upload-zone i {
+            font-size: 28px;
+            color: #2eb872;
+        }
+
+        .pt-upload-zone p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark, #ffffff);
+        }
+
+        .pt-upload-zone span {
+            font-size: 11.5px;
+            color: var(--secondary, #9a9a9a);
+        }
+
+        .pt-upload-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pt-preview-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(46, 184, 114, 0.35);
+            background: rgba(46, 184, 114, 0.08);
+        }
+
+        .pt-preview-wrap[hidden] {
+            display: none !important;
+        }
+
+        .pt-preview-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .pt-preview-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pt-preview-name {
+            margin: 0 0 2px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--dark, #ffffff);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pt-preview-size {
+            margin: 0;
+            font-size: 11px;
+            color: #2eb872;
+        }
+
+        .pt-preview-remove {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(255, 107, 107, 0.16);
+            color: #ff6b6b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pt-steps {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pt-steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--secondary, #b5b5b5);
+        }
+
+        [data-theme=light] .pt-steps li {
+            color: #4a4a4a;
+        }
+
+        .pt-step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(46, 184, 114, 0.16);
+            color: #2eb872;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pt-bottom-bar {
+            display: grid !important;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 10px;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+
+        .pt-btn-primary {
+            width: 100%;
+            padding: 11px 14px;
+            border: 0;
+            border-radius: 999px;
+            background: #2eb872;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .pt-btn-outline {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 184, 114, 0.45);
+            background: transparent;
+            color: #2eb872;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="header-always-visible">
+    <div id="wrapper">
+        <div id="content">
+
+            <header class="default heade-sticky header-detail">
+                <div class="un-title-page go-back">
+                    <a href="mytransaction.html" class="icon visited" id="payment-back-link" aria-label="Kembali">
+                        <i class="ri-arrow-drop-left-line"></i>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="un-title-page">
+                        <h1>Transfer Bank</h1>
+                    </div>
+                </div>
+                <div class="un-block-right header-relative">
+                    <div class="btn-like-click shape-box">
+                        <div class="btnLike">
+                            <a href="mytransaction.html" class="visited" aria-label="Transaksi">
+                                <div class="icon-inside">
+                                    <i class="ri-shopping-bag-3-line"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="space-sticky"></div>
+
+            <main class="pt-container">
+                <div class="pt-timer-bar">
+                    <p class="pt-timer-label">Batas waktu transfer</p>
+                    <span class="pt-timer-countdown" id="ptCountdown">23:59:59</span>
+                </div>
+
+                <section class="pt-card">
+                    <h2 class="pt-section-title"><i class="ri-bank-line" aria-hidden="true"></i> Rekening Tujuan
+                        Transfer</h2>
+                    <div class="pt-bank-box">
+                        <div class="pt-bank-left">
+                            <img class="pt-bank-logo" src="images/payment-bca.png" alt="Bank BCA">
+                            <div class="pt-bank-info">
+                                <h3>Bank BCA</h3>
+                                <p class="pt-bank-rek" id="ptRekNumber">8820 4512 90</p>
+                                <p class="pt-bank-owner">a.n. TAMANSATWA OFC</p>
+                            </div>
+                        </div>
+                        <button type="button" class="pt-copy-btn" id="ptCopyRekBtn">
+                            <i class="ri-file-copy-line" aria-hidden="true"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-amount-box">
+                        <div>
+                            <p class="pt-amount-label">Total Nominal Transfer (Termasuk Kode Unik)</p>
+                            <p class="pt-amount-value" id="ptTotalTransferHtml">Rp. 0</p>
+                        </div>
+                        <button type="button" class="pt-copy-btn" id="ptCopyAmountBtn">
+                            <i class="ri-file-copy-line" aria-hidden="true"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+                    <p class="pt-unique-note">
+                        <i class="ri-error-warning-line" aria-hidden="true"></i>
+                        <span>Transfer tepat hingga <strong>3 digit terakhir (kode unik)</strong> agar verifikasi
+                            pembayaran lebih cepat.</span>
+                    </p>
+                </section>
+
+                <section class="pt-card">
+                    <h3 class="pt-section-title"><i class="ri-file-list-3-line" aria-hidden="true"></i> Detail Transaksi
+                    </h3>
+                    <div class="pt-detail-row">
+                        <span>ID Pesanan</span>
+                        <strong id="ptOrderId">-</strong>
+                    </div>
+                    <div class="pt-detail-row">
+                        <span>Pengiriman</span>
+                        <strong id="ptShipping">-</strong>
+                    </div>
+                    <div class="pt-detail-row">
+                        <span>Total Produk (<span id="ptItemCount">0</span> item)</span>
+                        <strong id="ptSubtotal">Rp. 0</strong>
+                    </div>
+                    <div class="pt-detail-row">
+                        <span>Ongkos Kirim</span>
+                        <strong id="ptShippingFee">Rp. 0</strong>
+                    </div>
+                    <div class="pt-detail-row">
+                        <span>Kode Unik</span>
+                        <strong id="ptUniqueCode">+Rp. 0</strong>
+                    </div>
+                    <div class="pt-detail-row pt-detail-row--total">
+                        <span>Total Transfer</span>
+                        <strong class="is-green" id="ptGrandTotal">Rp. 0</strong>
+                    </div>
+                </section>
+
+                <section class="pt-card">
+                    <h3 class="pt-section-title"><i class="ri-upload-cloud-2-line" aria-hidden="true"></i> Upload Bukti
+                        Bayar</h3>
+                    <label class="pt-upload-zone" id="ptUploadZone">
+                        <input type="file" class="pt-upload-input" id="ptProofInput" accept="image/*">
+                        <i class="ri-image-add-line" aria-hidden="true"></i>
+                        <p>Pilih atau unggah bukti transfer</p>
+                        <span>Format JPG, PNG, atau WEBP (maks. 5 MB)</span>
+                    </label>
+                    <div class="pt-preview-wrap" id="ptPreviewWrap" hidden>
+                        <img class="pt-preview-img" id="ptPreviewImg" src="" alt="Preview bukti transfer">
+                        <div class="pt-preview-meta">
+                            <p class="pt-preview-name" id="ptPreviewName">bukti-transfer.jpg</p>
+                            <p class="pt-preview-size" id="ptPreviewSize">Siap dikirim</p>
+                        </div>
+                        <button type="button" class="pt-preview-remove" id="ptPreviewRemove" aria-label="Hapus bukti">
+                            <i class="ri-close-line" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="pt-card">
+                    <h3 class="pt-section-title"><i class="ri-information-line" aria-hidden="true"></i> Cara Bayar
+                        Transfer Bank</h3>
+                    <ol class="pt-steps">
+                        <li>
+                            <span class="pt-step-num">1</span>
+                            <span>Salin nomor rekening <strong>Bank BCA (8820 4512 90)</strong> a.n. <strong>TAMANSATWA
+                                    OFC</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="pt-step-num">2</span>
+                            <span>Transfer sesuai <strong>Total Nominal Transfer</strong> termasuk 3 digit kode unik di
+                                akhir nominal.</span>
+                        </li>
+                        <li>
+                            <span class="pt-step-num">3</span>
+                            <span>Simpan screenshot/foto bukti transfer yang berhasil, lalu unggah pada kolom
+                                <strong>Upload Bukti Bayar</strong> di atas.</span>
+                        </li>
+                        <li>
+                            <span class="pt-step-num">4</span>
+                            <span>Klik tombol <strong>Kirim Bukti Bayar</strong> di bawah. Tim kami akan memverifikasi
+                                pembayaran Anda.</span>
+                        </li>
+                    </ol>
+                </section>
+            </main>
+
+        </div>
+
+        <footer class="un-bottom-navigation filter-blur bottom-paynow">
+            <div class="em_body_navigation border-0 -active-links paynow pt-bottom-bar">
+                <a href="mytransaction.html" class="pt-btn-outline">Lihat Transaksi</a>
+                <button type="button" class="pt-btn-primary" id="ptSubmitBtn">Kirim Bukti Bayar</button>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal transition-bottom screenFull defaultModal mdlladd__rate fade" id="ptSuccessModal" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="title-modal">Bukti Terkirim</h1>
+                    <button type="button" class="btn btnClose" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="content-upload-item text-center padding-y-10">
+                        <div class="empty-items">
+                            <div class="success-checkmark">
+                                <div class="check-icon">
+                                    <span class="icon-line line-tip"></span>
+                                    <span class="icon-line line-long"></span>
+                                    <div class="icon-circle"></div>
+                                    <div class="icon-fix"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <h1 class="margin-b-20 payment-success-title">Bukti Pembayaran Diterima!</h1>
+                        <p class="text-center mb-4">
+                            Bukti transfer Anda sedang diverifikasi oleh tim TAMANSATWA OFC.<br>Status pesanan dapat
+                            dipantau di halaman Transaksi.
+                        </p>
+                        <a href="mytransaction.html" class="pt-btn-primary d-inline-block text-decoration-none">Lihat
+                            Transaksi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/ts-toast.js?v=2"></script>
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script src="assets/js/toko-orders.js"></script>
+    <script src="assets/js/add.js?v=25"></script>
+    <script>
+        (function () {
+            function formatRp(val) {
+                return 'Rp. ' + Number(val || 0).toLocaleString('id-ID');
+            }
+
+            var orderParam = '';
+            try {
+                orderParam = new URLSearchParams(window.location.search).get('order') || '';
+            } catch (e) { }
+
+            var existingOrder = (orderParam && window.TokoOrders && typeof window.TokoOrders.getOrderById === 'function')
+                ? window.TokoOrders.getOrderById(orderParam)
+                : null;
+
+            var cart = null;
+            try {
+                cart = JSON.parse(localStorage.getItem('tamansatwaCart') || localStorage.getItem('pelnigoCart') || 'null');
+            } catch (e) {
+                cart = null;
+            }
+
+            function parseRpDigits(v) {
+                if (typeof v === 'number' && Number.isFinite(v)) return v;
+                return Number(String(v || '').replace(/[^0-9]/g, '')) || 0;
+            }
+
+            var items = existingOrder && Array.isArray(existingOrder.items)
+                ? existingOrder.items
+                : ((cart && Array.isArray(cart.items)) ? cart.items : []);
+            var subtotal = 0;
+            var itemCount = 0;
+            items.forEach(function (it) {
+                var qty = Math.max(1, Number(it.qty) || 1);
+                var price = Number(it.price) || 0;
+                subtotal += price * qty;
+                itemCount += qty;
+            });
+
+            var shippingFee = existingOrder
+                ? parseRpDigits(existingOrder.shippingFee)
+                : ((cart && Number(cart.shippingFee)) ? Number(cart.shippingFee) : 0);
+            var shippingLabel = existingOrder
+                ? (existingOrder.courier || existingOrder.shippingLabel || 'Ambil di Toko')
+                : ((cart && cart.shippingLabel) ? cart.shippingLabel : 'Ambil di Toko');
+            var orderId = existingOrder ? existingOrder.id : ((cart && cart.orderId) ? cart.orderId : (orderParam || ('TS-' + String(Date.now()).slice(-6))));
+
+            var uniqueStorageKey = 'tamansatwa:uniqueCode:' + orderId;
+            var uniqueCode = parseInt(localStorage.getItem(uniqueStorageKey) || '0', 10);
+            if (!uniqueCode || uniqueCode < 101 || uniqueCode > 999) {
+                if (existingOrder) {
+                    var exTotal = parseRpDigits(existingOrder.grandTotal);
+                    var diff = exTotal - (subtotal + shippingFee);
+                    if (diff >= 101 && diff <= 999) {
+                        uniqueCode = diff;
+                    }
+                }
+                if (!uniqueCode || uniqueCode < 101 || uniqueCode > 999) {
+                    uniqueCode = Math.floor(101 + Math.random() * 899);
+                }
+                localStorage.setItem(uniqueStorageKey, String(uniqueCode));
+            }
+
+            var grandTotal = existingOrder ? (parseRpDigits(existingOrder.grandTotal) || (subtotal + shippingFee + uniqueCode)) : (subtotal + shippingFee + uniqueCode);
+            var grandFormatted = formatRp(grandTotal);
+            var prefix = grandFormatted.slice(0, -3);
+            var lastThree = grandFormatted.slice(-3);
+
+            document.getElementById('ptOrderId').textContent = orderId;
+            document.getElementById('ptShipping').textContent = shippingLabel;
+            document.getElementById('ptItemCount').textContent = itemCount;
+            document.getElementById('ptSubtotal').textContent = formatRp(subtotal);
+            document.getElementById('ptShippingFee').textContent = formatRp(shippingFee);
+            document.getElementById('ptUniqueCode').textContent = '+Rp. ' + uniqueCode;
+            document.getElementById('ptGrandTotal').textContent = grandFormatted;
+            document.getElementById('ptTotalTransferHtml').innerHTML = prefix + '<span class="pt-amount-unique">' + lastThree + '</span>';
+
+            function copyText(text, label) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        if (window.TSToast) window.TSToast.success('Berhasil disalin', label + ' disalin ke clipboard.');
+                    });
+                }
+            }
+
+            document.getElementById('ptCopyRekBtn').addEventListener('click', function () {
+                copyText('8820451290', 'No. Rekening BCA');
+            });
+
+            document.getElementById('ptCopyAmountBtn').addEventListener('click', function () {
+                copyText(String(grandTotal), 'Nominal transfer (' + grandFormatted + ')');
+            });
+
+            // 24h countdown
+            var remaining = 24 * 3600 - 1;
+            var countdownEl = document.getElementById('ptCountdown');
+            window.setInterval(function () {
+                if (remaining <= 0) {
+                    if (countdownEl) countdownEl.textContent = '00:00:00';
+                    return;
+                }
+                remaining -= 1;
+                var h = String(Math.floor(remaining / 3600)).padStart(2, '0');
+                var m = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+                var s = String(remaining % 60).padStart(2, '0');
+                if (countdownEl) countdownEl.textContent = h + ':' + m + ':' + s;
+            }, 1000);
+
+            function applyTransferStatusGuard(order) {
+                if (!order) return;
+                if (order.createdAtIso) {
+                    var createdMs = new Date(order.createdAtIso).getTime();
+                    if (Number.isFinite(createdMs)) {
+                        remaining = Math.max(0, Math.floor((createdMs + 24 * 60 * 60 * 1000 - Date.now()) / 1000));
+                    }
+                }
+                var rawSt = order.rawStatus || '';
+                if (rawSt && rawSt !== 'pending_payment') {
+                    var btn = document.getElementById('ptSubmitBtn');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.textContent = order.status || 'Tidak Dapat Dibayar';
+                    }
+                    if (countdownEl) countdownEl.textContent = order.status || 'Selesai';
+                    if (window.TSToast) {
+                        window.TSToast.warning('Status Pesanan: ' + (order.status || rawSt), 'Pesanan ini tidak lagi menunggu pembayaran.');
+                    }
+                }
+            }
+            applyTransferStatusGuard(existingOrder);
+            if (orderParam && window.TokoOrders && typeof window.TokoOrders.fetchOrderFromApi === 'function') {
+                window.TokoOrders.fetchOrderFromApi(orderParam).then(function (fetched) {
+                    if (!fetched) return;
+                    existingOrder = fetched;
+                    applyTransferStatusGuard(fetched);
+                }).catch(function () { });
+            }
+
+            // Proof upload handling
+            var proofInput = document.getElementById('ptProofInput');
+            var uploadZone = document.getElementById('ptUploadZone');
+            var previewWrap = document.getElementById('ptPreviewWrap');
+            var previewImg = document.getElementById('ptPreviewImg');
+            var previewName = document.getElementById('ptPreviewName');
+            var previewSize = document.getElementById('ptPreviewSize');
+            var previewRemove = document.getElementById('ptPreviewRemove');
+            var hasProof = false;
+
+            proofInput.addEventListener('change', function () {
+                var file = proofInput.files && proofInput.files[0];
+                if (!file) return;
+                if (file.size > 5 * 1024 * 1024) {
+                    if (window.TSToast) window.TSToast.warning('File terlalu besar', 'Maksimal ukuran bukti transfer 5 MB.');
+                    proofInput.value = '';
+                    return;
+                }
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    previewImg.src = e.target.result;
+                    previewName.textContent = file.name;
+                    previewSize.textContent = Math.max(1, Math.round(file.size / 1024)) + ' KB · Siap dikirim';
+                    uploadZone.hidden = true;
+                    previewWrap.hidden = false;
+                    hasProof = true;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            previewRemove.addEventListener('click', function () {
+                proofInput.value = '';
+                previewImg.removeAttribute('src');
+                previewWrap.hidden = true;
+                uploadZone.hidden = false;
+                hasProof = false;
+            });
+
+            var submitBtn = document.getElementById('ptSubmitBtn');
+            submitBtn.addEventListener('click', function () {
+                if (!hasProof) {
+                    if (window.TSToast) {
+                        window.TSToast.warning('Bukti bayar belum diunggah', 'Unggah screenshot atau foto bukti transfer terlebih dahulu.');
+                    }
+                    return;
+                }
+
+                var file = proofInput && proofInput.files && proofInput.files[0];
+                submitBtn.disabled = true;
+                var uploadPromise = (file && window.TS_API && typeof window.TS_API.uploadImage === 'function')
+                    ? window.TS_API.uploadImage(file).then(function (up) {
+                        if (!up || !up.url) throw new Error('Gagal mengunggah gambar bukti transfer.');
+                        return up.url;
+                    })
+                    : Promise.reject(new Error('Pilih foto bukti transfer terlebih dahulu.'));
+
+                uploadPromise.then(function (proofUrl) {
+                    var savedOrder = existingOrder && window.TokoOrders && typeof window.TokoOrders.submitPaymentProof === 'function'
+                        ? window.TokoOrders.submitPaymentProof(orderId, proofUrl)
+                        : ((window.TokoOrders && cart)
+                            ? window.TokoOrders.saveOrderFromCart(cart, {
+                                orderId: orderId,
+                                method: 'Transfer Bank BCA',
+                                status: 'Menunggu Verifikasi',
+                                uniqueCode: uniqueCode,
+                                grandTotal: grandTotal,
+                                proofImageUrl: proofUrl
+                            })
+                            : null);
+                    var syncPromise = (savedOrder && savedOrder._syncPromise) ? savedOrder._syncPromise : Promise.resolve();
+                    return syncPromise.then(function (remote) {
+                        if (remote && remote.order_code) {
+                            orderId = remote.order_code;
+                        }
+                        localStorage.removeItem('tamansatwa:tokoCart');
+                        localStorage.removeItem('tamansatwaCart');
+                        localStorage.removeItem('pelnigoCart');
+                        localStorage.removeItem(uniqueStorageKey);
+
+                        var modalEl = document.getElementById('ptSuccessModal');
+                        if (modalEl && typeof bootstrap !== 'undefined') {
+                            var txLink = modalEl.querySelector('a[href="mytransaction.html"]');
+                            if (txLink && !txLink.dataset.replaceBound) {
+                                txLink.dataset.replaceBound = '1';
+                                txLink.addEventListener('click', function (ev) {
+                                    ev.preventDefault();
+                                    window.location.replace('mytransaction.html');
+                                });
+                            }
+                            modalEl.addEventListener('hidden.bs.modal', function () {
+                                window.location.replace('mytransaction.html');
+                            }, { once: true });
+                            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                        } else {
+                            window.location.replace('mytransaction.html');
+                        }
+                    });
+                }).catch(function (err) {
+                    if (window.TSToast) {
+                        window.TSToast.error('Gagal menyimpan pesanan', (err && err.message) || 'Silakan coba lagi.');
+                    }
+                }).finally(function () {
+                    submitBtn.disabled = false;
+                });
+            });
+        })();
+    </script>
+    <script src="assets/js/payment-settings.js"></script>
+</body>
+
+</html>

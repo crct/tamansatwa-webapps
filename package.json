@@ -1,0 +1,23 @@
+{
+  "name": "tamansatwa-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:api": "pnpm --filter @tamansatwa/api dev",
+    "dev:web": "pnpm --filter @tamansatwa/web dev",
+    "dev:storefront": "pnpm --filter @tamansatwa/storefront dev",
+    "build": "pnpm --filter @tamansatwa/shared build && pnpm --filter @tamansatwa/api build && pnpm --filter @tamansatwa/web build",
+    "typecheck": "pnpm --filter @tamansatwa/shared typecheck && pnpm --filter @tamansatwa/api typecheck && pnpm --filter @tamansatwa/web typecheck",
+    "test": "pnpm --filter @tamansatwa/api test",
+    "db:migrate": "pnpm --filter @tamansatwa/api db:migrate",
+    "db:seed": "pnpm --filter @tamansatwa/api db:seed"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

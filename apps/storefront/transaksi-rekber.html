@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#282f34" media="(prefers-color-scheme: dark)">
+    <title>Transaksi Rekber | TAMANSATWA</title>
+    <meta name="description" content="Pantau transaksi Rekber aman TAMANSATWA.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tamansatwa-theme.css?v=25">
+    <link rel="stylesheet" href="assets/css/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/transaksi-rekber.css">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="rekber-page header-always-visible">
+    <div class="rk-app">
+        <header class="default heade-sticky header-detail">
+            <div class="un-title-page go-back">
+                <a href="mytransaction.html" class="icon visited" id="rkBackLink" aria-label="Kembali ke riwayat transaksi">
+                    <i class="ri-arrow-drop-left-line"></i>
+                </a>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="un-title-page">
+                    <h1>Transaksi Rekber</h1>
+                </div>
+            </div>
+            <div class="un-block-right header-relative">
+                <div class="btn-like-click shape-box">
+                    <div class="btnLike">
+                        <button type="button" id="rkOpenChatBtn" aria-label="Chat Rekber" title="Chat Rekber (Pembeli, Penjual & Admin)" style="border:0;background:transparent;padding:0;cursor:pointer;">
+                            <div class="icon-inside" style="background:#2eb872;color:#fff;border-color:#2eb872;">
+                                <i class="ri-chat-3-line" style="color:#fff;"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="space-sticky"></div>
+
+        <main class="rk-body" id="rkBody">
+            <div class="rk-parties">
+                <div class="rk-party">
+                    <img class="lazy rk-party-avatar" id="rkSellerAvatar" data-src="images/avatar/1.webp" alt="">
+                    <span class="rk-party-label">Penjual</span>
+                    <span class="rk-party-name" id="rkSellerName">Penjual</span>
+                </div>
+                <span class="rk-party-connector" aria-hidden="true">
+                    <i class="ri-arrow-left-right-line"></i>
+                </span>
+                <div class="rk-party">
+                    <img class="lazy rk-party-avatar rk-party-avatar--brand" data-src="images/avatar/avatar-tamansatwa.svg" alt="Tamansatwa">
+                    <span class="rk-party-label">Tamansatwa</span>
+                    <span class="rk-party-name">Rekber</span>
+                </div>
+                <span class="rk-party-connector" aria-hidden="true">
+                    <i class="ri-arrow-left-right-line"></i>
+                </span>
+                <div class="rk-party">
+                    <img class="lazy rk-party-avatar" id="rkUserAvatar" data-src="images/avatar/11.jpg" alt="">
+                    <span class="rk-party-label">Pembeli</span>
+                    <span class="rk-party-name">Kamu</span>
+                </div>
+            </div>
+
+            <section class="rk-process" id="rkProcess" aria-label="Proses Rekber">
+                <ol class="rk-steps">
+                    <li class="rk-step">
+                        <button type="button" class="rk-step-btn" data-step="pengajuan">
+                            <span class="rk-step-marker">1</span>
+                            <div class="rk-step-content">
+                                <p class="rk-step-title">Pengajuan <br>Rekber</p>
+                                <p class="rk-step-desc">Kamu mengajukan transaksi aman melalui Rekber Tamansatwa.</p>
+                            </div>
+                        </button>
+                    </li>
+                    <li class="rk-step">
+                        <button type="button" class="rk-step-btn" data-step="pembayaran">
+                            <span class="rk-step-marker">2</span>
+                            <div class="rk-step-content">
+                                <p class="rk-step-title">Proses <br>Pembayaran</p>
+                                <p class="rk-step-desc">Lakukan pembayaran setelah penjual menyetujui harga deal.</p>
+                            </div>
+                        </button>
+                    </li>
+                    <li class="rk-step">
+                        <button type="button" class="rk-step-btn" data-step="pengiriman">
+                            <span class="rk-step-marker">3</span>
+                            <div class="rk-step-content">
+                                <p class="rk-step-title">Proses <br>Pengiriman</p>
+                                <p class="rk-step-desc">Penjual mengirim barang atau hewan sesuai kesepakatan transaksi.</p>
+                            </div>
+                        </button>
+                    </li>
+                    <li class="rk-step">
+                        <button type="button" class="rk-step-btn" data-step="penerimaan">
+                            <span class="rk-step-marker">4</span>
+                            <div class="rk-step-content">
+                                <p class="rk-step-title">Proses <br>Penerimaan</p>
+                                <p class="rk-step-desc">Kamu konfirmasi penerimaan barang atau hewan dalam kondisi baik.</p>
+                            </div>
+                        </button>
+                    </li>
+                    <li class="rk-step">
+                        <button type="button" class="rk-step-btn" data-step="pencairan">
+                            <span class="rk-step-marker">5</span>
+                            <div class="rk-step-content">
+                                <p class="rk-step-title">Pencairan <br>Dana</p>
+                                <p class="rk-step-desc">Dana dicairkan ke penjual setelah penerimaan dikonfirmasi.</p>
+                            </div>
+                        </button>
+                    </li>
+                </ol>
+            </section>
+
+            <div class="cd-transaction-warning is-hidden" id="rkOperationalWarning" role="alert">
+                <i class="cd-transaction-warning-bg ri-time-line" id="rkOperationalWarningBg" aria-hidden="true"></i>
+                <div class="cd-transaction-warning-content" id="rkOperationalWarningContent">
+                    <p class="cd-transaction-warning-title" id="rkOperationalWarningTitle">Jam Operasional RekBer</p>
+                    <ul class="cd-transaction-warning-list" id="rkOperationalWarningList">
+                        <li>Online : <strong>Senin-Minggu : 09.00 - 16.00</strong></li>
+                        <li>Offline : <strong>Libur Nasional</strong></li>
+                    </ul>
+                </div>
+                <button type="button" class="cd-transaction-warning-close" id="rkOperationalWarningClose" aria-label="Tutup peringatan">
+                    <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="rk-status-card" id="rkStatusCard">
+                <span class="rk-status-icon" aria-hidden="true">
+                    <i class="ri-secure-payment-line" id="rkStatusIcon"></i>
+                </span>
+                <div class="rk-status-body">
+                    <p class="rk-status-title" id="rkStatusTitle">Pengajuan Rekber Diterima</p>
+                    <p class="rk-status-text" id="rkStatusText">Konfirmasi harga deal telah disetujui penjual. Yuk Kita lanjut ke proses pembayaran.</p>
+                </div>
+            </div>
+
+            <div class="rk-payment-summary-wrap" id="rkPaymentSummaryWrap" hidden>
+                <div class="rk-payment-block">
+                    <h3 class="rk-payment-block-title">Ringkasan Pembayaran</h3>
+                    <div class="rk-payment-summary-row">
+                        <span>Harga Deal</span>
+                        <strong id="rkPayDealAmount">Rp. 0</strong>
+                    </div>
+                    <div class="rk-payment-summary-row">
+                        <span>Kode Unik</span>
+                        <strong id="rkPayUniqueCode">0</strong>
+                    </div>
+                    <div class="rk-payment-summary-row rk-payment-summary-row--total">
+                        <span>Total Transfer</span>
+                        <span style="display:inline-flex;align-items:center;gap:8px;">
+                            <strong id="rkPayTotalAmount">Rp. 0</strong>
+                            <button type="button" id="rkCopyTotalBtn" aria-label="Salin total transfer" style="border:1px solid rgba(46,184,114,.35);background:rgba(46,184,114,.14);color:#2eb872;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer;">Salin</button>
+                        </span>
+                    </div>
+                    <p class="rk-payment-unique-note">Transfer sesuai nominal total di atas (termasuk 3 digit kode unik) agar pembayaran dapat diverifikasi lebih cepat.</p>
+                </div>
+            </div>
+
+            <div id="rkActiveComplaintBanner" hidden style="margin:0 0 14px;padding:13px 14px;border-radius:14px;border:1px solid rgba(248,113,113,.42);background:rgba(239,68,68,.12);color:#fee2e2;">
+                <div style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#fca5a5;text-transform:uppercase;letter-spacing:.03em;">
+                    <i class="ri-alarm-warning-line" aria-hidden="true"></i>
+                    <span>Transaksi Dalam Status Komplain (Dana Ditahan)</span>
+                </div>
+                <p id="rkActiveComplaintText" style="margin:6px 0 10px;font-size:12.5px;line-height:1.45;color:#fecaca;">-</p>
+                <button type="button" id="rkActiveComplaintChatBtn" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.55);color:#fff;font-size:12px;font-weight:600;cursor:pointer;">
+                    <i class="ri-chat-3-line" aria-hidden="true"></i>
+                    <span>Buka Chat Mediasi Admin</span>
+                </button>
+            </div>
+
+            <div class="rk-step-panel" id="rkStepPengajuan">
+            <article class="rk-ad-card">
+                <img class="lazy rk-ad-image" id="rkAdImage" data-src="images/iklan/iklan-bsh-1.jpg" alt="">
+                <h2 class="rk-ad-title" id="rkAdTitle">Judul Iklan</h2>
+                <div class="rk-ad-whatsapp-wrap">
+                    <a href="#" class="rk-ad-whatsapp-btn" id="rkSellerWhatsapp" target="_blank" rel="noopener noreferrer" aria-label="Hubungi penjual via WhatsApp">
+                        <i class="ri-whatsapp-line" aria-hidden="true"></i>
+                    </a>
+                    <span class="rk-ad-phone" id="rkSellerPhone">0812-3456-7890</span>
+                </div>
+                <div class="rk-ad-meta">
+                    <span id="rkSellerAddress">Alamat penjual</span>
+                </div>
+                <div class="rk-deal-price-block">
+                    <div class="rk-deal-price-grid">
+                        <div class="rk-deal-price-col">
+                            <span class="rk-deal-price-col-label">Harga Iklan</span>
+                            <div class="rk-deal-price-ref-box" id="rkAdListPriceWrap">
+                                <span class="rk-deal-price-ref-value" id="rkAdListPrice">Rp. 0</span>
+                            </div>
+                        </div>
+                        <div class="rk-deal-price-col">
+                            <label class="rk-deal-price-col-label" for="rkDealPriceInput">Harga Deal</label>
+                            <div class="rk-deal-price-field">
+                                <span class="rk-deal-price-prefix">Rp</span>
+                                <input type="text" class="rk-deal-price-input" id="rkDealPriceInput" inputmode="numeric" autocomplete="off" aria-describedby="rkDealPriceHint">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="rk-deal-price-badge" id="rkDealSaveBadge">
+                        <i class="ri-price-tag-3-line" aria-hidden="true"></i>
+                        <span id="rkDealSaveText">Hemat Rp 0 dari harga iklan</span>
+                    </p>
+                    <p class="rk-deal-price-note" id="rkDealPriceHint">
+                        <i class="ri-information-line" aria-hidden="true"></i>
+                        <span>Tulis harga deal setelah nego dan telah disepakati oleh penjual. Pengajuan ini akan dikonfirmasi penjual sebelum pembayaran Rekber diproses.</span>
+                    </p>
+                    <button type="button" class="rk-confirm-seller-btn" id="rkConfirmSellerBtn">
+                        <span>Konfirmasi Ke Penjual</span>
+                        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </article>
+            </div>
+
+            <div class="rk-step-panel" id="rkStepPembayaran" hidden>
+                <section class="rk-payment-card">
+                    <h2 class="rk-payment-title">Proses Pembayaran</h2>
+                    <label class="rk-payment-field-label" id="rkPaymentMethodLabel">Metode Pembayaran</label>
+                    <div class="rk-pay-dropdown" id="rkPaymentDropdown">
+                        <input type="hidden" id="rkPaymentMethod" value="">
+                        <button type="button" class="rk-pay-dropdown-trigger" id="rkPaymentDropdownTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rkPaymentMethodLabel">
+                            <span class="rk-pay-dropdown-trigger-inner" id="rkPaymentDropdownTriggerInner">
+                                <span class="rk-pay-dropdown-text is-placeholder" id="rkPaymentDropdownText">Pilih metode pembayaran</span>
+                            </span>
+                            <i class="ri-arrow-down-s-line rk-pay-dropdown-chevron" aria-hidden="true"></i>
+                        </button>
+                        <ul class="rk-pay-dropdown-menu" id="rkPaymentDropdownMenu" role="listbox" hidden></ul>
+                    </div>
+
+                    <div class="rk-payment-detail" id="rkPaymentDetail">
+                        <div class="rk-payment-block" id="rkPaymentAccountBlock">
+                            <h3 class="rk-payment-block-title">Detail Rekening</h3>
+                            <div class="rk-payment-account-row">
+                                <span>Bank</span>
+                                <strong id="rkPayBankName">-</strong>
+                            </div>
+                            <div class="rk-payment-account-row">
+                                <span id="rkPayAccountLabel">No. Rekening</span>
+                                <span style="display:inline-flex;align-items:center;gap:8px;">
+                                    <strong id="rkPayAccountNumber">-</strong>
+                                    <button type="button" id="rkCopyAccountBtn" aria-label="Salin nomor rekening" style="border:1px solid rgba(46,184,114,.35);background:rgba(46,184,114,.14);color:#2eb872;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer;">Salin</button>
+                                </span>
+                            </div>
+                            <div class="rk-payment-account-row">
+                                <span>Atas Nama</span>
+                                <strong id="rkPayAccountName">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="rk-payment-block" id="rkPaymentIbankingBlock">
+                            <h3 class="rk-payment-block-title">Cara Bayar via Internet Banking</h3>
+                            <ol class="rk-payment-ibanking-steps" id="rkPayIbankingSteps"></ol>
+                        </div>
+                    </div>
+                </section>
+                <input type="file" id="rkUploadProofInput" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+                <button type="button" class="rk-upload-proof-btn" id="rkUploadProofBtn">
+                    <i class="ri-upload-2-line" aria-hidden="true"></i>
+                    <span>Upload Bukti Pembayaran</span>
+                </button>
+
+                <div class="rk-proof-preview-card" id="rkProofPreviewCard" hidden>
+                    <h3 class="rk-proof-preview-title">Bukti Pembayaran</h3>
+                    <div class="rk-proof-preview-media" id="rkProofPreviewMedia">
+                        <img class="rk-proof-preview-image" id="rkProofPreviewImage" alt="Bukti pembayaran" hidden>
+                        <div class="rk-proof-preview-file" id="rkProofPreviewFile" hidden>
+                            <i class="ri-file-pdf-line" aria-hidden="true"></i>
+                            <span id="rkProofPreviewFileName">bukti.pdf</span>
+                        </div>
+                    </div>
+                    <div class="rk-proof-preview-actions">
+                        <button type="button" class="rk-proof-action-btn rk-proof-action-btn--secondary" id="rkUploadProofRetryBtn">Upload Ulang</button>
+                        <button type="button" class="rk-proof-action-btn rk-proof-action-btn--primary" id="rkUploadProofSubmitBtn">
+                            <span>Submit</span>
+                            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rk-step-panel" id="rkStepPengiriman" hidden>
+                <section class="rk-payment-card">
+                    <h2 class="rk-payment-title">Proses Pengiriman</h2>
+                    <p class="rk-step-dummy-text" id="rkShippingSummaryText">Penjual wajib mengisi no. resi serta mengunggah video packing, foto resi, dan foto kondisi paket agar tercatat di Rekber.</p>
+                    <div id="rkShippingTrackingRow" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(46,184,114,.1);border:1px solid rgba(46,184,114,.25);font-size:12.5px;color:#d6f5e3;display:flex;flex-direction:column;gap:8px;" hidden>
+                        <div>Ekspedisi / Kurir: <strong id="rkShippingCourierText">-</strong></div>
+                        <div style="border-top:1px solid rgba(46,184,114,.22);padding-top:8px;">No. Resi: <strong id="rkShippingTrackingText">-</strong></div>
+                    </div>
+                    <div id="rkShippingTrackingInputWrap" hidden style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                        <div id="rkSellerReplaceBanner" hidden style="padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);font-size:12px;color:#fde68a;line-height:1.4;">
+                            <strong>Ganti Pengiriman (Mode Penjual):</strong> Data pengiriman sebelumnya akan tetap tersimpan sebagai arsip riwayat Rekber.
+                        </div>
+                        <div>
+                            <label for="rkShippingCourierInput" style="display:block;font-size:11.5px;color:#9aa3b2;margin-bottom:5px;">Nama Ekspedisi / Kurir Hewan (Diisi Penjual)</label>
+                            <input id="rkShippingCourierInput" type="text" placeholder="Contoh: Kalog Express / KIB Cepat / JNE" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f3f6f8;font-size:13px;" />
+                        </div>
+                        <div>
+                            <label for="rkShippingTrackingInput" style="display:block;font-size:11.5px;color:#9aa3b2;margin-bottom:5px;">No. Resi Pengiriman (Diisi Penjual)</label>
+                            <input id="rkShippingTrackingInput" type="text" placeholder="Contoh: KI8-BDG-998120" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f3f6f8;font-size:13px;" />
+                        </div>
+                    </div>
+                </section>
+
+                <article class="rk-seller-video-card" id="rkSellerVideoCard">
+                    <div class="rk-seller-video-card-head">
+                        <h3 class="rk-seller-video-card-title">Video Bukti dari Penjual</h3>
+                    </div>
+                    <p class="rk-receipt-upload-note" id="rkSellerVideoEmpty">Menunggu penjual mengunggah video packing.</p>
+                    <input type="file" id="rkSellerVideoInput" accept="video/mp4,video/webm,video/quicktime" hidden>
+                    <button type="button" class="rk-upload-proof-btn rk-upload-proof-btn--in-card" id="rkSellerVideoUploadBtn" hidden>
+                        <i class="ri-video-upload-line" aria-hidden="true"></i>
+                        <span>Upload Video Packing</span>
+                    </button>
+                    <button type="button" class="rk-seller-video-trigger" id="rkSellerVideoTrigger" aria-label="Putar video bukti penjual" hidden>
+                        <video class="rk-seller-video" id="rkSellerVideo" playsinline preload="metadata"></video>
+                        <span class="rk-seller-video-overlay" id="rkSellerVideoOverlay">
+                            <span class="rk-seller-video-play-btn">
+                                <i class="ri-play-fill" aria-hidden="true"></i>
+                            </span>
+                        </span>
+                    </button>
+                    <p class="rk-seller-video-caption">Video packing dan kondisi hewan sebelum pengiriman.</p>
+                </article>
+
+                <article class="rk-seller-proof-card" id="rkShippingReceiptCard">
+                    <h3 class="rk-seller-proof-card-title">Bukti Resi Pengiriman</h3>
+                    <p class="rk-receipt-upload-note" id="rkShippingReceiptEmpty">Menunggu penjual mengunggah foto resi pengiriman.</p>
+                    <input type="file" id="rkShippingReceiptInput" accept="image/jpeg,image/png,image/webp" hidden>
+                    <button type="button" class="rk-upload-proof-btn rk-upload-proof-btn--in-card" id="rkShippingReceiptUploadBtn" hidden>
+                        <i class="ri-upload-2-line" aria-hidden="true"></i>
+                        <span>Upload Foto Resi</span>
+                    </button>
+                    <div class="rk-seller-proof-media" id="rkShippingReceiptMedia" hidden>
+                        <img id="rkShippingReceiptImg" alt="Bukti resi pengiriman">
+                    </div>
+                    <p class="rk-seller-proof-caption">Foto resi dari kurir yang diunggah penjual.</p>
+                </article>
+
+                <article class="rk-seller-proof-card" id="rkShippingPhotoCard">
+                    <h3 class="rk-seller-proof-card-title">Bukti Foto Pengiriman</h3>
+                    <p class="rk-receipt-upload-note" id="rkShippingPhotoEmpty">Menunggu penjual mengunggah foto kondisi pengiriman.</p>
+                    <input type="file" id="rkShippingPhotoInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                    <button type="button" class="rk-upload-proof-btn rk-upload-proof-btn--in-card" id="rkShippingPhotoUploadBtn" hidden>
+                        <i class="ri-image-add-line" aria-hidden="true"></i>
+                        <span>Upload Foto Pengiriman</span>
+                    </button>
+                    <div class="rk-seller-proof-grid" id="rkShippingPhotoGrid" hidden></div>
+                    <p class="rk-seller-proof-caption">Foto kondisi paket saat proses pengiriman.</p>
+                </article>
+
+                <article class="rk-seller-proof-card" id="rkShippingHistoryCard" hidden>
+                    <h3 class="rk-seller-proof-card-title">Riwayat Pengiriman Sebelumnya (Arsip)</h3>
+                    <div id="rkShippingHistoryList" style="display:flex;flex-direction:column;gap:10px;margin-top:8px;"></div>
+                </article>
+
+                <button type="button" class="rk-upload-proof-btn" id="rkSubmitShippingBtn" hidden style="width:100%;justify-content:center;margin-bottom:10px;">
+                    <i class="ri-save-line" aria-hidden="true"></i>
+                    <span>Simpan &amp; Kirim Bukti Pengiriman</span>
+                </button>
+
+                <button type="button" class="rk-confirm-seller-btn rk-confirm-shipping-btn" id="rkConfirmShippingBtn">
+                    <span>Lanjut ke Penerimaan &amp; Unboxing</span>
+                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </button>
+                <a href="#" class="rk-receipt-complaint-link" id="rkShippingComplaintLink">
+                    <i class="ri-megaphone-line" aria-hidden="true"></i>
+                    <span>Ajukan Komplain Pengiriman</span>
+                </a>
+            </div>
+
+            <div class="rk-step-panel" id="rkStepPenerimaan" hidden>
+
+                <article class="rk-receipt-summary-card">
+                    <h3 class="rk-seller-proof-card-title">Ringkasan Barang Diterima</h3>
+                    <div class="rk-receipt-summary-body">
+                        <img class="lazy rk-receipt-summary-image" id="rkReceiptAdImage" data-src="images/iklan/iklan-bsh-1.jpg" alt="">
+                        <div class="rk-receipt-summary-info">
+                            <p class="rk-receipt-summary-title" id="rkReceiptAdTitle">Judul Iklan</p>
+                            <p class="rk-receipt-summary-meta">Penjual: <strong id="rkReceiptSellerName">Penjual</strong></p>
+                            <p class="rk-receipt-summary-meta">Harga Deal: <strong id="rkReceiptDealPrice">Rp. 0</strong></p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="rk-receipt-checklist-card">
+                    <h3 class="rk-seller-proof-card-title">Checklist Penerimaan</h3>
+                    <ul class="rk-receipt-checklist">
+                        <li>
+                            <label class="rk-receipt-check-item" for="rkReceiptCheck1">
+                                <input type="checkbox" class="rk-receipt-check-input" id="rkReceiptCheck1">
+                                <span>Barang atau hewan sudah saya terima</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="rk-receipt-check-item" for="rkReceiptCheck2">
+                                <input type="checkbox" class="rk-receipt-check-input" id="rkReceiptCheck2">
+                                <span>Kondisi sesuai dengan yang disepakati</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="rk-receipt-check-item" for="rkReceiptCheck3">
+                                <input type="checkbox" class="rk-receipt-check-input" id="rkReceiptCheck3">
+                                <span>Tidak ada kerusakan atau cacat pada barang/hewan</span>
+                            </label>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="rk-seller-video-card">
+                    <div class="rk-seller-video-card-head">
+                        <h3 class="rk-seller-video-card-title">Video Bukti Penerimaan (Wajib)</h3>
+                    </div>
+                    <p class="rk-receipt-upload-note">Wajib upload video unboxing kondisi barang atau hewan saat diterima sebelum konfirmasi penerimaan.</p>
+                    <input type="file" id="rkReceiptVideoInput" accept="video/mp4,video/webm,video/quicktime" hidden>
+                    <button type="button" class="rk-upload-proof-btn rk-upload-proof-btn--in-card" id="rkReceiptVideoUploadBtn">
+                        <i class="ri-upload-2-line" aria-hidden="true"></i>
+                        <span>Upload Video Unboxing</span>
+                    </button>
+                    <div class="rk-receipt-proof-media" id="rkReceiptVideoMedia" hidden>
+                        <button type="button" class="rk-seller-video-trigger" id="rkReceiptVideoTrigger" aria-label="Putar video bukti penerimaan">
+                            <video class="rk-seller-video" id="rkReceiptVideo" playsinline preload="metadata"></video>
+                            <span class="rk-seller-video-overlay" id="rkReceiptVideoOverlay">
+                                <span class="rk-seller-video-play-btn">
+                                    <i class="ri-play-fill" aria-hidden="true"></i>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+                    <p class="rk-seller-video-caption">Video unboxing kondisi barang atau hewan saat diterima.</p>
+                </article>
+
+                <article class="rk-seller-proof-card">
+                    <h3 class="rk-seller-proof-card-title">Bukti Foto Penerimaan (Wajib)</h3>
+                    <p class="rk-receipt-upload-note">Wajib upload minimal 1 foto kondisi barang atau hewan saat diterima untuk dokumentasi Rekber.</p>
+                    <input type="file" id="rkReceiptPhotoInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                    <button type="button" class="rk-upload-proof-btn rk-upload-proof-btn--in-card" id="rkReceiptPhotoUploadBtn">
+                        <i class="ri-upload-2-line" aria-hidden="true"></i>
+                        <span>Upload Foto Penerimaan</span>
+                    </button>
+                    <div class="rk-receipt-proof-media" id="rkReceiptPhotoMedia" hidden>
+                        <div class="rk-seller-proof-grid" id="rkReceiptPhotoGrid"></div>
+                    </div>
+                    <p class="rk-seller-proof-caption">Foto kondisi barang atau hewan saat diterima.</p>
+                </article>
+
+                <button type="button" class="rk-confirm-seller-btn rk-confirm-receipt-btn" id="rkConfirmReceiptBtn" disabled>
+                    <span>Konfirmasi Penerimaan</span>
+                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </button>
+                <a href="#" class="rk-receipt-complaint-link" id="rkReceiptComplaintLink">
+                    <i class="ri-megaphone-line" aria-hidden="true"></i>
+                    <span>Ajukan Komplain</span>
+                </a>
+            </div>
+
+            <div class="rk-step-panel" id="rkStepPencairan" hidden>
+                <section class="rk-payment-card">
+                    <h2 class="rk-payment-title">Pencairan Dana</h2>
+                    <p class="rk-pencairan-note">Berikut rekening penjual yang akan dicairkan oleh Rekber Tamansatwa.</p>
+
+                    <div class="rk-payment-block rk-pencairan-account-block">
+                        <h3 class="rk-payment-block-title">Rekening Tujuan Penjual</h3>
+                        <div class="rk-payment-account-row">
+                            <span>Penjual</span>
+                            <strong id="rkDisburseSellerName">-</strong>
+                        </div>
+                        <div class="rk-payment-account-row">
+                            <span>Bank</span>
+                            <strong id="rkDisburseBankName">-</strong>
+                        </div>
+                        <div class="rk-payment-account-row">
+                            <span>No. Rekening</span>
+                            <strong id="rkDisburseAccountNumber">-</strong>
+                        </div>
+                        <div class="rk-payment-account-row">
+                            <span>Status</span>
+                            <strong id="rkDisburseStatus" class="rk-disburse-status is-warning">Menunggu Transfer</strong>
+                        </div>
+                        <div class="rk-payment-account-row">
+                            <span>Atas Nama</span>
+                            <strong id="rkDisburseAccountName">-</strong>
+                        </div>
+                        <div class="rk-payment-account-row rk-payment-account-row--total">
+                            <span>Nominal Pencairan</span>
+                            <strong id="rkDisburseAmount">-</strong>
+                        </div>
+                    </div>
+
+                    <p class="rk-pencairan-timing">Proses pencairan dilakukan dalam waktu <strong class="rk-pencairan-highlight">1x24 jam</strong> di jam operasional.</p>
+                </section>
+
+                <a href="index.html" class="rk-home-btn" id="rkBackHomeBtn">
+                    <i class="ri-home-5-line" aria-hidden="true"></i>
+                    <span>Kembali ke Halaman Utama</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <div id="rkComplaintModal" hidden role="dialog" aria-modal="true" aria-labelledby="rkComplaintModalTitle" style="position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;background:rgba(4,9,13,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px;">
+        <div style="width:100%;max-width:440px;background:#141a21;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6);color:#f3f6f8;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+                <h3 id="rkComplaintModalTitle" style="margin:0;font-size:15.5px;font-weight:700;color:#fca5a5;display:flex;align-items:center;gap:6px;">
+                    <i class="ri-alarm-warning-line" aria-hidden="true"></i>
+                    <span id="rkComplaintModalTitleText">Ajukan Komplain Rekber</span>
+                </h3>
+                <button type="button" id="rkComplaintCloseBtn" aria-label="Tutup form komplain" style="width:30px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#cbd5e1;cursor:pointer;">
+                    <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p style="margin:0 0 12px;font-size:12px;color:#94a3b8;line-height:1.45;">Dana akan ditahan sementara oleh Admin Rekber TAMANSATWA sampai mediasi selesai.</p>
+
+            <div style="margin-bottom:12px;">
+                <span style="display:block;font-size:11.5px;font-weight:600;color:#cbd5e1;margin-bottom:7px;">Pilih Kategori Kendala</span>
+                <div id="rkComplaintCategories" style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button type="button" class="rk-cmp-chip is-selected" data-cat="Tidak sesuai deskripsi/iklan" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(248,113,113,.45);background:rgba(239,68,68,.18);color:#fecaca;font-size:11.5px;font-weight:600;cursor:pointer;">Tidak sesuai iklan</button>
+                    <button type="button" class="rk-cmp-chip" data-cat="Hewan sakit / cacat saat diterima" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:11.5px;font-weight:500;cursor:pointer;">Hewan sakit / cacat</button>
+                    <button type="button" class="rk-cmp-chip" data-cat="Paket belum sampai / resi bermasalah" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:11.5px;font-weight:500;cursor:pointer;">Belum sampai / resi</button>
+                    <button type="button" class="rk-cmp-chip" data-cat="Jumlah / kelengkapan kurang" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:11.5px;font-weight:500;cursor:pointer;">Kelengkapan kurang</button>
+                    <button type="button" class="rk-cmp-chip" data-cat="Lainnya" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:11.5px;font-weight:500;cursor:pointer;">Lainnya</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <label for="rkComplaintDetailInput" style="display:block;font-size:11.5px;font-weight:600;color:#cbd5e1;margin-bottom:5px;">Detail Alasan Komplain (Wajib)</label>
+                <textarea id="rkComplaintDetailInput" rows="3" placeholder="Jelaskan kendala secara detail (mis. ring kaki berbeda, kondisi saat unboxing, atau resi tidak bergerak)..." style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f3f6f8;font-size:12.5px;resize:vertical;"></textarea>
+            </div>
+
+            <div id="rkComplaintEvidenceInfo" style="margin-bottom:14px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:11.5px;color:#94a3b8;">
+                Bukti unboxing terlampir: <strong id="rkComplaintEvidenceStatus" style="color:#fbbf24;">Belum ada</strong>
+            </div>
+
+            <div style="display:flex;gap:8px;width:100%;">
+                <button type="button" id="rkComplaintCancelBtn" style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:600;cursor:pointer;">Batal</button>
+                <button type="button" id="rkComplaintSubmitBtn" style="flex:1.5;padding:10px 16px;border-radius:10px;border:0;background:#dc2626;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">Kirim Komplain</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/ts-api.js?v=25"></script>
+    <script>
+        (function () {
+            var MY_AVATAR = 'images/avatar/11.jpg';
+            var conversations = {
+                robert: { user: 'Robert', avatar: 'images/avatar/1.webp', sellerAddress: 'Jl. Kemang Raya No. 12B, RT 03/RW 05, Kel. Bangka, Kec. Mampang Prapatan, Jakarta Selatan 12730', sellerWhatsapp: '6281234567890', sellerBank: { bank: 'Bank BCA', accountNumber: '3210987654', accountName: 'Robert Santoso' }, ad: { title: 'BSH Silver Tabby Calon Queen Impian', image: 'images/iklan/iklan-bsh-1.jpg', price: 'Rp. 2.800.000', location: 'Jakarta', amount: 2700000 } },
+                siti: { user: 'Siti', avatar: 'images/avatar/3.webp', sellerAddress: 'Jl. Setiabudi No. 45, RT 02/RW 08, Kel. Ledeng, Kec. Cidadap, Bandung 40143', sellerWhatsapp: '6282234567891', ad: { title: 'BSH British Blue Bulu Tebal & Empuk', image: 'images/iklan/iklan-bsh-2.jpg', price: 'Rp. 3.200.000', location: 'Bandung', amount: 3200000 } },
+                budi: { user: 'Budi', avatar: 'images/avatar/13.webp', sellerAddress: 'Jl. Raya Darmo Permai II No. 28, RT 05/RW 03, Kel. Pradahkalikendal, Kec. Dukuh Pakis, Surabaya 60226', sellerWhatsapp: '6283234567892', ad: { title: 'BSH Golden Shaded Pedigree Lengkap', image: 'images/iklan/iklan-bsh-3.jpg', price: 'Rp. 3.500.000', location: 'Surabaya', amount: 3500000 } },
+                andi: { user: 'Andi', avatar: 'images/avatar/7.webp', sellerAddress: 'Jl. Kaliurang KM 5,5 No. 67, RT 04/RW 02, Kel. Caturtunggal, Kec. Depok, Sleman, Yogyakarta 55281', sellerWhatsapp: '6284234567893', ad: { title: 'Golden Retriever Puppy Sahabat Setia Keluarga', image: 'images/iklan/iklan-anjing-golden.jpg', price: 'Rp. 4.200.000', location: 'Yogyakarta', amount: 4200000 } },
+                rina: { user: 'Rina', avatar: 'images/avatar/11.jpg', sellerAddress: 'Jl. Gatot Subroto No. 88, RT 01/RW 06, Kel. Petisah Tengah, Kec. Medan Petisah, Medan 20112', sellerWhatsapp: '6285234567894', ad: { title: 'Pomeranian Mini Lucu Seukuran Telapak Tangan', image: 'images/iklan/iklan-anjing-pom.jpg', price: 'Rp. 2.950.000', location: 'Medan', amount: 2950000 } },
+                dewi: { user: 'Dewi', avatar: 'images/avatar/8.webp', sellerAddress: 'Jl. Sunset Road No. 99, RT 03/RW 04, Kel. Seminyak, Kec. Kuta, Badung, Bali 80361', sellerWhatsapp: '6286234567895', ad: { title: 'Shih Tzu Imperial Bulu Panjang Mewah', image: 'images/iklan/iklan-anjing-shihtzu.jpg', price: 'Rp. 2.400.000', location: 'Bali', amount: 2400000 } },
+                joko: { user: 'Joko', avatar: 'images/avatar/9.webp', sellerAddress: 'Jl. Soekarno Hatta No. 530, RT 06/RW 01, Kel. Jatisari, Kec. Buahbatu, Bandung 40286', sellerWhatsapp: '6287234567896', ad: { title: 'Koi Kohaku Warna Merah Putih Cerah', image: 'images/iklan/iklan-ikan-koi.jpg', price: 'Rp. 450.000', location: 'Bandung', amount: 450000 } },
+                maya: { user: 'Maya', avatar: 'images/avatar/10.webp', sellerAddress: 'Jl. Semeru No. 15, RT 02/RW 05, Kel. Lowokwaru, Kec. Lowokwaru, Malang 65141', sellerWhatsapp: '6288234567897', ad: { title: 'Koi Sanke Show Grade Ekor Sempurna', image: 'images/iklan/iklan-koi-sanke.jpg', price: 'Rp. 850.000', location: 'Malang', amount: 850000 } },
+                fajar: { user: 'Fajar', avatar: 'images/avatar/14.webp', sellerAddress: 'Jl. Ahmad Yani No. 120, RT 08/RW 03, Kel. Marga Jaya, Kec. Bekasi Selatan, Bekasi 17141', sellerWhatsapp: '6289234567898', ad: { title: 'Lovebird Green Orange Aktif & Sehat', image: 'images/iklan/iklan-burung-lovebird.jpg', price: 'Rp. 320.000', location: 'Bekasi', amount: 320000 } },
+                nina: { user: 'Nina', avatar: 'images/avatar/11.webp', sellerAddress: 'Jl. Margonda Raya No. 356, RT 01/RW 07, Kel. Pondok Cina, Kec. Beji, Depok 16424', sellerWhatsapp: '6281234567899', ad: { title: 'Lovebird Pastel DF Gacor Sehari-hari', image: 'images/iklan/iklan-burung-lovebird-2.jpg', price: 'Rp. 380.000', location: 'Depok', amount: 380000 } }
+            };
+
+            var params = new URLSearchParams(window.location.search);
+            var chatId = (params.get('id') || 'robert').toLowerCase();
+            var currentStep = (params.get('step') || 'pengajuan').toLowerCase();
+            var returnTo = (params.get('from') || '').toLowerCase();
+            var data = conversations[chatId] || conversations.robert;
+
+            var disbursementStatusMeta = {
+                transferred: {
+                    label: 'Sudah Ditransfer',
+                    className: 'is-success'
+                },
+                waiting: {
+                    label: 'Menunggu Transfer',
+                    className: 'is-warning'
+                },
+                failed: {
+                    label: 'Gagal Transfer',
+                    className: 'is-danger'
+                }
+            };
+
+            function maskAccountNumber(accountNumber) {
+                var raw = String(accountNumber).replace(/\s/g, '');
+                if (raw.length <= 4) {
+                    return raw;
+                }
+                return '****' + raw.slice(-4);
+            }
+
+            function getDisbursementStatus() {
+                var status = (data.disbursementStatus || 'waiting').toLowerCase();
+                return disbursementStatusMeta[status] ? status : 'waiting';
+            }
+
+            function getSellerBank() {
+                if (data.sellerBank) {
+                    return data.sellerBank;
+                }
+                return {
+                    bank: 'Bank BCA',
+                    accountNumber: '3210987654',
+                    accountName: data.user
+                };
+            }
+
+            function updateDisbursementInfo() {
+                var sellerBank = getSellerBank();
+                var sellerNameEl = document.getElementById('rkDisburseSellerName');
+                var bankNameEl = document.getElementById('rkDisburseBankName');
+                var accountNumberEl = document.getElementById('rkDisburseAccountNumber');
+                var accountNameEl = document.getElementById('rkDisburseAccountName');
+                var amountEl = document.getElementById('rkDisburseAmount');
+                var statusEl = document.getElementById('rkDisburseStatus');
+                var statusKey = getDisbursementStatus();
+                var statusMeta = disbursementStatusMeta[statusKey];
+
+                if (sellerNameEl) {
+                    sellerNameEl.textContent = data.user;
+                }
+                if (bankNameEl) {
+                    bankNameEl.textContent = sellerBank.bank;
+                }
+                if (accountNumberEl) {
+                    accountNumberEl.textContent = maskAccountNumber(sellerBank.accountNumber);
+                }
+                if (accountNameEl) {
+                    accountNameEl.textContent = sellerBank.accountName;
+                }
+                if (amountEl) {
+                    amountEl.textContent = formatRupiah(getDealAmount());
+                }
+                if (statusEl && statusMeta) {
+                    statusEl.textContent = statusMeta.label;
+                    statusEl.className = 'rk-disburse-status ' + statusMeta.className;
+                }
+            }
+
+            function getStepUrl(step) {
+                var url = 'transaksi-rekber.html?id=' + encodeURIComponent(chatId) + '&step=' + encodeURIComponent(step);
+                if (returnTo) {
+                    url += '&from=' + encodeURIComponent(returnTo);
+                }
+                return url;
+            }
+
+            var stepOrder = ['pengajuan', 'pembayaran', 'pengiriman', 'penerimaan', 'pencairan'];
+            var stepMeta = {
+                pengajuan: {
+                    index: 1,
+                    panelId: 'rkStepPengajuan',
+                    showPaymentSummary: false,
+                    statusTitle: 'Pengajuan Rekber Diterima',
+                    statusText: 'Konfirmasi harga deal telah disetujui penjual. Yuk Kita lanjut ke proses pembayaran.',
+                    statusIcon: 'ri-secure-payment-line',
+                    pageTitle: 'Rekber'
+                },
+                pembayaran: {
+                    index: 2,
+                    panelId: 'rkStepPembayaran',
+                    showPaymentSummary: true,
+                    statusTitle: 'Lanjut ke Pembayaran Rekber',
+                    statusText: 'Pilih metode pembayaran dan transfer sesuai nominal total yang tertera.',
+                    statusIcon: 'ri-bank-card-line',
+                    pageTitle: 'Pembayaran Rekber'
+                },
+                pengiriman: {
+                    index: 3,
+                    panelId: 'rkStepPengiriman',
+                    showPaymentSummary: false,
+                    statusTitle: 'Proses Pengiriman',
+                    statusText: 'Penjual sedang mengirim barang atau hewan sesuai kesepakatan transaksi.',
+                    statusIcon: 'ri-truck-line',
+                    pageTitle: 'Pengiriman Rekber'
+                },
+                penerimaan: {
+                    index: 4,
+                    panelId: 'rkStepPenerimaan',
+                    showPaymentSummary: false,
+                    statusTitle: 'Konfirmasi Penerimaan Barang',
+                    statusText: 'Pastikan barang atau hewan sudah diterima dalam kondisi baik, lalu centang checklist dan konfirmasi penerimaan.',
+                    statusIcon: 'ri-inbox-unarchive-line',
+                    pageTitle: 'Penerimaan Rekber'
+                },
+                pencairan: {
+                    index: 5,
+                    panelId: 'rkStepPencairan',
+                    showPaymentSummary: false,
+                    statusTitle: 'Pencairan Dana',
+                    statusText: 'Dana akan dicairkan ke penjual setelah penerimaan dikonfirmasi. Proses pencairan akan dilakukan waktu 1x24 jam di jam operasional.',
+                    statusIcon: 'ri-money-dollar-circle-line',
+                    pageTitle: 'Pencairan Rekber'
+                }
+            };
+
+            if (!stepMeta[currentStep]) {
+                currentStep = 'pengajuan';
+            }
+
+            var paymentMethods = {
+                bca: {
+                    label: 'Transfer ke Bank BCA',
+                    logo: 'images/payment-bca.png',
+                    bank: 'Bank BCA',
+                    accountNumber: '1234567890',
+                    accountName: 'PT Tamansatwa Rekber',
+                    ibanking: [
+                        'Login ke aplikasi myBCA atau KlikBCA Individu.',
+                        'Pilih menu Transfer ke Rekening BCA.',
+                        'Masukkan nomor rekening tujuan dan nominal transfer sesuai total (termasuk kode unik).',
+                        'Periksa detail transaksi, lalu konfirmasi pembayaran.',
+                        'Simpan bukti transfer untuk verifikasi otomatis sistem Rekber.'
+                    ]
+                },
+                mandiri: {
+                    label: 'Transfer ke Bank Mandiri',
+                    logo: 'images/payment-mandiri.png',
+                    bank: 'Bank Mandiri',
+                    accountNumber: '9876543210',
+                    accountName: 'PT Tamansatwa Rekber',
+                    ibanking: [
+                        'Login ke Livin\' by Mandiri atau Mandiri Internet Banking.',
+                        'Pilih menu Transfer ke Rekening Mandiri.',
+                        'Masukkan nomor rekening tujuan dan nominal transfer sesuai total (termasuk kode unik).',
+                        'Konfirmasi transaksi dengan PIN atau mToken.',
+                        'Simpan bukti transfer hingga status pembayaran terkonfirmasi.'
+                    ]
+                },
+                bni: {
+                    label: 'Transfer ke Bank BNI',
+                    logo: 'images/payment-bni.png',
+                    bank: 'Bank BNI',
+                    accountNumber: '5566778899',
+                    accountName: 'PT Tamansatwa Rekber',
+                    ibanking: [
+                        'Login ke BNI Mobile Banking atau Internet Banking BNI.',
+                        'Pilih menu Transfer Antar Rekening BNI.',
+                        'Masukkan nomor rekening tujuan dan nominal transfer sesuai total (termasuk kode unik).',
+                        'Konfirmasi detail transaksi lalu selesaikan pembayaran.',
+                        'Bukti transfer akan diverifikasi otomatis oleh sistem Rekber.'
+                    ]
+                },
+                gopay: {
+                    label: 'Gopay',
+                    logo: 'images/payment-gopay.png',
+                    bank: 'Gopay',
+                    accountNumber: '0812-9988-7766',
+                    accountName: 'Tamansatwa Rekber',
+                    accountLabel: 'Nomor Gopay',
+                    ibanking: [
+                        'Buka aplikasi Gojek, masuk ke menu Gopay.',
+                        'Pilih Transfer ke nomor telepon atau scan QR (jika tersedia).',
+                        'Masukkan nomor tujuan dan nominal sesuai total transfer (termasuk kode unik).',
+                        'Konfirmasi pembayaran dengan PIN Gopay.',
+                        'Tunggu notifikasi konfirmasi dari sistem Rekber Tamansatwa.'
+                    ]
+                },
+                dana: {
+                    label: 'Dana',
+                    logo: 'images/payment-dana.png',
+                    bank: 'Dana',
+                    accountNumber: '0813-5544-3322',
+                    accountName: 'Tamansatwa Rekber',
+                    accountLabel: 'Nomor Dana',
+                    ibanking: [
+                        'Buka aplikasi Dana dan login ke akun kamu.',
+                        'Pilih menu Kirim ke nomor telepon.',
+                        'Masukkan nomor tujuan dan nominal sesuai total transfer (termasuk kode unik).',
+                        'Konfirmasi pembayaran dengan PIN Dana.',
+                        'Status pembayaran akan diperbarui setelah verifikasi sistem.'
+                    ]
+                },
+                shopeepay: {
+                    label: 'ShopeePay',
+                    logo: '',
+                    logoFallback: 'SP',
+                    bank: 'ShopeePay',
+                    accountNumber: '0817-1122-3344',
+                    accountName: 'Tamansatwa Rekber',
+                    accountLabel: 'Nomor ShopeePay',
+                    ibanking: [
+                        'Buka aplikasi Shopee, masuk ke menu ShopeePay.',
+                        'Pilih Transfer ke nomor telepon atau kontak.',
+                        'Masukkan nomor tujuan dan nominal sesuai total transfer (termasuk kode unik).',
+                        'Konfirmasi pembayaran dengan PIN ShopeePay.',
+                        'Simpan bukti pembayaran hingga transaksi Rekber terverifikasi.'
+                    ]
+                }
+            };
+
+            function getDealAmount() {
+                var dealKey = 'rk-deal-' + chatId;
+                if (currentStep !== 'pengajuan') {
+                    var storedDeal = sessionStorage.getItem(dealKey);
+                    return storedDeal ? parseInt(storedDeal, 10) : data.ad.amount;
+                }
+                var input = document.getElementById('rkDealPriceInput');
+                if (!input) {
+                    return data.ad.amount;
+                }
+                var dealAmount = parseInputNumber(input.value);
+                return dealAmount > 0 ? dealAmount : data.ad.amount;
+            }
+
+            function saveDealAmount() {
+                var input = document.getElementById('rkDealPriceInput');
+                var amount = input ? parseInputNumber(input.value) : data.ad.amount;
+                if (amount <= 0) {
+                    amount = data.ad.amount;
+                }
+                sessionStorage.setItem('rk-deal-' + chatId, String(amount));
+            }
+
+            function navigateToStep(step) {
+                if (!stepMeta[step]) {
+                    return;
+                }
+                if (currentStep === 'pengajuan' && step !== 'pengajuan') {
+                    saveDealAmount();
+                }
+                currentStep = step;
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', getStepUrl(step));
+                }
+                applyStepView();
+                var bodyEl = document.getElementById('rkBody');
+                if (bodyEl) {
+                    bodyEl.scrollTop = 0;
+                }
+            }
+
+            function getUniqueCode() {
+                var key = 'rk-unique-' + chatId;
+                var stored = sessionStorage.getItem(key);
+                if (stored) {
+                    return parseInt(stored, 10);
+                }
+                var suffix = Math.floor(Math.random() * 900) + 100;
+                sessionStorage.setItem(key, String(suffix));
+                return suffix;
+            }
+
+            function setProcessTimeline(activeStep) {
+                var steps = document.querySelectorAll('.rk-step');
+                steps.forEach(function (step, index) {
+                    var stepNum = index + 1;
+                    var marker = step.querySelector('.rk-step-marker');
+                    var btn = step.querySelector('.rk-step-btn');
+                    step.classList.remove('is-done', 'is-active');
+                    if (btn) {
+                        btn.removeAttribute('aria-current');
+                    }
+                    if (stepNum < activeStep) {
+                        step.classList.add('is-done');
+                        marker.innerHTML = '<i class="ri-check-line"></i>';
+                    } else if (stepNum === activeStep) {
+                        step.classList.add('is-active');
+                        marker.textContent = String(stepNum);
+                        if (btn) {
+                            btn.setAttribute('aria-current', 'step');
+                        }
+                    } else {
+                        marker.textContent = String(stepNum);
+                    }
+                });
+            }
+
+            var paymentProofSubmitted = false;
+            sessionStorage.removeItem('rk-pay-submitted-' + chatId);
+
+            function isPaymentProofSubmitted() {
+                return paymentProofSubmitted;
+            }
+
+            function setPaymentProofSubmitted(submitted) {
+                paymentProofSubmitted = !!submitted;
+            }
+
+            var operationalWarningDismissed = false;
+            var operationalWarningDismissedKey = '';
+
+            var operationalWarningTemplates = {
+                default: {
+                    icon: 'ri-time-line',
+                    title: 'Jam Operasional RekBer',
+                    items: [
+                        'Online : <strong>Senin-Minggu : 09.00 - 16.00</strong>',
+                        'Offline : <strong>Libur Nasional</strong>'
+                    ]
+                },
+                penerimaan: {
+                    icon: 'ri-information-line',
+                    title: 'Dokumentasi Penerimaan Wajib',
+                    items: [
+                        'Wajib menyertakan <strong>video unboxing</strong> saat barang atau hewan diterima.',
+                        'Wajib menyertakan <strong>foto dokumentasi</strong> kondisi barang atau hewan.'
+                    ]
+                }
+            };
+
+            function getOperationalWarningKey() {
+                return currentStep === 'penerimaan' ? 'penerimaan' : 'default';
+            }
+
+            function renderOperationalWarningContent() {
+                var template = operationalWarningTemplates[getOperationalWarningKey()];
+                var bgIcon = document.getElementById('rkOperationalWarningBg');
+                var titleEl = document.getElementById('rkOperationalWarningTitle');
+                var listEl = document.getElementById('rkOperationalWarningList');
+
+                if (bgIcon) {
+                    bgIcon.className = 'cd-transaction-warning-bg ' + template.icon;
+                }
+                if (titleEl) {
+                    titleEl.textContent = template.title;
+                }
+                if (listEl) {
+                    listEl.innerHTML = template.items.map(function (item) {
+                        return '<li>' + item + '</li>';
+                    }).join('');
+                }
+            }
+
+            function updateOperationalWarning() {
+                var warningEl = document.getElementById('rkOperationalWarning');
+                if (!warningEl) {
+                    return;
+                }
+                var warningKey = getOperationalWarningKey();
+                renderOperationalWarningContent();
+                var dismissed = operationalWarningDismissed && operationalWarningDismissedKey === warningKey;
+                var show = !dismissed && currentStep !== 'pengiriman';
+                warningEl.classList.toggle('is-hidden', !show);
+            }
+
+            function applyPaymentWaitingStatus() {
+                var statusCard = document.getElementById('rkStatusCard');
+                var statusTitle = document.getElementById('rkStatusTitle');
+                var statusText = document.getElementById('rkStatusText');
+                var statusIcon = document.getElementById('rkStatusIcon');
+
+                if (statusCard) {
+                    statusCard.classList.add('rk-status-card--waiting');
+                }
+                if (statusTitle) {
+                    statusTitle.textContent = 'Menunggu Validasi Pembayaran';
+                }
+                if (statusText) {
+                    statusText.textContent = 'Bukti pembayaran telah dikirim. Tim Rekber sedang memverifikasi pembayaran Anda.';
+                }
+                if (statusIcon) {
+                    statusIcon.className = 'ri-time-line';
+                }
+            }
+
+            function clearPaymentWaitingStatus() {
+                var statusCard = document.getElementById('rkStatusCard');
+                if (statusCard) {
+                    statusCard.classList.remove('rk-status-card--waiting');
+                }
+            }
+
+            function applyStepView() {
+                var config = stepMeta[currentStep] || stepMeta.pengajuan;
+                var paymentSummaryWrap = document.getElementById('rkPaymentSummaryWrap');
+                var statusTitle = document.getElementById('rkStatusTitle');
+                var statusText = document.getElementById('rkStatusText');
+                var statusIcon = document.getElementById('rkStatusIcon');
+                var backLink = document.getElementById('rkBackLink');
+
+                stepOrder.forEach(function (stepKey) {
+                    var meta = stepMeta[stepKey];
+                    var panel = document.getElementById(meta.panelId);
+                    if (panel) {
+                        panel.hidden = stepKey !== currentStep;
+                    }
+                });
+
+                paymentSummaryWrap.hidden = !config.showPaymentSummary;
+                setProcessTimeline(config.index);
+
+                if (currentStep === 'pembayaran' && isPaymentProofSubmitted()) {
+                    applyPaymentWaitingStatus();
+                } else {
+                    clearPaymentWaitingStatus();
+                    statusTitle.textContent = config.statusTitle;
+                    if (currentStep === 'pencairan') {
+                        statusText.innerHTML = 'Dana akan dicairkan ke penjual setelah penerimaan dikonfirmasi. Proses pencairan akan dilakukan waktu <strong class="rk-pencairan-highlight">1x24 jam</strong> di jam operasional.';
+                    } else {
+                        statusText.textContent = config.statusText;
+                    }
+                    statusIcon.className = config.statusIcon;
+                }
+
+                updateOperationalWarning();
+
+                if (currentStep === 'pencairan') {
+                    updateDisbursementInfo();
+                }
+
+                if (config.showPaymentSummary) {
+                    updatePaymentSummary();
+                }
+
+                if (returnTo === 'mytransaction') {
+                    backLink.href = 'mytransaction.html';
+                    backLink.setAttribute('aria-label', 'Kembali ke riwayat transaksi');
+                } else if (config.index <= 1) {
+                    backLink.href = 'chat-detail.html?id=' + encodeURIComponent(chatId);
+                    backLink.setAttribute('aria-label', 'Kembali ke chat');
+                } else {
+                    backLink.href = getStepUrl(stepOrder[config.index - 2]);
+                    backLink.setAttribute('aria-label', 'Kembali ke langkah sebelumnya');
+                }
+
+                document.title = config.pageTitle + ' · ' + data.user + ' | TAMANSATWA';
+            }
+
+            function updatePaymentSummary() {
+                var dealAmount = getDealAmount();
+                var uniqueCode = getUniqueCode();
+                var totalAmount = dealAmount + uniqueCode;
+                document.getElementById('rkPayDealAmount').textContent = formatRupiah(dealAmount);
+                document.getElementById('rkPayUniqueCode').textContent = uniqueCode;
+                document.getElementById('rkPayTotalAmount').textContent = formatRupiah(totalAmount);
+            }
+
+            function renderPaymentMethod(methodKey) {
+                var detail = document.getElementById('rkPaymentDetail');
+                var method = paymentMethods[methodKey];
+                if (!method) {
+                    detail.classList.remove('is-visible');
+                    return;
+                }
+
+                document.getElementById('rkPayBankName').textContent = method.bank;
+                document.getElementById('rkPayAccountLabel').textContent = method.accountLabel || 'No. Rekening';
+                document.getElementById('rkPayAccountNumber').textContent = method.accountNumber;
+                document.getElementById('rkPayAccountName').textContent = method.accountName;
+
+                var stepsEl = document.getElementById('rkPayIbankingSteps');
+                stepsEl.innerHTML = '';
+                method.ibanking.forEach(function (stepText) {
+                    var li = document.createElement('li');
+                    li.textContent = stepText;
+                    stepsEl.appendChild(li);
+                });
+
+                document.getElementById('rkPaymentIbankingBlock').querySelector('.rk-payment-block-title').textContent =
+                    methodKey === 'bca' || methodKey === 'mandiri' || methodKey === 'bni'
+                        ? 'Cara Bayar via Internet Banking'
+                        : 'Cara Bayar';
+
+                updatePaymentSummary();
+                detail.classList.add('is-visible');
+                scrollToPaymentUpload();
+            }
+
+            function scrollToPaymentUpload() {
+                var bodyEl = document.getElementById('rkBody');
+                var previewCard = document.getElementById('rkProofPreviewCard');
+                var submitBtn = document.getElementById('rkUploadProofSubmitBtn');
+                var target = (previewCard && !previewCard.hidden && submitBtn)
+                    ? submitBtn
+                    : document.getElementById('rkUploadProofBtn');
+                if (!bodyEl || !target) {
+                    return;
+                }
+
+                function runScroll() {
+                    var targetRect = target.getBoundingClientRect();
+                    var bodyRect = bodyEl.getBoundingClientRect();
+                    var bottomPadding = 20;
+                    var scrollDelta = targetRect.bottom - bodyRect.bottom + bottomPadding;
+                    var nextTop = bodyEl.scrollTop + scrollDelta;
+                    var maxScroll = bodyEl.scrollHeight - bodyEl.clientHeight;
+                    nextTop = Math.min(Math.max(0, nextTop), maxScroll);
+
+                    if (typeof bodyEl.scrollTo === 'function') {
+                        bodyEl.scrollTo({ top: nextTop, behavior: 'smooth' });
+                    } else {
+                        bodyEl.scrollTop = nextTop;
+                    }
+                }
+
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(runScroll);
+                });
+            }
+
+            function scrollToStatusCard() {
+                var bodyEl = document.getElementById('rkBody');
+                var statusCard = document.getElementById('rkStatusCard');
+                var processEl = document.getElementById('rkProcess');
+                if (!bodyEl || !statusCard) {
+                    return;
+                }
+
+                function runScroll() {
+                    var processHeight = processEl ? processEl.getBoundingClientRect().height : 0;
+                    var cardRect = statusCard.getBoundingClientRect();
+                    var bodyRect = bodyEl.getBoundingClientRect();
+                    var scrollDelta = cardRect.top - bodyRect.top - processHeight - 12;
+                    var nextTop = Math.max(0, bodyEl.scrollTop + scrollDelta);
+
+                    if (typeof bodyEl.scrollTo === 'function') {
+                        bodyEl.scrollTo({ top: nextTop, behavior: 'smooth' });
+                    } else {
+                        bodyEl.scrollTop = nextTop;
+                    }
+                }
+
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(runScroll);
+                });
+            }
+
+            var proofPreviewUrl = null;
+            var proofSubmitBtnDefaultHtml = '<span>Submit</span><i class="ri-arrow-right-line" aria-hidden="true"></i>';
+
+            function resetPaymentProofPreview() {
+                var uploadProofBtn = document.getElementById('rkUploadProofBtn');
+                var uploadProofInput = document.getElementById('rkUploadProofInput');
+                var previewCard = document.getElementById('rkProofPreviewCard');
+                var previewImage = document.getElementById('rkProofPreviewImage');
+                var previewFile = document.getElementById('rkProofPreviewFile');
+                var submitBtn = document.getElementById('rkUploadProofSubmitBtn');
+                var retryBtn = document.getElementById('rkUploadProofRetryBtn');
+
+                if (proofPreviewUrl) {
+                    URL.revokeObjectURL(proofPreviewUrl);
+                    proofPreviewUrl = null;
+                }
+                if (uploadProofInput) {
+                    uploadProofInput.value = '';
+                }
+                if (previewImage) {
+                    previewImage.hidden = true;
+                    previewImage.removeAttribute('src');
+                }
+                if (previewFile) {
+                    previewFile.hidden = true;
+                }
+                if (previewCard) {
+                    previewCard.hidden = true;
+                }
+                if (uploadProofBtn) {
+                    uploadProofBtn.hidden = false;
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = proofSubmitBtnDefaultHtml;
+                }
+                if (retryBtn) {
+                    retryBtn.disabled = false;
+                }
+                if (isPaymentProofSubmitted()) {
+                    setPaymentProofSubmitted(false);
+                    if (currentStep === 'pembayaran') {
+                        clearPaymentWaitingStatus();
+                        var pembayaranMeta = stepMeta.pembayaran;
+                        var statusTitle = document.getElementById('rkStatusTitle');
+                        var statusText = document.getElementById('rkStatusText');
+                        var statusIcon = document.getElementById('rkStatusIcon');
+                        if (statusTitle) {
+                            statusTitle.textContent = pembayaranMeta.statusTitle;
+                        }
+                        if (statusText) {
+                            statusText.textContent = pembayaranMeta.statusText;
+                        }
+                        if (statusIcon) {
+                            statusIcon.className = pembayaranMeta.statusIcon;
+                        }
+                    }
+                }
+            }
+
+            function showPaymentProofPreview(file) {
+                var uploadProofBtn = document.getElementById('rkUploadProofBtn');
+                var previewCard = document.getElementById('rkProofPreviewCard');
+                var previewImage = document.getElementById('rkProofPreviewImage');
+                var previewFile = document.getElementById('rkProofPreviewFile');
+                var previewFileName = document.getElementById('rkProofPreviewFileName');
+                var isImage = /^image\//.test(file.type);
+
+                if (proofPreviewUrl) {
+                    URL.revokeObjectURL(proofPreviewUrl);
+                    proofPreviewUrl = null;
+                }
+
+                proofPreviewUrl = URL.createObjectURL(file);
+                uploadProofBtn.hidden = true;
+                previewCard.hidden = false;
+
+                if (isImage) {
+                    previewImage.onload = function () {
+                        scrollToPaymentUpload();
+                    };
+                    previewImage.src = proofPreviewUrl;
+                    previewImage.hidden = false;
+                    previewFile.hidden = true;
+                } else {
+                    previewImage.hidden = true;
+                    previewFile.hidden = false;
+                    previewFileName.textContent = file.name;
+                }
+
+                scrollToPaymentUpload();
+            }
+
+            function getPaymentLogoHtml(methodKey, method) {
+                if (method.logo) {
+                    return '<img class="rk-pay-dropdown-logo" src="' + method.logo + '" alt="">';
+                }
+                return '<span class="rk-pay-dropdown-logo rk-pay-dropdown-logo--fallback rk-pay-dropdown-logo--' + methodKey + '">' + (method.logoFallback || method.label.charAt(0)) + '</span>';
+            }
+
+            function updatePaymentDropdownTrigger(methodKey) {
+                var triggerInner = document.getElementById('rkPaymentDropdownTriggerInner');
+                var triggerText = document.getElementById('rkPaymentDropdownText');
+                var method = methodKey ? paymentMethods[methodKey] : null;
+
+                if (!method) {
+                    triggerInner.innerHTML = '<span class="rk-pay-dropdown-text is-placeholder" id="rkPaymentDropdownText">Pilih metode pembayaran</span>';
+                    return;
+                }
+
+                triggerInner.innerHTML = getPaymentLogoHtml(methodKey, method) + '<span class="rk-pay-dropdown-text" id="rkPaymentDropdownText">' + method.label + '</span>';
+            }
+
+            function setPaymentDropdownOpen(isOpen) {
+                var dropdown = document.getElementById('rkPaymentDropdown');
+                var menu = document.getElementById('rkPaymentDropdownMenu');
+                var trigger = document.getElementById('rkPaymentDropdownTrigger');
+                if (!dropdown || !menu || !trigger) {
+                    return;
+                }
+                dropdown.classList.toggle('is-open', isOpen);
+                menu.hidden = !isOpen;
+                trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+
+            function selectPaymentMethod(methodKey) {
+                var hiddenInput = document.getElementById('rkPaymentMethod');
+                var items = document.querySelectorAll('.rk-pay-dropdown-item');
+                hiddenInput.value = methodKey;
+                items.forEach(function (item) {
+                    item.classList.toggle('is-selected', item.getAttribute('data-value') === methodKey);
+                    item.setAttribute('aria-selected', item.getAttribute('data-value') === methodKey ? 'true' : 'false');
+                });
+                updatePaymentDropdownTrigger(methodKey);
+                setPaymentDropdownOpen(false);
+                renderPaymentMethod(methodKey);
+            }
+
+            function initPaymentDropdown() {
+                var dropdown = document.getElementById('rkPaymentDropdown');
+                var menu = document.getElementById('rkPaymentDropdownMenu');
+                var trigger = document.getElementById('rkPaymentDropdownTrigger');
+                if (!dropdown || !menu || !trigger) {
+                    return;
+                }
+
+                menu.innerHTML = '';
+                Object.keys(paymentMethods).forEach(function (methodKey) {
+                    var method = paymentMethods[methodKey];
+                    var item = document.createElement('li');
+                    item.className = 'rk-pay-dropdown-item';
+                    item.setAttribute('role', 'option');
+                    item.setAttribute('data-value', methodKey);
+                    item.setAttribute('aria-selected', 'false');
+                    item.innerHTML = getPaymentLogoHtml(methodKey, method) + '<span>' + method.label + '</span>';
+                    item.addEventListener('click', function () {
+                        selectPaymentMethod(methodKey);
+                    });
+                    menu.appendChild(item);
+                });
+
+                trigger.addEventListener('click', function () {
+                    setPaymentDropdownOpen(!dropdown.classList.contains('is-open'));
+                });
+
+                document.addEventListener('click', function (event) {
+                    if (!dropdown.contains(event.target)) {
+                        setPaymentDropdownOpen(false);
+                    }
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        setPaymentDropdownOpen(false);
+                    }
+                });
+            }
+
+            function formatRupiah(amount) {
+                return 'Rp. ' + amount.toLocaleString('id-ID');
+            }
+
+            function formatInputNumber(amount) {
+                return amount.toLocaleString('id-ID');
+            }
+
+            function parseInputNumber(value) {
+                var digits = String(value || '').replace(/[^\d]/g, '');
+                return digits ? parseInt(digits, 10) : 0;
+            }
+
+            function formatPhoneDisplay(phone) {
+                var digits = String(phone || '').replace(/\D/g, '');
+                if (digits.indexOf('62') === 0) {
+                    digits = '0' + digits.slice(2);
+                }
+                if (digits.length >= 11) {
+                    return digits.slice(0, 4) + '-' + digits.slice(4, 8) + '-' + digits.slice(8);
+                }
+                if (digits.length >= 10) {
+                    return digits.slice(0, 4) + '-' + digits.slice(4);
+                }
+                return digits;
+            }
+
+            var listPriceAmount = data.ad.amount;
+            var dealPriceInput = document.getElementById('rkDealPriceInput');
+            var listPriceWrap = document.getElementById('rkAdListPriceWrap');
+            var listPriceEl = document.getElementById('rkAdListPrice');
+            var saveBadge = document.getElementById('rkDealSaveBadge');
+            var saveText = document.getElementById('rkDealSaveText');
+
+            function updateDealPrice() {
+                if (!dealPriceInput || !listPriceWrap || !saveBadge || !saveText) {
+                    return;
+                }
+                var dealAmount = parseInputNumber(dealPriceInput.value);
+                if (dealAmount <= 0) {
+                    dealAmount = listPriceAmount;
+                    dealPriceInput.value = formatInputNumber(dealAmount);
+                }
+
+                if (dealAmount < listPriceAmount) {
+                    listPriceWrap.classList.add('is-discounted');
+                    saveBadge.classList.add('is-visible');
+                    saveText.textContent = 'Hemat ' + formatRupiah(listPriceAmount - dealAmount) + ' dari harga iklan';
+                } else {
+                    listPriceWrap.classList.remove('is-discounted');
+                    saveBadge.classList.remove('is-visible');
+                }
+            }
+
+            document.getElementById('rkSellerAvatar').src = data.avatar;
+            document.getElementById('rkSellerAvatar').alt = data.user;
+            document.getElementById('rkSellerName').textContent = data.user;
+            document.getElementById('rkUserAvatar').src = MY_AVATAR;
+            document.getElementById('rkAdImage').src = data.ad.image;
+            document.getElementById('rkAdImage').alt = data.ad.title;
+            document.getElementById('rkAdTitle').textContent = data.ad.title;
+            document.getElementById('rkSellerAddress').textContent = data.sellerAddress;
+            document.getElementById('rkSellerPhone').textContent = formatPhoneDisplay(data.sellerWhatsapp);
+            document.getElementById('rkSellerWhatsapp').href = 'https://wa.me/' + data.sellerWhatsapp + '?text=' + encodeURIComponent('Halo ' + data.user + ', saya ingin menanyakan transaksi Rekber untuk iklan "' + data.ad.title + '".');
+            listPriceEl.textContent = data.ad.price;
+            if (dealPriceInput) {
+                dealPriceInput.value = formatInputNumber(listPriceAmount);
+                updateDealPrice();
+
+                dealPriceInput.addEventListener('input', function () {
+                    var amount = parseInputNumber(dealPriceInput.value);
+                    if (amount > 0) {
+                        dealPriceInput.value = formatInputNumber(amount);
+                    }
+                    updateDealPrice();
+                });
+
+                dealPriceInput.addEventListener('blur', function () {
+                    if (parseInputNumber(dealPriceInput.value) <= 0) {
+                        dealPriceInput.value = formatInputNumber(listPriceAmount);
+                    }
+                    updateDealPrice();
+                });
+            }
+
+            function getActiveEscrowCode() {
+                var p = new URLSearchParams(window.location.search);
+                return p.get('code') || window.__rkActiveCode || '';
+            }
+
+            function persistEscrowCode(code) {
+                if (!code) return;
+                window.__rkActiveCode = code;
+                try {
+                    var url = new URL(window.location.href);
+                    url.searchParams.set('code', code);
+                    window.history.replaceState(null, '', url.toString());
+                } catch (e) { }
+                try {
+                    var list = JSON.parse(localStorage.getItem('tamansatwa:escrowCodes') || '[]');
+                    if (!Array.isArray(list)) list = [];
+                    if (list.indexOf(code) === -1) {
+                        list.unshift(code);
+                        localStorage.setItem('tamansatwa:escrowCodes', JSON.stringify(list.slice(0, 30)));
+                    }
+                } catch (e) { }
+            }
+
+            function mapRekberPayMethod() {
+                var raw = (document.getElementById('rkPaymentMethod') || {}).value || '';
+                if (raw === 'qris') return 'qris';
+                if (raw === 'mandiri') return 'transfer_mandiri';
+                return 'transfer_bca';
+            }
+
+            function getBuyerInfoForEscrow() {
+                var session = null;
+                var profile = null;
+                try { session = JSON.parse(localStorage.getItem('tamansatwa:authSession') || 'null'); } catch (e) { }
+                try { profile = JSON.parse(localStorage.getItem('ts-profile-data') || 'null'); } catch (e) { }
+                var name = (session && session.user && session.user.full_name) || (profile && profile.fullName) || 'Member TAMANSATWA';
+                var phone = (session && session.user && session.user.phone) || (profile && profile.phone) || '081200000000';
+                if (String(phone).length < 8) phone = '081200000000';
+                var addr = (profile && profile.address) || 'Jl. Margonda Raya No. 1, Depok';
+                if (String(addr).length < 8) addr = 'Jl. Margonda Raya No. 1, Depok';
+                return { name: name, phone: phone, address: addr };
+            }
+
+            function createOrSyncEscrow() {
+                var existingCode = getActiveEscrowCode();
+                if (existingCode) {
+                    return Promise.resolve({ escrow_code: existingCode });
+                }
+                if (!window.TS_API || typeof window.TS_API.createEscrow !== 'function') {
+                    return Promise.resolve(null);
+                }
+                var buyer = getBuyerInfoForEscrow();
+                return window.TS_API.createEscrow({
+                    listing_id: chatId || null,
+                    ad_title: (data.ad && data.ad.title) || 'Transaksi Rekber TAMANSATWA',
+                    ad_image_url: (data.ad && data.ad.image) || 'images/iklan/iklan-bsh-1.jpg',
+                    seller_name: data.user || 'Penjual TAMANSATWA',
+                    seller_phone: '081290001122',
+                    seller_bank_info: 'BCA · 7140129011 a.n. ' + (data.user || 'Penjual'),
+                    buyer_name: buyer.name,
+                    buyer_phone: buyer.phone,
+                    shipping_address: buyer.address,
+                    deal_amount: Math.max(10000, Number(getDealAmount() || 100000)),
+                    payment_method: mapRekberPayMethod()
+                }).then(function (created) {
+                    if (created && created.escrow_code) {
+                        persistEscrowCode(created.escrow_code);
+                    }
+                    return created;
+                }).catch(function () { return null; });
+            }
+
+            var confirmSellerBtn = document.getElementById('rkConfirmSellerBtn');
+            if (confirmSellerBtn) {
+                confirmSellerBtn.addEventListener('click', function () {
+                    confirmSellerBtn.disabled = true;
+                    confirmSellerBtn.innerHTML = '<span>Mengirim Pengajuan...</span><i class="ri-time-line" aria-hidden="true"></i>';
+                    createOrSyncEscrow().then(function (created) {
+                        confirmSellerBtn.innerHTML = created && created.escrow_code
+                            ? '<span>Diajukan (' + created.escrow_code + ')</span><i class="ri-check-line" aria-hidden="true"></i>'
+                            : '<span>Menunggu Konfirmasi Penjual</span><i class="ri-time-line" aria-hidden="true"></i>';
+                    });
+                });
+            }
+
+            function initVideoPlayer(triggerId, videoId, overlayId) {
+                var trigger = document.getElementById(triggerId);
+                var video = document.getElementById(videoId);
+                var overlay = document.getElementById(overlayId);
+                if (!trigger || !video || trigger.dataset.playerReady === '1') {
+                    return;
+                }
+                trigger.dataset.playerReady = '1';
+
+                function showOverlay() {
+                    trigger.classList.remove('is-playing');
+                    if (overlay) {
+                        overlay.hidden = false;
+                    }
+                    video.removeAttribute('controls');
+                }
+
+                trigger.addEventListener('click', function () {
+                    if (video.paused) {
+                        video.play();
+                        trigger.classList.add('is-playing');
+                        if (overlay) {
+                            overlay.hidden = true;
+                        }
+                        video.setAttribute('controls', 'controls');
+                    } else {
+                        video.pause();
+                        showOverlay();
+                    }
+                });
+
+                video.addEventListener('ended', function () {
+                    video.currentTime = 0;
+                    showOverlay();
+                });
+
+                video.addEventListener('pause', function () {
+                    if (video.ended || video.currentTime === 0) {
+                        return;
+                    }
+                    showOverlay();
+                });
+            }
+
+            function initSellerVideoCard() {
+                initVideoPlayer('rkSellerVideoTrigger', 'rkSellerVideo', 'rkSellerVideoOverlay');
+            }
+
+            function initReceiptStep() {
+                var receiptAdImage = document.getElementById('rkReceiptAdImage');
+                var receiptAdTitle = document.getElementById('rkReceiptAdTitle');
+                var receiptSellerName = document.getElementById('rkReceiptSellerName');
+                var receiptDealPrice = document.getElementById('rkReceiptDealPrice');
+                var confirmReceiptBtn = document.getElementById('rkConfirmReceiptBtn');
+                var checkboxes = document.querySelectorAll('.rk-receipt-check-input');
+
+                if (receiptAdImage) {
+                    receiptAdImage.src = data.ad.image;
+                    receiptAdImage.alt = data.ad.title;
+                }
+                if (receiptAdTitle) {
+                    receiptAdTitle.textContent = data.ad.title;
+                }
+                if (receiptSellerName) {
+                    receiptSellerName.textContent = data.user;
+                }
+                if (receiptDealPrice) {
+                    receiptDealPrice.textContent = formatRupiah(getDealAmount());
+                }
+
+                var uploadedUnboxingVideoUrl = null;
+                var uploadedUnboxingPhotoUrls = [];
+                var isUploadingUnboxing = false;
+
+                function resolveRekberMediaUrl(rawUrl) {
+                    var val = String(rawUrl || '').trim();
+                    if (!val) return '';
+                    if (/^(https?:\/\/|blob:|data:)/i.test(val)) return val;
+                    if (val.indexOf('/v1/') === 0 || val.indexOf('/uploads/') === 0) {
+                        var isLocalPreview = window.location.port === '5500' || window.location.port === '5501';
+                        return isLocalPreview ? val : val;
+                    }
+                    return val;
+                }
+
+                function updateReceiptConfirmState() {
+                    if (!confirmReceiptBtn) {
+                        return;
+                    }
+                    var allChecked = true;
+                    checkboxes.forEach(function (checkbox) {
+                        if (!checkbox.checked) {
+                            allChecked = false;
+                        }
+                    });
+                    var hasUnboxing = Boolean(uploadedUnboxingVideoUrl && uploadedUnboxingPhotoUrls.length > 0);
+                    confirmReceiptBtn.disabled = !allChecked || !hasUnboxing || isUploadingUnboxing;
+                }
+
+                checkboxes.forEach(function (checkbox) {
+                    checkbox.addEventListener('change', updateReceiptConfirmState);
+                });
+
+                if (confirmReceiptBtn) {
+                    confirmReceiptBtn.addEventListener('click', function () {
+                        if (!uploadedUnboxingVideoUrl || uploadedUnboxingPhotoUrls.length === 0) {
+                            if (window.TSToast) {
+                                window.TSToast.warning('Bukti belum lengkap', 'Video unboxing dan foto penerimaan wajib diunggah terlebih dahulu.');
+                            }
+                            return;
+                        }
+                        var code = getActiveEscrowCode();
+                        if (code && window.TS_API && typeof window.TS_API.buyerEscrowAction === 'function') {
+                            confirmReceiptBtn.disabled = true;
+                            window.TS_API.buyerEscrowAction(code, {
+                                action: 'confirm_received',
+                                unboxing_video_url: uploadedUnboxingVideoUrl,
+                                unboxing_photo_urls: uploadedUnboxingPhotoUrls,
+                                note: 'Pembeli mengonfirmasi barang diterima dengan baik beserta video & foto unboxing'
+                            }).then(function () {
+                                navigateToStep('pencairan');
+                            }).catch(function (err) {
+                                updateReceiptConfirmState();
+                                if (window.TSToast) {
+                                    window.TSToast.warning('Gagal konfirmasi', (err && err.message) ? err.message : 'Pastikan bukti pengiriman & unboxing sudah lengkap.');
+                                }
+                            });
+                            return;
+                        }
+                        navigateToStep('pencairan');
+                    });
+                }
+
+                var complaintModal = document.getElementById('rkComplaintModal');
+                var complaintCloseBtn = document.getElementById('rkComplaintCloseBtn');
+                var complaintCancelBtn = document.getElementById('rkComplaintCancelBtn');
+                var complaintSubmitBtn = document.getElementById('rkComplaintSubmitBtn');
+                var complaintDetailInput = document.getElementById('rkComplaintDetailInput');
+                var complaintEvidenceStatus = document.getElementById('rkComplaintEvidenceStatus');
+                var complaintCatWrap = document.getElementById('rkComplaintCategories');
+                var activeComplaintBanner = document.getElementById('rkActiveComplaintBanner');
+                var activeComplaintText = document.getElementById('rkActiveComplaintText');
+                var activeComplaintChatBtn = document.getElementById('rkActiveComplaintChatBtn');
+                var selectedComplaintCategory = 'Tidak sesuai deskripsi/iklan';
+
+                function setComplaintBanner(show, text) {
+                    if (!activeComplaintBanner) return;
+                    activeComplaintBanner.hidden = !show;
+                    if (activeComplaintText && text) {
+                        activeComplaintText.textContent = text;
+                    }
+                }
+
+                if (activeComplaintChatBtn) {
+                    activeComplaintChatBtn.addEventListener('click', function () {
+                        var openChat = document.getElementById('rkOpenChatBtn');
+                        if (openChat) openChat.click();
+                    });
+                }
+
+                var complaintModalTitleText = document.getElementById('rkComplaintModalTitleText');
+                var complaintEvidenceInfo = document.getElementById('rkComplaintEvidenceInfo');
+                var COMPLAINT_CONTEXTS = {
+                    shipping: {
+                        title: 'Ajukan Komplain Pengiriman',
+                        placeholder: 'Jelaskan kendala pengiriman (mis. resi tidak bisa dilacak, paket belum dikirim, atau ekspedisi berbeda)...',
+                        showEvidence: false,
+                        categories: [
+                            { cat: 'Resi tidak valid / tidak bisa dilacak', label: 'Resi tidak valid' },
+                            { cat: 'Paket belum dikirim / terlambat', label: 'Belum dikirim / terlambat' },
+                            { cat: 'Ekspedisi / kurir tidak sesuai kesepakatan', label: 'Kurir tidak sesuai' },
+                            { cat: 'Paket tertahan di perjalanan', label: 'Tertahan di perjalanan' },
+                            { cat: 'Lainnya', label: 'Lainnya' }
+                        ]
+                    },
+                    receipt: {
+                        title: 'Ajukan Komplain Penerimaan',
+                        placeholder: 'Jelaskan kendala secara detail (mis. ring kaki berbeda, kondisi saat unboxing, atau jumlah kurang)...',
+                        showEvidence: true,
+                        categories: [
+                            { cat: 'Tidak sesuai deskripsi/iklan', label: 'Tidak sesuai iklan' },
+                            { cat: 'Hewan sakit / cacat saat diterima', label: 'Hewan sakit / cacat' },
+                            { cat: 'Paket belum sampai / resi bermasalah', label: 'Belum sampai / resi' },
+                            { cat: 'Jumlah / kelengkapan kurang', label: 'Kelengkapan kurang' },
+                            { cat: 'Lainnya', label: 'Lainnya' }
+                        ]
+                    }
+                };
+
+                function renderComplaintCategories(cats) {
+                    if (!complaintCatWrap || !cats || !cats.length) return;
+                    complaintCatWrap.innerHTML = '';
+                    selectedComplaintCategory = cats[0].cat;
+                    cats.forEach(function (item, idx) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'rk-cmp-chip' + (idx === 0 ? ' is-selected' : '');
+                        btn.setAttribute('data-cat', item.cat);
+                        btn.textContent = item.label;
+                        btn.style.cssText = idx === 0
+                            ? 'padding:6px 10px;border-radius:999px;border:1px solid rgba(248,113,113,.45);background:rgba(239,68,68,.18);color:#fecaca;font-size:11.5px;font-weight:600;cursor:pointer;'
+                            : 'padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:11.5px;font-weight:500;cursor:pointer;';
+                        complaintCatWrap.appendChild(btn);
+                    });
+                }
+
+                function openComplaintModal(contextKey) {
+                    if (!complaintModal) return;
+                    var ctx = COMPLAINT_CONTEXTS[contextKey === 'shipping' ? 'shipping' : 'receipt'];
+                    if (complaintModalTitleText) complaintModalTitleText.textContent = ctx.title;
+                    if (complaintDetailInput) complaintDetailInput.placeholder = ctx.placeholder;
+                    renderComplaintCategories(ctx.categories);
+                    if (complaintEvidenceInfo) {
+                        complaintEvidenceInfo.hidden = !ctx.showEvidence;
+                    }
+                    if (ctx.showEvidence && complaintEvidenceStatus) {
+                        var hasVid = Boolean(uploadedUnboxingVideoUrl);
+                        var photoCount = uploadedUnboxingPhotoUrls.length;
+                        if (hasVid || photoCount > 0) {
+                            complaintEvidenceStatus.textContent = (hasVid ? '1 video' : '0 video') + ', ' + photoCount + ' foto';
+                            complaintEvidenceStatus.style.color = '#34d382';
+                        } else {
+                            complaintEvidenceStatus.textContent = 'Belum ada (disarankan unggah video/foto unboxing terlebih dahulu)';
+                            complaintEvidenceStatus.style.color = '#fbbf24';
+                        }
+                    }
+                    complaintModal.hidden = false;
+                    complaintModal.style.display = 'flex';
+                    if (complaintDetailInput) complaintDetailInput.focus();
+                }
+
+                function closeComplaintModal() {
+                    if (!complaintModal) return;
+                    complaintModal.hidden = true;
+                    complaintModal.style.display = 'none';
+                }
+
+                if (complaintCatWrap) {
+                    complaintCatWrap.addEventListener('click', function (ev) {
+                        var chip = ev.target.closest('.rk-cmp-chip');
+                        if (!chip) return;
+                        selectedComplaintCategory = chip.getAttribute('data-cat') || 'Lainnya';
+                        complaintCatWrap.querySelectorAll('.rk-cmp-chip').forEach(function (btn) {
+                            var active = btn === chip;
+                            btn.classList.toggle('is-selected', active);
+                            btn.style.borderColor = active ? 'rgba(248,113,113,.45)' : 'rgba(255,255,255,.14)';
+                            btn.style.background = active ? 'rgba(239,68,68,.18)' : 'rgba(255,255,255,.04)';
+                            btn.style.color = active ? '#fecaca' : '#cbd5e1';
+                        });
+                    });
+                }
+
+                if (complaintCloseBtn) complaintCloseBtn.addEventListener('click', closeComplaintModal);
+                if (complaintCancelBtn) complaintCancelBtn.addEventListener('click', closeComplaintModal);
+                if (complaintModal) {
+                    complaintModal.addEventListener('click', function (ev) {
+                        if (ev.target === complaintModal) closeComplaintModal();
+                    });
+                }
+
+                if (complaintSubmitBtn) {
+                    complaintSubmitBtn.addEventListener('click', function () {
+                        var detail = complaintDetailInput ? complaintDetailInput.value.trim() : '';
+                        if (!detail) {
+                            if (window.TSToast) {
+                                window.TSToast.warning('Detail wajib diisi', 'Tuliskan alasan komplain agar admin dapat meninjau.');
+                            }
+                            return;
+                        }
+                        var fullNote = 'Komplain [' + selectedComplaintCategory + ']: ' + detail;
+                        if (window.TS_API && typeof window.TS_API.buyerEscrowAction === 'function') {
+                            complaintSubmitBtn.disabled = true;
+                            createOrSyncEscrow().then(function (esc) {
+                                var code = (esc && esc.escrow_code) || getActiveEscrowCode();
+                                if (!code) {
+                                    throw new Error('Kode transaksi Rekber belum tersedia.');
+                                }
+                                var payload = {
+                                    action: 'open_complaint',
+                                    note: fullNote
+                                };
+                                var shipTrack = shipTrackingInput ? shipTrackingInput.value.trim() : '';
+                                var shipCourier = shipCourierInput ? shipCourierInput.value.trim() : '';
+                                if (shipTrack) {
+                                    payload.tracking_number = shipCourier ? (shipCourier + ' · ' + shipTrack) : shipTrack;
+                                }
+                                if (uploadedShippingVideoUrl) payload.shipping_video_url = uploadedShippingVideoUrl;
+                                if (uploadedShippingReceiptUrl) payload.shipping_receipt_image_url = uploadedShippingReceiptUrl;
+                                if (uploadedShippingPhotoUrls && uploadedShippingPhotoUrls.length) {
+                                    payload.shipping_photo_urls = uploadedShippingPhotoUrls;
+                                }
+                                if (uploadedUnboxingVideoUrl) payload.unboxing_video_url = uploadedUnboxingVideoUrl;
+                                if (uploadedUnboxingPhotoUrls && uploadedUnboxingPhotoUrls.length) {
+                                    payload.unboxing_photo_urls = uploadedUnboxingPhotoUrls;
+                                }
+                                return window.TS_API.buyerEscrowAction(code, payload).then(function () {
+                                    return code;
+                                });
+                            }).then(function (code) {
+                                var stTitle = document.getElementById('rkStatusTitle');
+                                var stText = document.getElementById('rkStatusText');
+                                if (stTitle) stTitle.textContent = code + ' · komplain';
+                                if (stText) stText.textContent = fullNote;
+                                setComplaintBanner(true, fullNote);
+                                closeComplaintModal();
+                                if (window.TSToast) {
+                                    window.TSToast.warning('Komplain dicatat', 'Dana ditahan sementara dan diteruskan ke Tim Rekber TAMANSATWA.');
+                                }
+                            }).catch(function (err) {
+                                if (window.TSToast) {
+                                    window.TSToast.warning('Gagal kirim komplain', (err && err.message) || 'Coba beberapa saat lagi.');
+                                }
+                            }).finally(function () {
+                                complaintSubmitBtn.disabled = false;
+                            });
+                        } else {
+                            setComplaintBanner(true, fullNote);
+                            closeComplaintModal();
+                        }
+                    });
+                }
+
+                var complaintLink = document.getElementById('rkReceiptComplaintLink');
+                if (complaintLink) {
+                    complaintLink.addEventListener('click', function (event) {
+                        event.preventDefault();
+                        openComplaintModal('receipt');
+                    });
+                }
+
+                var shippingComplaintLink = document.getElementById('rkShippingComplaintLink');
+                if (shippingComplaintLink) {
+                    shippingComplaintLink.addEventListener('click', function (event) {
+                        event.preventDefault();
+                        openComplaintModal('shipping');
+                    });
+                }
+
+                window.__rkSetComplaintBanner = setComplaintBanner;
+
+                var receiptVideoInput = document.getElementById('rkReceiptVideoInput');
+                var receiptVideoUploadBtn = document.getElementById('rkReceiptVideoUploadBtn');
+                var receiptVideoMedia = document.getElementById('rkReceiptVideoMedia');
+                var receiptVideo = document.getElementById('rkReceiptVideo');
+                var receiptVideoUrl = null;
+
+                var receiptPhotoInput = document.getElementById('rkReceiptPhotoInput');
+                var receiptPhotoUploadBtn = document.getElementById('rkReceiptPhotoUploadBtn');
+                var receiptPhotoMedia = document.getElementById('rkReceiptPhotoMedia');
+                var receiptPhotoGrid = document.getElementById('rkReceiptPhotoGrid');
+                var receiptPhotoUrls = [];
+
+                function clearReceiptPhotoUrls() {
+                    receiptPhotoUrls.forEach(function (url) {
+                        if (url && url.indexOf('blob:') === 0) URL.revokeObjectURL(url);
+                    });
+                    receiptPhotoUrls = [];
+                    if (receiptPhotoGrid) {
+                        receiptPhotoGrid.innerHTML = '';
+                    }
+                }
+
+                function setReceiptVideoPreview(srcUrl) {
+                    if (receiptVideo) {
+                        receiptVideo.src = resolveRekberMediaUrl(srcUrl);
+                    }
+                    if (receiptVideoUploadBtn) {
+                        receiptVideoUploadBtn.hidden = true;
+                    }
+                    if (receiptVideoMedia) {
+                        receiptVideoMedia.hidden = false;
+                    }
+                    initVideoPlayer('rkReceiptVideoTrigger', 'rkReceiptVideo', 'rkReceiptVideoOverlay');
+                }
+
+                function setReceiptPhotoPreviews(urls) {
+                    clearReceiptPhotoUrls();
+                    (urls || []).forEach(function (u, index) {
+                        var resolved = resolveRekberMediaUrl(u);
+                        receiptPhotoUrls.push(resolved);
+                        if (!receiptPhotoGrid) return;
+                        var img = document.createElement('img');
+                        img.src = resolved;
+                        img.alt = 'Bukti foto penerimaan ' + (index + 1);
+                        receiptPhotoGrid.appendChild(img);
+                    });
+                    if (receiptPhotoUploadBtn && urls && urls.length) {
+                        receiptPhotoUploadBtn.hidden = true;
+                    }
+                    if (receiptPhotoMedia && urls && urls.length) {
+                        receiptPhotoMedia.hidden = false;
+                    }
+                }
+
+                var uploadedShippingVideoUrl = null;
+                var uploadedShippingReceiptUrl = null;
+                var uploadedShippingPhotoUrls = [];
+                var isUploadingShipping = false;
+
+                var isSellerMode = (new URLSearchParams(window.location.search).get('role') || '').toLowerCase() === 'seller';
+                var shipTrackingInputWrap = document.getElementById('rkShippingTrackingInputWrap');
+                var shipCourierInput = document.getElementById('rkShippingCourierInput');
+                var shipTrackingInput = document.getElementById('rkShippingTrackingInput');
+                var sellerVideoInput = document.getElementById('rkSellerVideoInput');
+                var sellerVideoUploadBtn = document.getElementById('rkSellerVideoUploadBtn');
+                var shipReceiptInput = document.getElementById('rkShippingReceiptInput');
+                var shipReceiptUploadBtn = document.getElementById('rkShippingReceiptUploadBtn');
+                var shipPhotoInput = document.getElementById('rkShippingPhotoInput');
+                var shipPhotoUploadBtn = document.getElementById('rkShippingPhotoUploadBtn');
+                var submitShippingBtn = document.getElementById('rkSubmitShippingBtn');
+
+                if (isSellerMode) {
+                    if (shipTrackingInputWrap) shipTrackingInputWrap.hidden = false;
+                    if (sellerVideoUploadBtn) sellerVideoUploadBtn.hidden = false;
+                    if (shipReceiptUploadBtn) shipReceiptUploadBtn.hidden = false;
+                    if (shipPhotoUploadBtn) shipPhotoUploadBtn.hidden = false;
+                    if (submitShippingBtn) submitShippingBtn.hidden = false;
+                }
+
+                function renderShippingPreviews() {
+                    var sellerVideo = document.getElementById('rkSellerVideo');
+                    var sellerVideoTrigger = document.getElementById('rkSellerVideoTrigger');
+                    var sellerVideoEmpty = document.getElementById('rkSellerVideoEmpty');
+                    if (uploadedShippingVideoUrl && sellerVideo && sellerVideoTrigger) {
+                        sellerVideo.src = resolveRekberMediaUrl(uploadedShippingVideoUrl);
+                        sellerVideoTrigger.hidden = false;
+                        if (sellerVideoEmpty) sellerVideoEmpty.hidden = true;
+                        if (sellerVideoUploadBtn) sellerVideoUploadBtn.querySelector('span').textContent = 'Ganti Video Packing';
+                    }
+                    var shipReceiptImg = document.getElementById('rkShippingReceiptImg');
+                    var shipReceiptMedia = document.getElementById('rkShippingReceiptMedia');
+                    var shipReceiptEmpty = document.getElementById('rkShippingReceiptEmpty');
+                    if (uploadedShippingReceiptUrl && shipReceiptImg && shipReceiptMedia) {
+                        shipReceiptImg.src = resolveRekberMediaUrl(uploadedShippingReceiptUrl);
+                        shipReceiptMedia.hidden = false;
+                        if (shipReceiptEmpty) shipReceiptEmpty.hidden = true;
+                        if (shipReceiptUploadBtn) shipReceiptUploadBtn.querySelector('span').textContent = 'Ganti Foto Resi';
+                    }
+                    var shipPhotoGrid = document.getElementById('rkShippingPhotoGrid');
+                    var shipPhotoEmpty = document.getElementById('rkShippingPhotoEmpty');
+                    if (uploadedShippingPhotoUrls.length && shipPhotoGrid) {
+                        shipPhotoGrid.innerHTML = '';
+                        uploadedShippingPhotoUrls.forEach(function (u, idx) {
+                            var img = document.createElement('img');
+                            img.src = resolveRekberMediaUrl(u);
+                            img.alt = 'Bukti foto pengiriman ' + (idx + 1);
+                            shipPhotoGrid.appendChild(img);
+                        });
+                        shipPhotoGrid.hidden = false;
+                        if (shipPhotoEmpty) shipPhotoEmpty.hidden = true;
+                        if (shipPhotoUploadBtn) shipPhotoUploadBtn.querySelector('span').textContent = 'Ganti Foto Pengiriman';
+                    }
+                }
+
+                if (sellerVideoUploadBtn && sellerVideoInput) {
+                    sellerVideoUploadBtn.addEventListener('click', function () { sellerVideoInput.click(); });
+                    sellerVideoInput.addEventListener('change', function () {
+                        var file = sellerVideoInput.files && sellerVideoInput.files[0];
+                        if (!file) return;
+                        if (window.TS_API && typeof window.TS_API.uploadMedia === 'function') {
+                            isUploadingShipping = true;
+                            sellerVideoUploadBtn.disabled = true;
+                            window.TS_API.uploadMedia(file).then(function (up) {
+                                uploadedShippingVideoUrl = up && up.url ? up.url : null;
+                                renderShippingPreviews();
+                            }).catch(function (err) {
+                                if (window.TSToast) window.TSToast.warning('Upload gagal', (err && err.message) || 'Maksimal video 25 MB.');
+                            }).finally(function () {
+                                isUploadingShipping = false;
+                                sellerVideoUploadBtn.disabled = false;
+                            });
+                        }
+                    });
+                }
+
+                if (shipReceiptUploadBtn && shipReceiptInput) {
+                    shipReceiptUploadBtn.addEventListener('click', function () { shipReceiptInput.click(); });
+                    shipReceiptInput.addEventListener('change', function () {
+                        var file = shipReceiptInput.files && shipReceiptInput.files[0];
+                        if (!file) return;
+                        if (window.TS_API && typeof window.TS_API.uploadMedia === 'function') {
+                            isUploadingShipping = true;
+                            shipReceiptUploadBtn.disabled = true;
+                            window.TS_API.uploadMedia(file).then(function (up) {
+                                uploadedShippingReceiptUrl = up && up.url ? up.url : null;
+                                renderShippingPreviews();
+                            }).catch(function (err) {
+                                if (window.TSToast) window.TSToast.warning('Upload gagal', (err && err.message) || 'Maksimal foto 5 MB.');
+                            }).finally(function () {
+                                isUploadingShipping = false;
+                                shipReceiptUploadBtn.disabled = false;
+                            });
+                        }
+                    });
+                }
+
+                if (shipPhotoUploadBtn && shipPhotoInput) {
+                    shipPhotoUploadBtn.addEventListener('click', function () { shipPhotoInput.click(); });
+                    shipPhotoInput.addEventListener('change', function () {
+                        if (!shipPhotoInput.files || !shipPhotoInput.files.length) return;
+                        var files = Array.prototype.slice.call(shipPhotoInput.files, 0, 4);
+                        if (window.TS_API && typeof window.TS_API.uploadMedia === 'function') {
+                            isUploadingShipping = true;
+                            shipPhotoUploadBtn.disabled = true;
+                            Promise.all(files.map(function (f) {
+                                return window.TS_API.uploadMedia(f).then(function (up) { return up && up.url ? up.url : null; });
+                            })).then(function (urls) {
+                                uploadedShippingPhotoUrls = urls.filter(Boolean);
+                                renderShippingPreviews();
+                            }).catch(function (err) {
+                                if (window.TSToast) window.TSToast.warning('Upload gagal', (err && err.message) || 'Maksimal foto 5 MB.');
+                            }).finally(function () {
+                                isUploadingShipping = false;
+                                shipPhotoUploadBtn.disabled = false;
+                            });
+                        }
+                    });
+                }
+
+                if (submitShippingBtn) {
+                    submitShippingBtn.addEventListener('click', function () {
+                        if (isUploadingShipping) return;
+                        var courierVal = shipCourierInput ? shipCourierInput.value.trim() : '';
+                        var trackingVal = shipTrackingInput ? shipTrackingInput.value.trim() : '';
+                        if (!trackingVal) {
+                            if (window.TSToast) window.TSToast.warning('Resi wajib diisi', 'Masukkan nomor resi pengiriman.');
+                            return;
+                        }
+                        var combinedTracking = courierVal ? (courierVal + ' · ' + trackingVal) : trackingVal;
+                        if (!uploadedShippingReceiptUrl && !uploadedShippingVideoUrl && uploadedShippingPhotoUrls.length === 0) {
+                            if (window.TSToast) window.TSToast.warning('Bukti belum ada', 'Unggah minimal foto resi, foto pengiriman, atau video packing.');
+                            return;
+                        }
+                        var code = getActiveEscrowCode();
+                        if (code && window.TS_API && typeof window.TS_API.buyerEscrowAction === 'function') {
+                            submitShippingBtn.disabled = true;
+                            window.TS_API.buyerEscrowAction(code, {
+                                action: 'submit_shipping_proof',
+                                tracking_number: combinedTracking,
+                                shipping_video_url: uploadedShippingVideoUrl,
+                                shipping_receipt_image_url: uploadedShippingReceiptUrl,
+                                shipping_photo_urls: uploadedShippingPhotoUrls,
+                                note: 'Penjual memperbarui pengiriman (' + combinedTracking + ')'
+                            }).then(function (updated) {
+                                if (typeof window.__rkHydrateEvidence === 'function') {
+                                    window.__rkHydrateEvidence(updated);
+                                }
+                                if (updated && updated.status && typeof window.__rkSetComplaintBanner === 'function') {
+                                    window.__rkSetComplaintBanner(updated.status === 'komplain', updated.admin_note || '');
+                                }
+                                var stTitle = document.getElementById('rkStatusTitle');
+                                var stText = document.getElementById('rkStatusText');
+                                if (updated && stTitle) stTitle.textContent = updated.escrow_code + ' · ' + String(updated.status || '').replace(/_/g, ' ');
+                                if (updated && stText && updated.admin_note) stText.textContent = updated.admin_note;
+                                if (window.TSToast) {
+                                    window.TSToast.success('Pengiriman diperbarui', 'Bukti pengiriman baru tersimpan dan riwayat sebelumnya tetap tercatat.');
+                                }
+                            }).catch(function (err) {
+                                if (window.TSToast) {
+                                    window.TSToast.warning('Gagal simpan', (err && err.message) || 'Pastikan transaksi berada di tahap pengiriman.');
+                                }
+                            }).finally(function () {
+                                submitShippingBtn.disabled = false;
+                            });
+                        }
+                    });
+                }
+
+                function inferCourierName(esc) {
+                    if (esc && esc.courier_name) return String(esc.courier_name);
+                    var raw = String((esc && esc.tracking_number) || '');
+                    if (raw.indexOf('·') !== -1) return raw.split('·')[0].trim();
+                    if (/^KI8/i.test(raw)) return 'Kalog Express (KI8)';
+                    if (/^GRAB/i.test(raw)) return 'GrabExpress Instant';
+                    if (/^TRAVEL/i.test(raw)) return 'Travel Kurir Hewan (BSP)';
+                    if (/^JNE/i.test(raw)) return 'JNE Express';
+                    return 'Kurir Hewan / Ekspedisi';
+                }
+
+                window.__rkHydrateEvidence = function (esc) {
+                    if (!esc) return;
+                    // Shipping evidence
+                    var trackingRow = document.getElementById('rkShippingTrackingRow');
+                    var courierText = document.getElementById('rkShippingCourierText');
+                    var trackingText = document.getElementById('rkShippingTrackingText');
+                    var rawTrack = String(esc.tracking_number || '').trim();
+                    var displayTrack = rawTrack.indexOf('·') !== -1 ? rawTrack.split('·').slice(1).join('·').trim() : rawTrack;
+                    var displayCourier = inferCourierName(esc);
+                    if (trackingRow && trackingText && rawTrack) {
+                        if (courierText) courierText.textContent = displayCourier;
+                        trackingText.textContent = displayTrack || rawTrack;
+                        trackingRow.hidden = false;
+                    }
+                    if (shipCourierInput && rawTrack) {
+                        shipCourierInput.value = displayCourier;
+                    }
+                    if (shipTrackingInput && rawTrack) {
+                        shipTrackingInput.value = displayTrack || rawTrack;
+                    }
+                    var replaceBanner = document.getElementById('rkSellerReplaceBanner');
+                    if (isSellerMode && replaceBanner && (rawTrack || esc.status === 'komplain')) {
+                        replaceBanner.hidden = false;
+                        if (submitShippingBtn && submitShippingBtn.querySelector('span')) {
+                            submitShippingBtn.querySelector('span').textContent = 'Kirim Pengiriman Pengganti';
+                        }
+                    }
+
+                    // Archived shipping history
+                    var historyCard = document.getElementById('rkShippingHistoryCard');
+                    var historyList = document.getElementById('rkShippingHistoryList');
+                    if (historyCard && historyList && Array.isArray(esc.shipping_history) && esc.shipping_history.length) {
+                        historyList.innerHTML = '';
+                        esc.shipping_history.slice().reverse().forEach(function (rev) {
+                            var box = document.createElement('div');
+                            box.style.cssText = 'padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:12px;color:#cbd5e1;';
+                            var head = document.createElement('div');
+                            head.style.cssText = 'display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-weight:600;color:#fca5a5;';
+                            head.innerHTML = '<span>Pengiriman #' + rev.revision + ' (Arsip)</span><span style="font-weight:400;color:#94a3b8;font-size:11px;">' + (rev.recorded_at ? new Date(rev.recorded_at).toLocaleString('id-ID') : '') + '</span>';
+                            box.appendChild(head);
+
+                            var trackLine = document.createElement('div');
+                            trackLine.textContent = 'Resi / Kurir: ' + (rev.tracking_number || '-');
+                            box.appendChild(trackLine);
+
+                            if (rev.note) {
+                                var noteLine = document.createElement('div');
+                                noteLine.style.cssText = 'margin-top:3px;font-size:11.5px;color:#94a3b8;';
+                                noteLine.textContent = rev.note;
+                                box.appendChild(noteLine);
+                            }
+
+                            var thumbs = document.createElement('div');
+                            thumbs.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;';
+                            if (rev.shipping_receipt_image_url) {
+                                var rImg = document.createElement('img');
+                                rImg.src = resolveRekberMediaUrl(rev.shipping_receipt_image_url);
+                                rImg.alt = 'Resi arsip';
+                                rImg.style.cssText = 'width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.12);';
+                                thumbs.appendChild(rImg);
+                            }
+                            if (Array.isArray(rev.shipping_photo_urls)) {
+                                rev.shipping_photo_urls.forEach(function (pu) {
+                                    var pImg = document.createElement('img');
+                                    pImg.src = resolveRekberMediaUrl(pu);
+                                    pImg.alt = 'Foto arsip';
+                                    pImg.style.cssText = 'width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.12);';
+                                    thumbs.appendChild(pImg);
+                                });
+                            }
+                            if (rev.shipping_video_url) {
+                                var vTag = document.createElement('a');
+                                vTag.href = resolveRekberMediaUrl(rev.shipping_video_url);
+                                vTag.target = '_blank';
+                                vTag.rel = 'noopener noreferrer';
+                                vTag.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;background:rgba(46,184,114,.14);color:#34d382;font-size:11px;text-decoration:none;';
+                                vTag.innerHTML = '<i class="ri-play-circle-line"></i><span>Video Arsip</span>';
+                                thumbs.appendChild(vTag);
+                            }
+                            if (thumbs.childNodes.length) box.appendChild(thumbs);
+                            historyList.appendChild(box);
+                        });
+                        historyCard.hidden = false;
+                    } else if (historyCard) {
+                        historyCard.hidden = true;
+                    }
+                    if (esc.shipping_video_url) uploadedShippingVideoUrl = esc.shipping_video_url;
+                    if (esc.shipping_receipt_image_url) uploadedShippingReceiptUrl = esc.shipping_receipt_image_url;
+                    if (Array.isArray(esc.shipping_photo_urls) && esc.shipping_photo_urls.length) {
+                        uploadedShippingPhotoUrls = esc.shipping_photo_urls.slice();
+                    }
+                    renderShippingPreviews();
+                    var confirmShipBtn = document.getElementById('rkConfirmShippingBtn');
+                    var hasShipping = Boolean(
+                        (esc.tracking_number && String(esc.tracking_number).trim()) ||
+                        esc.shipping_video_url ||
+                        esc.shipping_receipt_image_url ||
+                        (Array.isArray(esc.shipping_photo_urls) && esc.shipping_photo_urls.length)
+                    );
+                    if (confirmShipBtn) {
+                        confirmShipBtn.disabled = !hasShipping;
+                        if (!hasShipping) {
+                            confirmShipBtn.title = 'Menunggu bukti pengiriman/resi dari penjual';
+                        }
+                    }
+
+                    // Unboxing evidence
+                    if (esc.unboxing_video_url) {
+                        uploadedUnboxingVideoUrl = esc.unboxing_video_url;
+                        setReceiptVideoPreview(esc.unboxing_video_url);
+                    }
+                    if (Array.isArray(esc.unboxing_photo_urls) && esc.unboxing_photo_urls.length) {
+                        uploadedUnboxingPhotoUrls = esc.unboxing_photo_urls.slice();
+                        setReceiptPhotoPreviews(uploadedUnboxingPhotoUrls);
+                    }
+                    updateReceiptConfirmState();
+                };
+
+                if (receiptVideoUploadBtn && receiptVideoInput) {
+                    receiptVideoUploadBtn.addEventListener('click', function () {
+                        receiptVideoInput.click();
+                    });
+                    receiptVideoInput.addEventListener('change', function () {
+                        if (!receiptVideoInput.files || !receiptVideoInput.files.length) {
+                            return;
+                        }
+                        var file = receiptVideoInput.files[0];
+                        if (receiptVideoUrl && receiptVideoUrl.indexOf('blob:') === 0) {
+                            URL.revokeObjectURL(receiptVideoUrl);
+                        }
+                        receiptVideoUrl = URL.createObjectURL(file);
+                        setReceiptVideoPreview(receiptVideoUrl);
+
+                        if (window.TS_API && typeof window.TS_API.uploadMedia === 'function') {
+                            isUploadingUnboxing = true;
+                            updateReceiptConfirmState();
+                            window.TS_API.uploadMedia(file).then(function (up) {
+                                uploadedUnboxingVideoUrl = up && up.url ? up.url : null;
+                                if (uploadedUnboxingVideoUrl) {
+                                    setReceiptVideoPreview(uploadedUnboxingVideoUrl);
+                                }
+                            }).catch(function (err) {
+                                uploadedUnboxingVideoUrl = null;
+                                if (receiptVideoUploadBtn) receiptVideoUploadBtn.hidden = false;
+                                if (receiptVideoMedia) receiptVideoMedia.hidden = true;
+                                if (window.TSToast) {
+                                    window.TSToast.warning('Upload video gagal', (err && err.message) ? err.message : 'Maksimal ukuran video 25 MB (MP4/WebM/MOV).');
+                                }
+                            }).finally(function () {
+                                isUploadingUnboxing = false;
+                                updateReceiptConfirmState();
+                            });
+                        } else {
+                            uploadedUnboxingVideoUrl = receiptVideoUrl;
+                            updateReceiptConfirmState();
+                        }
+                    });
+                }
+
+                if (receiptPhotoUploadBtn && receiptPhotoInput) {
+                    receiptPhotoUploadBtn.addEventListener('click', function () {
+                        receiptPhotoInput.click();
+                    });
+                    receiptPhotoInput.addEventListener('change', function () {
+                        if (!receiptPhotoInput.files || !receiptPhotoInput.files.length) {
+                            return;
+                        }
+                        var selectedFiles = Array.prototype.slice.call(receiptPhotoInput.files, 0, 4);
+                        var localUrls = selectedFiles.map(function (f) { return URL.createObjectURL(f); });
+                        setReceiptPhotoPreviews(localUrls);
+
+                        if (window.TS_API && typeof window.TS_API.uploadMedia === 'function') {
+                            isUploadingUnboxing = true;
+                            updateReceiptConfirmState();
+                            Promise.all(selectedFiles.map(function (f) {
+                                return window.TS_API.uploadMedia(f).then(function (up) { return up && up.url ? up.url : null; });
+                            })).then(function (urls) {
+                                uploadedUnboxingPhotoUrls = urls.filter(Boolean);
+                                if (uploadedUnboxingPhotoUrls.length) {
+                                    setReceiptPhotoPreviews(uploadedUnboxingPhotoUrls);
+                                }
+                            }).catch(function (err) {
+                                uploadedUnboxingPhotoUrls = [];
+                                if (receiptPhotoUploadBtn) receiptPhotoUploadBtn.hidden = false;
+                                if (receiptPhotoMedia) receiptPhotoMedia.hidden = true;
+                                if (window.TSToast) {
+                                    window.TSToast.warning('Upload foto gagal', (err && err.message) ? err.message : 'Maksimal ukuran foto 5 MB.');
+                                }
+                            }).finally(function () {
+                                isUploadingUnboxing = false;
+                                updateReceiptConfirmState();
+                            });
+                        } else {
+                            uploadedUnboxingPhotoUrls = localUrls;
+                            updateReceiptConfirmState();
+                        }
+                    });
+                }
+
+                updateReceiptConfirmState();
+            }
+
+            var confirmShippingBtn = document.getElementById('rkConfirmShippingBtn');
+            if (confirmShippingBtn) {
+                confirmShippingBtn.addEventListener('click', function () {
+                    navigateToStep('penerimaan');
+                });
+            }
+
+            initPaymentDropdown();
+
+            function bindRekberCopy(btnId, getTextFn, label) {
+                var btn = document.getElementById(btnId);
+                if (!btn) return;
+                btn.addEventListener('click', function () {
+                    var val = String(getTextFn() || '').trim();
+                    if (!val || val === '-') return;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(val).then(function () {
+                            if (window.TSToast) {
+                                window.TSToast.success('Berhasil disalin', label + ' (' + val + ') disalin.');
+                            }
+                        });
+                    }
+                });
+            }
+            bindRekberCopy('rkCopyTotalBtn', function () {
+                var txt = (document.getElementById('rkPayTotalAmount') || {}).textContent || '';
+                return txt.replace(/\D+/g, '');
+            }, 'Nominal transfer');
+            bindRekberCopy('rkCopyAccountBtn', function () {
+                return (document.getElementById('rkPayAccountNumber') || {}).textContent || '';
+            }, 'Nomor rekening');
+
+            if (window.TS_API && typeof window.TS_API.getSettings === 'function') {
+                window.TS_API.getSettings().then(function (cfg) {
+                    if (!cfg) return;
+                    if (paymentMethods.bca) {
+                        if (cfg.bca_account_no) paymentMethods.bca.accountNumber = cfg.bca_account_no;
+                        if (cfg.bca_account_name) paymentMethods.bca.accountName = cfg.bca_account_name;
+                    }
+                    if (paymentMethods.mandiri) {
+                        if (cfg.mandiri_account_no) paymentMethods.mandiri.accountNumber = cfg.mandiri_account_no;
+                        if (cfg.mandiri_account_name) paymentMethods.mandiri.accountName = cfg.mandiri_account_name;
+                    }
+                    var currentPayKey = (document.getElementById('rkPaymentMethod') || {}).value;
+                    if (currentPayKey && paymentMethods[currentPayKey]) {
+                        selectPaymentMethod(currentPayKey);
+                    }
+                }).catch(function () { });
+            }
+
+            var uploadProofBtn = document.getElementById('rkUploadProofBtn');
+            var uploadProofInput = document.getElementById('rkUploadProofInput');
+            var uploadProofRetryBtn = document.getElementById('rkUploadProofRetryBtn');
+            var uploadProofSubmitBtn = document.getElementById('rkUploadProofSubmitBtn');
+            if (uploadProofBtn && uploadProofInput) {
+                uploadProofBtn.addEventListener('click', function () {
+                    uploadProofInput.click();
+                });
+                uploadProofInput.addEventListener('change', function () {
+                    if (!uploadProofInput.files || !uploadProofInput.files.length) {
+                        return;
+                    }
+                    showPaymentProofPreview(uploadProofInput.files[0]);
+                });
+            }
+            if (uploadProofRetryBtn) {
+                uploadProofRetryBtn.addEventListener('click', function () {
+                    resetPaymentProofPreview();
+                    if (uploadProofInput) {
+                        uploadProofInput.click();
+                    }
+                });
+            }
+            if (uploadProofSubmitBtn) {
+                uploadProofSubmitBtn.addEventListener('click', function () {
+                    uploadProofSubmitBtn.disabled = true;
+                    uploadProofSubmitBtn.innerHTML = '<span>Mengirim...</span>';
+                    if (uploadProofRetryBtn) {
+                        uploadProofRetryBtn.disabled = true;
+                    }
+
+                    var proofFile = uploadProofInput && uploadProofInput.files && uploadProofInput.files[0];
+                    var uploadPromise = proofFile && window.TS_API && typeof window.TS_API.uploadImage === 'function'
+                        ? window.TS_API.uploadImage(proofFile).then(function (up) { return up && up.url ? up.url : null; }).catch(function () { return null; })
+                        : Promise.resolve(null);
+
+                    Promise.all([createOrSyncEscrow(), uploadPromise]).then(function (results) {
+                        var esc = results[0];
+                        var proofUrl = results[1];
+                        var code = (esc && esc.escrow_code) || getActiveEscrowCode();
+                        if (code && window.TS_API && typeof window.TS_API.buyerEscrowAction === 'function') {
+                            return window.TS_API.buyerEscrowAction(code, {
+                                action: 'submit_payment_proof',
+                                proof_image_url: proofUrl,
+                                payment_method: mapRekberPayMethod()
+                            }).catch(function () { return null; });
+                        }
+                        return null;
+                    }).then(function () {
+                        uploadProofSubmitBtn.innerHTML = '<span>Terkirim</span>';
+                        setPaymentProofSubmitted(true);
+                        applyPaymentWaitingStatus();
+                        scrollToStatusCard();
+                    });
+                });
+            }
+
+            document.querySelectorAll('.rk-step-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    navigateToStep(btn.getAttribute('data-step'));
+                });
+            });
+
+            var operationalWarningEl = document.getElementById('rkOperationalWarning');
+            var operationalWarningClose = document.getElementById('rkOperationalWarningClose');
+            if (operationalWarningClose && operationalWarningEl) {
+                operationalWarningClose.addEventListener('click', function () {
+                    operationalWarningDismissed = true;
+                    operationalWarningDismissedKey = getOperationalWarningKey();
+                    operationalWarningEl.classList.add('is-hidden');
+                });
+            }
+
+            initSellerVideoCard();
+            initReceiptStep();
+            applyStepView();
+
+            var rkBody = document.getElementById('rkBody');
+            var rkProcess = document.getElementById('rkProcess');
+            var rkProcessSentinel = document.createElement('div');
+            rkProcessSentinel.className = 'rk-process-sentinel';
+            rkProcessSentinel.setAttribute('aria-hidden', 'true');
+            rkProcess.parentNode.insertBefore(rkProcessSentinel, rkProcess);
+
+            if (rkBody && rkProcess && 'IntersectionObserver' in window) {
+                var processObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        rkProcess.classList.toggle('is-stuck', !entry.isIntersecting);
+                    });
+                }, {
+                    root: rkBody,
+                    threshold: 0
+                });
+                processObserver.observe(rkProcessSentinel);
+            }
+
+            var rkParams = new URLSearchParams(window.location.search);
+            var rkCode = rkParams.get('code');
+            if (rkCode) {
+                fetch('/v1/escrows/' + encodeURIComponent(rkCode))
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (esc) {
+                        if (!esc) return;
+                        var sName = document.getElementById('rkSellerName');
+                        var aTitle = document.getElementById('rkAdTitle');
+                        var aImg = document.getElementById('rkAdImage');
+                        var dAmt = document.getElementById('rkPayDealAmount');
+                        var uCode = document.getElementById('rkPayUniqueCode');
+                        var tAmt = document.getElementById('rkPayTotalAmount');
+                        var stTitle = document.getElementById('rkStatusTitle');
+                        var stText = document.getElementById('rkStatusText');
+                        if (sName) sName.textContent = esc.seller_name;
+                        if (aTitle) aTitle.textContent = esc.ad_title;
+                        if (aImg && esc.ad_image_url) aImg.setAttribute('src', esc.ad_image_url);
+                        if (dAmt) dAmt.textContent = 'Rp. ' + Number(esc.deal_amount).toLocaleString('id-ID');
+                        if (uCode) uCode.textContent = String(esc.unique_code || 0);
+                        if (tAmt) tAmt.textContent = 'Rp. ' + Number(esc.total_transfer).toLocaleString('id-ID');
+                        if (stTitle) stTitle.textContent = esc.escrow_code + ' · ' + esc.status.replace(/_/g, ' ');
+                        if (stText && esc.admin_note) stText.textContent = esc.admin_note;
+                        if (typeof window.__rkSetComplaintBanner === 'function') {
+                            window.__rkSetComplaintBanner(esc.status === 'komplain', esc.admin_note || 'Menunggu peninjauan mediasi Admin Rekber.');
+                        }
+                        if (typeof window.__rkHydrateEvidence === 'function') {
+                            window.__rkHydrateEvidence(esc);
+                        }
+                        if (!rkParams.get('step')) {
+                            var stepFromStatus = {
+                                pengajuan: 'pengajuan',
+                                menunggu_pembayaran: 'pembayaran',
+                                verifikasi_pembayaran: 'pembayaran',
+                                pengiriman: 'pengiriman',
+                                penerimaan: 'penerimaan',
+                                komplain: 'penerimaan',
+                                pencairan_selesai: 'pencairan'
+                            }[esc.status];
+                            if (stepFromStatus && stepFromStatus !== currentStep) {
+                                currentStep = stepFromStatus;
+                                applyStepView();
+                            }
+                        }
+                    })
+                    .catch(function () {});
+            } else if (typeof window.__rkHydrateEvidence === 'function') {
+                window.__rkHydrateEvidence({
+                    courier_name: 'Kalog Express (KI8)',
+                    tracking_number: 'KI8-BDG-998120',
+                    shipping_video_url: 'images/video-kucing-1.mp4',
+                    shipping_receipt_image_url: 'images/bukti-resi.jpg',
+                    shipping_photo_urls: ['images/bukti-kirim.jpg', 'images/bukti-kirim-2.jpg']
+                });
+            }
+
+            var openChatBtn = document.getElementById('rkOpenChatBtn');
+            if (openChatBtn) {
+                openChatBtn.addEventListener('click', function () {
+                    var code = getActiveEscrowCode();
+                    var chatQuery = new URLSearchParams();
+                    if (code) chatQuery.set('code', code);
+                    chatQuery.set('id', chatId || 'robert');
+                    if (returnTo) chatQuery.set('from', returnTo);
+                    window.location.href = 'chat-rekber.html?' + chatQuery.toString();
+                });
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+    <script src="assets/js/lazyload-init.js"></script>
+</body>
+
+</html>
